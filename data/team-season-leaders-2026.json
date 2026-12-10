@@ -1,0 +1,1333 @@
+{
+  "scope": "regular season completed games",
+  "season": 2026,
+  "source": "nflverse weekly player statistics",
+  "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+  "teams": {
+    "ARI": {
+      "passing": [
+        {
+          "name": "Jacoby Brissett",
+          "yards": 1719.0
+        },
+        {
+          "name": "Kedon Slovis",
+          "yards": 407.0
+        },
+        {
+          "name": "Gardner Minshew",
+          "yards": 354.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Trey McBride",
+          "yards": 820.0
+        },
+        {
+          "name": "Michael Wilson",
+          "yards": 546.0
+        },
+        {
+          "name": "Kendrick Bourne",
+          "yards": 263.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Tyler Allgeier",
+          "yards": 630.0
+        },
+        {
+          "name": "Bam Knight",
+          "yards": 276.0
+        },
+        {
+          "name": "Jeremiyah Love",
+          "yards": 268.0
+        }
+      ]
+    },
+    "ATL": {
+      "passing": [
+        {
+          "name": "Michael Penix Jr.",
+          "yards": 1905.0
+        },
+        {
+          "name": "Andy Dalton",
+          "yards": 253.0
+        },
+        {
+          "name": "Cooper Rush",
+          "yards": 229.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Drake London",
+          "yards": 997.0
+        },
+        {
+          "name": "Jahan Dotson",
+          "yards": 416.0
+        },
+        {
+          "name": "Bijan Robinson",
+          "yards": 362.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Bijan Robinson",
+          "yards": 1120.0
+        },
+        {
+          "name": "Brian Robinson",
+          "yards": 211.0
+        },
+        {
+          "name": "Michael Penix Jr.",
+          "yards": 111.0
+        }
+      ]
+    },
+    "BAL": {
+      "passing": [
+        {
+          "name": "Lamar Jackson",
+          "yards": 967.0
+        },
+        {
+          "name": "Jacoby Brissett",
+          "yards": 867.0
+        },
+        {
+          "name": "Tyler Huntley",
+          "yards": 727.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Zay Flowers",
+          "yards": 895.0
+        },
+        {
+          "name": "Rashod Bateman",
+          "yards": 403.0
+        },
+        {
+          "name": "Mark Andrews",
+          "yards": 353.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Derrick Henry",
+          "yards": 876.0
+        },
+        {
+          "name": "Justice Hill",
+          "yards": 354.0
+        },
+        {
+          "name": "Lamar Jackson",
+          "yards": 144.0
+        }
+      ]
+    },
+    "BUF": {
+      "passing": [
+        {
+          "name": "Josh Allen",
+          "yards": 2825.0
+        },
+        {
+          "name": "Tommy Doman Jr.",
+          "yards": 30.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Khalil Shakir",
+          "yards": 662.0
+        },
+        {
+          "name": "Dalton Kincaid",
+          "yards": 541.0
+        },
+        {
+          "name": "DJ Moore",
+          "yards": 516.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "James Cook",
+          "yards": 1230.0
+        },
+        {
+          "name": "Josh Allen",
+          "yards": 403.0
+        },
+        {
+          "name": "Ray Davis",
+          "yards": 61.0
+        }
+      ]
+    },
+    "CAR": {
+      "passing": [
+        {
+          "name": "Bryce Young",
+          "yards": 3210.0
+        },
+        {
+          "name": "Kenny Pickett",
+          "yards": 47.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Tetairoa McMillan",
+          "yards": 902.0
+        },
+        {
+          "name": "Jalen Coker",
+          "yards": 612.0
+        },
+        {
+          "name": "Darren Waller",
+          "yards": 410.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Chuba Hubbard",
+          "yards": 1080.0
+        },
+        {
+          "name": "Bryce Young",
+          "yards": 46.0
+        },
+        {
+          "name": "AJ Dillon",
+          "yards": 43.0
+        }
+      ]
+    },
+    "CHI": {
+      "passing": [
+        {
+          "name": "Caleb Williams",
+          "yards": 2306.0
+        },
+        {
+          "name": "Tyson Bagent",
+          "yards": 409.0
+        },
+        {
+          "name": "Case Keenum",
+          "yards": 355.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Rome Odunze",
+          "yards": 789.0
+        },
+        {
+          "name": "Luther Burden III",
+          "yards": 733.0
+        },
+        {
+          "name": "Colston Loveland",
+          "yards": 397.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "D'Andre Swift",
+          "yards": 727.0
+        },
+        {
+          "name": "Kyle Monangai",
+          "yards": 412.0
+        },
+        {
+          "name": "Caleb Williams",
+          "yards": 169.0
+        }
+      ]
+    },
+    "CIN": {
+      "passing": [
+        {
+          "name": "Joe Burrow",
+          "yards": 3542.0
+        },
+        {
+          "name": "Joe Flacco",
+          "yards": 23.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Ja'Marr Chase",
+          "yards": 1096.0
+        },
+        {
+          "name": "Tee Higgins",
+          "yards": 867.0
+        },
+        {
+          "name": "Mike Gesicki",
+          "yards": 361.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Chase Brown",
+          "yards": 500.0
+        },
+        {
+          "name": "Samaje Perine",
+          "yards": 300.0
+        },
+        {
+          "name": "Joe Burrow",
+          "yards": 119.0
+        }
+      ]
+    },
+    "CLE": {
+      "passing": [
+        {
+          "name": "Deshaun Watson",
+          "yards": 2388.0
+        },
+        {
+          "name": "Shedeur Sanders",
+          "yards": 508.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Harold Fannin Jr.",
+          "yards": 657.0
+        },
+        {
+          "name": "KC Concepcion",
+          "yards": 604.0
+        },
+        {
+          "name": "Denzel Boston",
+          "yards": 542.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Quinshon Judkins",
+          "yards": 522.0
+        },
+        {
+          "name": "Deshaun Watson",
+          "yards": 292.0
+        },
+        {
+          "name": "Dylan Sampson",
+          "yards": 115.0
+        }
+      ]
+    },
+    "DAL": {
+      "passing": [
+        {
+          "name": "Dak Prescott",
+          "yards": 3533.0
+        },
+        {
+          "name": "Sam Howell",
+          "yards": 20.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "CeeDee Lamb",
+          "yards": 1341.0
+        },
+        {
+          "name": "George Pickens",
+          "yards": 870.0
+        },
+        {
+          "name": "Ryan Flournoy",
+          "yards": 510.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Javonte Williams",
+          "yards": 892.0
+        },
+        {
+          "name": "Tyler Goodson",
+          "yards": 163.0
+        },
+        {
+          "name": "Dak Prescott",
+          "yards": 158.0
+        }
+      ]
+    },
+    "DEN": {
+      "passing": [
+        {
+          "name": "Bo Nix",
+          "yards": 2382.0
+        },
+        {
+          "name": "Jarrett Stidham",
+          "yards": 14.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Jaylen Waddle",
+          "yards": 495.0
+        },
+        {
+          "name": "Pat Bryant",
+          "yards": 378.0
+        },
+        {
+          "name": "Courtland Sutton",
+          "yards": 270.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Jonah Coleman",
+          "yards": 418.0
+        },
+        {
+          "name": "J.K. Dobbins",
+          "yards": 324.0
+        },
+        {
+          "name": "Bo Nix",
+          "yards": 129.0
+        }
+      ]
+    },
+    "DET": {
+      "passing": [
+        {
+          "name": "Jared Goff",
+          "yards": 3287.0
+        },
+        {
+          "name": "Jack Fox",
+          "yards": 11.0
+        },
+        {
+          "name": "Joshua Dobbs",
+          "yards": 7.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Amon-Ra St. Brown",
+          "yards": 999.0
+        },
+        {
+          "name": "Jameson Williams",
+          "yards": 707.0
+        },
+        {
+          "name": "Sam LaPorta",
+          "yards": 544.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Jahmyr Gibbs",
+          "yards": 1337.0
+        },
+        {
+          "name": "Sione Vaki",
+          "yards": 231.0
+        },
+        {
+          "name": "Jared Goff",
+          "yards": 55.0
+        }
+      ]
+    },
+    "GB": {
+      "passing": [
+        {
+          "name": "Jordan Love",
+          "yards": 3380.0
+        },
+        {
+          "name": "Tyrod Taylor",
+          "yards": 3.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Christian Watson",
+          "yards": 1084.0
+        },
+        {
+          "name": "Matthew Golden",
+          "yards": 1028.0
+        },
+        {
+          "name": "Tucker Kraft",
+          "yards": 411.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Kaleb Johnson",
+          "yards": 239.0
+        },
+        {
+          "name": "MarShawn Lloyd",
+          "yards": 172.0
+        },
+        {
+          "name": "Josh Jacobs",
+          "yards": 149.0
+        }
+      ]
+    },
+    "HOU": {
+      "passing": [
+        {
+          "name": "C.J. Stroud",
+          "yards": 3240.0
+        },
+        {
+          "name": "Davis Mills",
+          "yards": 7.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Nico Collins",
+          "yards": 653.0
+        },
+        {
+          "name": "Xavier Hutchinson",
+          "yards": 452.0
+        },
+        {
+          "name": "Dalton Schultz",
+          "yards": 417.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Woody Marks",
+          "yards": 449.0
+        },
+        {
+          "name": "David Montgomery",
+          "yards": 290.0
+        },
+        {
+          "name": "C.J. Stroud",
+          "yards": 177.0
+        }
+      ]
+    },
+    "IND": {
+      "passing": [
+        {
+          "name": "Daniel Jones",
+          "yards": 1974.0
+        },
+        {
+          "name": "Anthony Richardson",
+          "yards": 206.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Tyler Warren",
+          "yards": 361.0
+        },
+        {
+          "name": "Josh Downs",
+          "yards": 354.0
+        },
+        {
+          "name": "Keenan Allen",
+          "yards": 351.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Jonathan Taylor",
+          "yards": 893.0
+        },
+        {
+          "name": "Seth McGowan",
+          "yards": 292.0
+        },
+        {
+          "name": "Daniel Jones",
+          "yards": 98.0
+        }
+      ]
+    },
+    "JAC": {
+      "passing": [
+        {
+          "name": "Trevor Lawrence",
+          "yards": 2992.0
+        },
+        {
+          "name": "Quinn Ewers",
+          "yards": 8.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Parker Washington",
+          "yards": 748.0
+        },
+        {
+          "name": "Jakobi Meyers",
+          "yards": 636.0
+        },
+        {
+          "name": "Brenton Strange",
+          "yards": 439.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Bhayshul Tuten",
+          "yards": 642.0
+        },
+        {
+          "name": "Chris Rodriguez Jr.",
+          "yards": 316.0
+        },
+        {
+          "name": "Ameer Abdullah",
+          "yards": 182.0
+        }
+      ]
+    },
+    "KC": {
+      "passing": [
+        {
+          "name": "Patrick Mahomes",
+          "yards": 3198.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Travis Kelce",
+          "yards": 671.0
+        },
+        {
+          "name": "Rashee Rice",
+          "yards": 498.0
+        },
+        {
+          "name": "Emmett Johnson",
+          "yards": 401.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Kenneth Walker III",
+          "yards": 932.0
+        },
+        {
+          "name": "Emmett Johnson",
+          "yards": 387.0
+        },
+        {
+          "name": "Patrick Mahomes",
+          "yards": 128.0
+        }
+      ]
+    },
+    "LAC": {
+      "passing": [
+        {
+          "name": "Justin Herbert",
+          "yards": 2040.0
+        },
+        {
+          "name": "DJ Uiagalelei",
+          "yards": 204.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Ladd McConkey",
+          "yards": 473.0
+        },
+        {
+          "name": "Tre Harris",
+          "yards": 442.0
+        },
+        {
+          "name": "Quentin Johnston",
+          "yards": 316.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Omarion Hampton",
+          "yards": 712.0
+        },
+        {
+          "name": "Justin Herbert",
+          "yards": 287.0
+        },
+        {
+          "name": "Kimani Vidal",
+          "yards": 217.0
+        }
+      ]
+    },
+    "LAR": {
+      "passing": [
+        {
+          "name": "Matthew Stafford",
+          "yards": 2889.0
+        },
+        {
+          "name": "Stetson Bennett",
+          "yards": 13.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Puka Nacua",
+          "yards": 715.0
+        },
+        {
+          "name": "Davante Adams",
+          "yards": 480.0
+        },
+        {
+          "name": "Tyler Higbee",
+          "yards": 351.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Blake Corum",
+          "yards": 838.0
+        },
+        {
+          "name": "Kyren Williams",
+          "yards": 676.0
+        },
+        {
+          "name": "Ronnie Rivers",
+          "yards": 100.0
+        }
+      ]
+    },
+    "LV": {
+      "passing": [
+        {
+          "name": "Kirk Cousins",
+          "yards": 2340.0
+        },
+        {
+          "name": "Fernando Mendoza",
+          "yards": 632.0
+        },
+        {
+          "name": "AJ Cole",
+          "yards": 13.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Brock Bowers",
+          "yards": 676.0
+        },
+        {
+          "name": "Tre Tucker",
+          "yards": 612.0
+        },
+        {
+          "name": "Ashton Jeanty",
+          "yards": 573.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Ashton Jeanty",
+          "yards": 501.0
+        },
+        {
+          "name": "Mike Washington Jr.",
+          "yards": 359.0
+        },
+        {
+          "name": "Fernando Mendoza",
+          "yards": 57.0
+        }
+      ]
+    },
+    "MIA": {
+      "passing": [
+        {
+          "name": "Malik Willis",
+          "yards": 1396.0
+        },
+        {
+          "name": "Kyle McCord",
+          "yards": 691.0
+        },
+        {
+          "name": "Bradley Pinion",
+          "yards": 46.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Caleb Douglas",
+          "yards": 516.0
+        },
+        {
+          "name": "Malik Washington",
+          "yards": 443.0
+        },
+        {
+          "name": "Greg Dulcich",
+          "yards": 350.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Ollie Gordon II",
+          "yards": 705.0
+        },
+        {
+          "name": "Malik Willis",
+          "yards": 232.0
+        },
+        {
+          "name": "De'Von Achane",
+          "yards": 127.0
+        }
+      ]
+    },
+    "MIN": {
+      "passing": [
+        {
+          "name": "Kyler Murray",
+          "yards": 1022.0
+        },
+        {
+          "name": "Kirk Cousins",
+          "yards": 1010.0
+        },
+        {
+          "name": "Carson Wentz",
+          "yards": 386.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Justin Jefferson",
+          "yards": 846.0
+        },
+        {
+          "name": "T.J. Hockenson",
+          "yards": 524.0
+        },
+        {
+          "name": "Jordan Addison",
+          "yards": 298.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Aaron Jones",
+          "yards": 647.0
+        },
+        {
+          "name": "Jordan Mason",
+          "yards": 392.0
+        },
+        {
+          "name": "Kyler Murray",
+          "yards": 167.0
+        }
+      ]
+    },
+    "NE": {
+      "passing": [
+        {
+          "name": "Drake Maye",
+          "yards": 2330.0
+        },
+        {
+          "name": "Tommy DeVito",
+          "yards": 585.0
+        },
+        {
+          "name": "Efton Chism III",
+          "yards": 16.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "DeMario Douglas",
+          "yards": 532.0
+        },
+        {
+          "name": "Hunter Henry",
+          "yards": 454.0
+        },
+        {
+          "name": "Mack Hollins",
+          "yards": 367.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Rhamondre Stevenson",
+          "yards": 604.0
+        },
+        {
+          "name": "Corey Kiner",
+          "yards": 313.0
+        },
+        {
+          "name": "Drake Maye",
+          "yards": 230.0
+        }
+      ]
+    },
+    "NO": {
+      "passing": [
+        {
+          "name": "Tyler Shough",
+          "yards": 2633.0
+        },
+        {
+          "name": "Spencer Rattler",
+          "yards": 114.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Chris Olave",
+          "yards": 1004.0
+        },
+        {
+          "name": "Devaughn Vele",
+          "yards": 512.0
+        },
+        {
+          "name": "Juwan Johnson",
+          "yards": 320.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Travis Etienne",
+          "yards": 383.0
+        },
+        {
+          "name": "Tyler Shough",
+          "yards": 238.0
+        },
+        {
+          "name": "Audric Estime",
+          "yards": 205.0
+        }
+      ]
+    },
+    "NYG": {
+      "passing": [
+        {
+          "name": "J.J. McCarthy",
+          "yards": 1594.0
+        },
+        {
+          "name": "Jameis Winston",
+          "yards": 1028.0
+        },
+        {
+          "name": "Jaxson Dart",
+          "yards": 250.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Malik Nabers",
+          "yards": 851.0
+        },
+        {
+          "name": "Isaiah Likely",
+          "yards": 697.0
+        },
+        {
+          "name": "Malachi Fields",
+          "yards": 539.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Cam Skattebo",
+          "yards": 583.0
+        },
+        {
+          "name": "Devin Singletary",
+          "yards": 169.0
+        },
+        {
+          "name": "J.J. McCarthy",
+          "yards": 122.0
+        }
+      ]
+    },
+    "NYJ": {
+      "passing": [
+        {
+          "name": "Geno Smith",
+          "yards": 2645.0
+        },
+        {
+          "name": "Cade Klubnik",
+          "yards": 137.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Garrett Wilson",
+          "yards": 766.0
+        },
+        {
+          "name": "Adonai Mitchell",
+          "yards": 419.0
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "yards": 306.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Braelon Allen",
+          "yards": 767.0
+        },
+        {
+          "name": "Breece Hall",
+          "yards": 374.0
+        },
+        {
+          "name": "Geno Smith",
+          "yards": 56.0
+        }
+      ]
+    },
+    "PHI": {
+      "passing": [
+        {
+          "name": "Jalen Hurts",
+          "yards": 933.0
+        },
+        {
+          "name": "Joe Milton III",
+          "yards": 796.0
+        },
+        {
+          "name": "Tanner McKee",
+          "yards": 638.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "DeVonta Smith",
+          "yards": 611.0
+        },
+        {
+          "name": "Makai Lemon",
+          "yards": 387.0
+        },
+        {
+          "name": "Dallas Goedert",
+          "yards": 355.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Saquon Barkley",
+          "yards": 478.0
+        },
+        {
+          "name": "Will Shipley",
+          "yards": 143.0
+        },
+        {
+          "name": "Jalen Hurts",
+          "yards": 107.0
+        }
+      ]
+    },
+    "PIT": {
+      "passing": [
+        {
+          "name": "Aaron Rodgers",
+          "yards": 2241.0
+        },
+        {
+          "name": "Mason Rudolph",
+          "yards": 430.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "DK Metcalf",
+          "yards": 529.0
+        },
+        {
+          "name": "Germie Bernard",
+          "yards": 389.0
+        },
+        {
+          "name": "Jaylen Warren",
+          "yards": 345.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Jaylen Warren",
+          "yards": 856.0
+        },
+        {
+          "name": "Rico Dowdle",
+          "yards": 286.0
+        },
+        {
+          "name": "Lew Nichols III",
+          "yards": 52.0
+        }
+      ]
+    },
+    "SEA": {
+      "passing": [
+        {
+          "name": "Sam Darnold",
+          "yards": 1826.0
+        },
+        {
+          "name": "Drew Lock",
+          "yards": 837.0
+        },
+        {
+          "name": "Jaxon Smith-Njigba",
+          "yards": 14.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Jaxon Smith-Njigba",
+          "yards": 1377.0
+        },
+        {
+          "name": "Cooper Kupp",
+          "yards": 322.0
+        },
+        {
+          "name": "AJ Barner",
+          "yards": 279.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Emanuel Wilson",
+          "yards": 490.0
+        },
+        {
+          "name": "Zach Charbonnet",
+          "yards": 363.0
+        },
+        {
+          "name": "Jadarian Price",
+          "yards": 235.0
+        }
+      ]
+    },
+    "SF": {
+      "passing": [
+        {
+          "name": "Brock Purdy",
+          "yards": 2932.0
+        },
+        {
+          "name": "Mac Jones",
+          "yards": 230.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "George Kittle",
+          "yards": 704.0
+        },
+        {
+          "name": "Mike Evans",
+          "yards": 622.0
+        },
+        {
+          "name": "Christian McCaffrey",
+          "yards": 513.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Christian McCaffrey",
+          "yards": 718.0
+        },
+        {
+          "name": "Kaelon Black",
+          "yards": 395.0
+        },
+        {
+          "name": "Brock Purdy",
+          "yards": 232.0
+        }
+      ]
+    },
+    "TB": {
+      "passing": [
+        {
+          "name": "Baker Mayfield",
+          "yards": 1666.0
+        },
+        {
+          "name": "Jalon Daniels",
+          "yards": 501.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Emeka Egbuka",
+          "yards": 427.0
+        },
+        {
+          "name": "Chris Godwin Jr.",
+          "yards": 345.0
+        },
+        {
+          "name": "Cade Otton",
+          "yards": 337.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Bucky Irving",
+          "yards": 1122.0
+        },
+        {
+          "name": "Kenny Gainwell",
+          "yards": 321.0
+        },
+        {
+          "name": "Baker Mayfield",
+          "yards": 156.0
+        }
+      ]
+    },
+    "TEN": {
+      "passing": [
+        {
+          "name": "Cam Ward",
+          "yards": 2500.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Carnell Tate",
+          "yards": 799.0
+        },
+        {
+          "name": "Elic Ayomanor",
+          "yards": 369.0
+        },
+        {
+          "name": "Wan'Dale Robinson",
+          "yards": 272.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Tony Pollard",
+          "yards": 918.0
+        },
+        {
+          "name": "Cam Ward",
+          "yards": 204.0
+        },
+        {
+          "name": "Tyjae Spears",
+          "yards": 94.0
+        }
+      ]
+    },
+    "WAS": {
+      "passing": [
+        {
+          "name": "Jayden Daniels",
+          "yards": 1948.0
+        },
+        {
+          "name": "Marcus Mariota",
+          "yards": 580.0
+        },
+        {
+          "name": "Athan Kaliakmanis",
+          "yards": 186.0
+        }
+      ],
+      "receiving": [
+        {
+          "name": "Stefon Diggs",
+          "yards": 527.0
+        },
+        {
+          "name": "Antonio Williams",
+          "yards": 480.0
+        },
+        {
+          "name": "Treylon Burks",
+          "yards": 384.0
+        }
+      ],
+      "rushing": [
+        {
+          "name": "Jayden Daniels",
+          "yards": 366.0
+        },
+        {
+          "name": "Jacory Croskey-Merritt",
+          "yards": 352.0
+        },
+        {
+          "name": "Rachaad White",
+          "yards": 287.0
+        }
+      ]
+    }
+  },
+  "updated": "2026-12-10T09:25:08+00:00"
+}
