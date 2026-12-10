@@ -96,7 +96,7 @@ function build(game,state){
  else if(historical)desc+=" Season-ending defensive averages are hidden for this past matchup to avoid using future results.";
  else desc+=" Comparable defensive averages are not available.";
  if(p1&&p2)desc+=" Player totals: nflverse before Week "+period+".";
- desc+=" Historical observations only; no outcome is predicted.";
+ desc+=" Historical observations only; no outcome is predicted. Scouting Notes v2.";
  disclosure.textContent=desc;host.append(disclosure);
 }
 window.GridironScouting={render:build};
