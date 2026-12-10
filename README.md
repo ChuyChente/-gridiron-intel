@@ -53,3 +53,14 @@ This project is not affiliated with the NFL or ESPN.
 ## Game player leaders
 
 Click a matchup to view individual game leaders when ESPN supplies their statistics. Before kickoff, or when game statistics are unavailable, the report explains the limitation rather than displaying blank player rows. There is no separate Player Leaders tab.
+
+## Install as a mobile or desktop app (PWA)
+
+Gridiron Intel includes a web app manifest, 192x192 and 512x512 PNG icons, a service worker, and an **Install App** button.
+
+- **Windows (Microsoft Edge):** Visit the deployed site, click **Install App**. If the browser prompt is unavailable, open Edge's **…** menu → **Apps** → **Install this site as an app**.
+- **Windows (Chrome):** Visit the deployed site and use the browser's install icon or menu.
+- **Android:** Visit the site in Chrome and choose **Install app** or **Add to Home screen**.
+- **iPhone:** Visit the site in Safari, tap **Share** → **Add to Home Screen** and enable **Open as Web App** when available.
+
+The home screen icon and standalone window work after the latest Cloudflare deployment. The service worker can show cached app pages without a connection, but live NFL data requires internet access. If the Cloudflare Worker isn't configured for automatic GitHub deployments, redeploy your project manually. Publishing a PWA does not automatically list it in the Apple App Store or Google Play.
