@@ -74,8 +74,19 @@ def build_defenses(rows, season):
         visited.add(ident)
         if key not in game_map:
             game_map[key] = {"week":week,"opponent":team,"defense":opponent,
-                             "positions":{p:defaultdict(float) for p in POSITIONS}}
+                             "positions":{p:defaultdict(float) for p in POSITIONS},
+                             "players":{p:[] for p in POSITIONS}}
         stats = game_map[key]["positions"][pos]
+        primary_raw = {"QB":"passing_yards","RB":"rushing_yards",
+                       "WR":"receiving_yards","TE":"receiving_yards"}[pos]
+        game_map[key]["players"][pos].append({
+            "name": str(row.get("player_display_name") or row.get("player_name") or identity),
+            "yards": round1(metric_number(row, primary_raw)),
+            "receptions": round1(metric_number(row, "receptions")) if "receptions" in available else None,
+            "targets": round1(metric_number(row, "targets")) if "targets" in available else None,
+            "carries": round1(metric_number(row, "carries")) if "carries" in available else None,
+            "passAttempts": round1(metric_number(row, "attempts")) if "attempts" in available else None
+        })
         for field in available:
             stats[field] += metric_number(row,field)
     if len(game_map) < 100:
@@ -144,6 +155,7 @@ def build_defenses(rows, season):
                 p=g["positions"][pos]
                 weekly.append({
                   "week":g["week"],"opponent":g["opponent"],
+                  "players":sorted(g["players"][pos], key=lambda x:(-x["yards"],x["name"])),
                   "yards":round1(p[raw_metric]),
                   "receptions":round1(p["receptions"]) if "receptions" in available else None,
                   "targets":round1(p["targets"]) if "targets" in available else None,
