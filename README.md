@@ -82,3 +82,14 @@ Before enabling paid memberships, integrate reliable historical player-game data
 The Pro workspace now has its own gold-accented analyst lab, scouting hero, position-specific QB/RB/WR/TE panels, defensive team selector, roadmap, and proposed membership preview. The original free matchup dashboard remains separate. Use `#pro` to open the scouting lab directly.
 
 **Important:** This is a visually distinct product preview, not paid access. Opponent allowance metrics still show `Data pending` until a verified and commercially licensed data feed is connected; no billing or player prop recommendations are provided.
+
+## Player Performance Lab (historical stats)
+
+Gridiron Pro now includes a **Player Performance Lab** at `#player-lab` within the Pro page. It is accessible from a matchup report or by opening the Pro tab.
+
+- Select a current-week NFL matchup and one of its offensive teams.
+- Choose a QB, RB, WR, or TE loaded from that team's ESPN roster.
+- Select passing, rushing, or receiving yards.
+- If the unofficial ESPN player game-log feed is reachable and returns the required stat category, view recent game-by-game values, last-five-game average, season sample average, highest recent game, sample size, and historical chart.
+
+The feature uses `/teams/{id}/roster` on ESPN's public Site API and `/athletes/{id}/gamelog?season={year}` on ESPN's unofficial Web API. **Browser accessibility and reliability are not guaranteed; when requests or stat fields fail, the UI shows an availability message instead of fabricated values.** Current values are *descriptive historical game statistics*, not predictions or individually recommended yardage targets. Defensive matchup allowances, true predictive modeling, backtesting, and paid memberships are not implemented. Any future commercial use of feeds must be reviewed for acceptable licensing.
