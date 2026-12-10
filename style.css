@@ -141,3 +141,13 @@ body.pro-mode .pro-section{padding-top:20px}
 .player-lab-disclaimer{font-size:10px;color:#8999a9;line-height:1.6;margin:15px 0 0}
 @media(max-width:1100px){.player-lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.player-lab{padding:14px}.player-lab-head{flex-direction:column;gap:6px}.player-lab-head h2{font-size:31px}.player-lab-controls{grid-template-columns:1fr}.player-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-lab-summary{align-items:start;flex-direction:column}.player-stat-grid>div{padding:11px}}
+
+/* App and matchup sharing */
+.shareButton{background:#22344a;border:1px solid #5a7187;border-radius:6px;color:#eaf4fc;font-size:12px;font-weight:800;padding:10px 13px;white-space:nowrap}
+.shareButton:hover{background:#30475f;border-color:var(--lime)}
+.shareButton:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.dialogTools{display:flex;align-items:center;gap:9px}
+.dialogTools #shareGame{border-color:#506c5a;background:#243c33;color:#c8f49f}
+.shareToast{position:fixed;right:18px;bottom:18px;z-index:120;background:#20354a;color:#fff;border:1px solid #8da5b9;border-radius:9px;box-shadow:0 8px 32px #0008;padding:12px 18px;font-size:12px;font-weight:700}
+.shareToast[hidden]{display:none}
+@media(max-width:700px){.shareButton{font-size:11px;padding:8px 10px}.dialogTools{gap:6px}.dialogTools #shareGame{font-size:10px;padding:7px 9px}.headerActions{gap:5px}}
