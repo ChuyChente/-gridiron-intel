@@ -64,3 +64,15 @@ Gridiron Intel includes a web app manifest, 192x192 and 512x512 PNG icons, a ser
 - **iPhone:** Visit the site in Safari, tap **Share** → **Add to Home Screen** and enable **Open as Web App** when available.
 
 The home screen icon and standalone window work after the latest Cloudflare deployment. The service worker can show cached app pages without a connection, but live NFL data requires internet access. If the Cloudflare Worker isn't configured for automatic GitHub deployments, redeploy your project manually. Publishing a PWA does not automatically list it in the Apple App Store or Google Play.
+
+## Gridiron Pro preview (not for sale)
+
+Open the **Gridiron Pro** tab at `#pro`, or click a game and choose one of its defenses from the **Defense vs. Position** preview in the game report.
+
+- Choose a defense from the current NFL week's matchup teams.
+- Switch between QB, RB, WR and TE to see which opponent-allowance metrics are planned.
+- See the proposed Free ($0) and Pro ($4.99/month) tiers.
+
+**This is a UI preview only. No payments, accounts, Pro entitlement checks, or full defense-vs-position data feeds have been implemented.** The dashboard deliberately shows dashes and *Data pending* for metrics that do not have a verified underlying source. It does not generate odds, player prop predictions, or wagering recommendations.
+
+Before enabling paid memberships, integrate reliable historical player-game data, build and validate the defense-vs-position aggregation logic, confirm commercial data licensing, implement secure billing/authentication on a backend, and provide the required subscription and privacy disclosures.
