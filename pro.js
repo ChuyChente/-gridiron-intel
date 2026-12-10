@@ -17,16 +17,25 @@
  const TEAM_CODES={LA:"LAR",WSH:"WAS",JAX:"JAC"};
  let feed=null,feedError="",lastFetch=0;
  async function loadDefenseFeed(season=2026){
-  const now=Date.now();
-  if(feed?.season===season&&now-lastFetch<300000)return;
+  const year=Number(season)||2026,now=Date.now();
+  if(feed?.season===year&&now-lastFetch<300000)return;
+  if(!feed&&now-lastFetch<60000)return;
   lastFetch=now;feedError="";
-  try{
-   const response=await fetch("/data/defense-vs-position-"+season+".json?v="+Math.floor(now/300000),{cache:"no-store"});
-   if(!response.ok)throw Error("Dataset not published (HTTP "+response.status+")");
-   const body=await response.json();
-   if(body.season!==season||!body.teams||Object.keys(body.teams).length<25)throw Error("Statistics dataset is incomplete");
-   feed=body;
-  }catch(err){feed=null;feedError=String(err.message||err);}
+  const filename="defense-vs-position-"+year+".json";
+  const urls=["/data/"+filename,"https://raw.githubusercontent.com/ChuyChente/-gridiron-intel/main/data/"+filename];
+  const errors=[];
+  let fresh=null;
+  for(const base of urls){
+   try{
+    const response=await fetch(base+"?v="+Math.floor(now/300000),{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const body=await response.json();
+    if(Number(body.season)!==year||!body.teams||Object.keys(body.teams).length<25)throw Error("Incomplete dataset");
+    fresh=body;break;
+   }catch(err){errors.push(String(err.message||err));}
+  }
+  if(fresh)feed=fresh;
+  else {feedError="Website and public GitHub data unavailable: "+errors.join("; ");if(feed?.season!==year)feed=null;}
   render();
  }
  let selectedPosition="QB",selectedTeam="",teams=[];
@@ -68,8 +77,8 @@
   const info=code&&feed?.teams?.[code];
   const rows=info?.positions?.[selectedPosition];
   const chip=document.querySelector(".pro-data-chip");
-  if(chip)chip.textContent=rows?"VERIFIED SEASON DATA":"DATA NOT YET LOADED";
-  if(current&&rows)note.textContent=current.name+" · "+selectedPosition+" · "+info.games+" regular-season games analyzed. Statistics through most recent published nflverse update ("+feed.updated.slice(0,10)+").";
+  if(chip)chip.textContent=rows?"PUBLISHED SEASON DATA":"DATA NOT YET LOADED";
+  if(current&&rows)note.textContent=current.name+" · "+selectedPosition+" · "+info.games+" regular-season games analyzed. Data file updated "+feed.updated.slice(0,10)+". Based on completed games; newer games may not be included until nflverse publishes them.";
   else if(feedError)note.textContent="Historical data not available yet: "+feedError+". The daily dataset build must complete before statistics appear.";
   else note.textContent=current?current.name+" · "+selectedPosition+" · Loading available defensive statistics…":"Select a defense to examine its real opponent position allowances.";
   for(const [name,key,description] of positions[selectedPosition]){
