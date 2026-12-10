@@ -219,3 +219,11 @@ body.pro-mode .pro-section{padding-top:20px}
 .team-leader-line b{white-space:nowrap;color:var(--lime)}
 .team-leader-line strong{color:#e8c578}
 @media(max-width:700px){.team-leader-grid{grid-template-columns:1fr}.team-leader-heading h3{font-size:22px}}
+
+/* Leaders prominently shown immediately below the matchup scoreboard */
+.team-leader-section{margin:20px 0 23px;padding:18px;border-radius:12px;border:1px solid #496344;background:linear-gradient(135deg,#142a30,#101b2c)}
+.team-leader-intro h3{font-size:28px;color:#e9f6e2}
+.team-leader-intro p{font-size:12px;color:#a9c0b3}
+.team-leader-panel{background:#152436}
+.team-leader-unavailable{font-size:11px!important;color:#8e9fb2;margin:6px 0!important;font-style:italic}
+@media(max-width:700px){.team-leader-section{padding:11px;margin:14px 0}.team-leader-intro h3{font-size:24px}}
