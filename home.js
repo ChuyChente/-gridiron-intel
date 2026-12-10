@@ -245,12 +245,27 @@ function renderHome(state,openGame){
  '<p class="free-data-caption">Selected from this week\'s games by combined available team win percentage, with an upcoming game preferred. Not a game prediction.</p>';
  const button=document.createElement("button");button.className="free-feature-cta";button.type="button";button.textContent="EXPLORE MATCHUP ↗";
  button.addEventListener("click",()=>openGame(selected));feature.append(button);
+ const editorial=document.createElement("div");
+ editorial.className="free-feature-editorial";
+ editorial.innerHTML='<section class="free-editorial-block"><div class="free-editorial-heading"><span>WHY THIS GAME</span><span class="free-editorial-mark">01</span></div>'+
+ '<p>'+escape(whyGame(selected))+'</p></section>'+
+ '<section class="free-editorial-block"><div class="free-editorial-heading"><span>KEY STATISTICAL BATTLES</span><span class="free-editorial-mark">02</span></div>'+
+ '<div class="free-battle-table">'+keyBattles(selected,state)+'</div></section>'+
+ '<section class="free-editorial-block"><div class="free-editorial-heading"><span>RECENT FORM & HEAD-TO-HEAD</span><span class="free-editorial-mark">03</span></div>'+
+ '<div id="freeFeatureHistory" class="free-feature-history" aria-live="polite"><p class="free-data-caption">Checking completed games and previous meetings…</p></div></section>';
+ feature.append(editorial);
  const watch=document.createElement("section");watch.className="free-watch";
  watch.innerHTML='<div class="free-watch-top"><div><span class="free-kicker">PLAYER SPOTLIGHT</span><h3>Players to Watch</h3></div><span class="free-watch-badge">FREE</span></div>'+
  '<p class="free-watch-helper">Season yardage leaders from the featured matchup—not a performance forecast.</p>'+
  playerCardsHTML(players,period)+
  '<p class="free-data-caption">'+(period?'Season totals through Week '+period.through+' · Updated '+String(period.updated||"").slice(0,10):'Player data unavailable')+'</p>';
  shell.append(feature,watch);root.append(shell);
+ void loadFeatureHistory(selected,state).catch(error=>{
+  const history=$("freeFeatureHistory");
+  if(history&&history.dataset.previewToken===selected.id+":"+state.season+":"+state.week+":"+state.seasonType)
+   history.innerHTML='<p class="free-data-caption">Recent form and historical meetings are temporarily unavailable from the schedule feed.</p>';
+  console.warn("Featured schedule history unavailable",error);
+ });
 }
 function renderReport(game,state){
  const root=$("freeMatchupPreview");if(!root)return;
