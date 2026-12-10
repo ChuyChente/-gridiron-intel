@@ -128,7 +128,7 @@ def main():
         json.loads(leaders_path.read_text()).get(key) != leaders_payload[key]
         for key in ("teams", "weeks", "throughWeek")
     ):
-        leaders_path.write_text(json.dumps(leaders_payload, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        leaders_path.write_text(json.dumps(leaders_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print("Wrote", leaders_path, "with pregame snapshots for", len(weekly_snapshots), "weeks")
     else:
         print("Player season totals unchanged")
