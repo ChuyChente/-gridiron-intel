@@ -10,7 +10,7 @@
       <div class="pro-kicker"><span class="pro-diamond">◆</span> GRIDIRON INTEL <strong>PRO</strong> <span class="pro-beta">ANALYST PREVIEW</span></div>
       <h2>BEYOND THE<br><span>BOX SCORE.</span></h2>
       <p>Scout the defense. Understand player usage. Explore the matchups behind the numbers.</p>
-      <div class="pro-hero-actions"><a href="#pro-workspace" class="pro-primary">POSITION SCOUTING ↓</a><a href="#pro-defense" class="pro-primary pro-defense-link">SACKS &amp; INTERCEPTIONS ↓</a><span>NO PAYMENT REQUIRED · PREVIEW ONLY</span></div>
+      <div class="pro-hero-actions"><a href="#pro-workspace" class="pro-primary">POSITION SCOUTING ↓</a><a href="#pro-workspace" data-open-pro-team="true" class="pro-primary pro-defense-link">SACKS &amp; INTERCEPTIONS ↓</a><span>NO PAYMENT REQUIRED · PREVIEW ONLY</span></div>
     </div>
     <div class="pro-hero-visual" aria-hidden="true">
       <span class="pro-chart-title">DEFENSIVE RESEARCH / LAB</span>
@@ -23,13 +23,13 @@
     <div><span class="pro-feature-icon">02</span><strong>PLAYER USAGE</strong><small>Workload and opportunity trends</small></div>
     <div><span class="pro-feature-icon">03</span><strong>ADVANCED EFFICIENCY</strong><small>Performance beyond basic totals</small></div>
   </div>
-  <div class="pro-workspace-head" id="pro-workspace"><div><div class="pro-kicker">THE SCOUTING LAB</div><h2>DEFENSE VS. POSITION</h2><p>Choose any NFL defense and a position to view opponent production allowed per game from completed games.</p></div><span class="pro-workspace-state"><i></i> RESEARCH PREVIEW</span></div>
+  <div class="pro-workspace-head" id="pro-workspace"><div><div class="pro-kicker">THE SCOUTING LAB</div><h2>DEFENSIVE INTELLIGENCE</h2><p>One workspace for defense vs. position, sacks made and allowed, interceptions forced and thrown, and full opponent game logs.</p></div><span class="pro-workspace-state"><i></i> RESEARCH PREVIEW</span></div>
   <div class="pro-lab">
     <aside class="pro-lab-sidebar">
       <div class="pro-field-label">01 / OPPONENT DEFENSE</div>
       <label for="proTeam">DEFENSIVE TEAM</label><select id="proTeam" aria-label="Choose opposing defense"><option value="">Choose a team</option></select>
       <div class="pro-field-label">02 / POSITION GROUP</div>
-      <div class="pro-positions" role="group" aria-label="Offensive skill position"><button type="button" data-pro-pos="QB" class="selected" aria-pressed="true">QB</button><button type="button" data-pro-pos="RB" aria-pressed="false">RB</button><button type="button" data-pro-pos="WR" aria-pressed="false">WR</button><button type="button" data-pro-pos="TE" aria-pressed="false">TE</button></div>
+      <div class="pro-positions" role="group" aria-label="Defensive analysis category"><button type="button" data-pro-pos="QB" class="selected" aria-pressed="true">QB</button><button type="button" data-pro-pos="RB" aria-pressed="false">RB</button><button type="button" data-pro-pos="WR" aria-pressed="false">WR</button><button type="button" data-pro-pos="TE" aria-pressed="false">TE</button><button type="button" data-pro-pos="TEAM" class="pro-team-button" aria-pressed="false">SACKS + INT</button></div>
       <div class="pro-lab-sidebar-foot"><strong>DATA INTEGRITY FIRST</strong><p>Opponent position groups are aggregated game by game, with source weeks, league comparisons and season versus recent-game views. Values are historical averages—not individual-player forecasts.</p></div>
     </aside>
     <div class="pro-lab-main">
@@ -40,14 +40,7 @@
       <div class="pro-lab-insight"><span class="pro-insight-label">ANALYST STATUS</span><p id="proDataStatus">Choose a defense to explore available metric categories.</p></div>
     </div>
   </div>
-  <section id="pro-defense" class="defense-section">
- <div class="defense-hero"><div class="eyebrow">GRIDIRON PRO / TEAM DEFENSE</div><h2>DEFENSE &amp; PASS PROTECTION</h2><p>Season-long sacks and interceptions, separated into the offense that allowed or threw them and the defense that recorded them. Updated automatically as completed games are published.</p></div>
- <div class="defense-controls"><label for="defenseTeam">NFL TEAM<select id="defenseTeam"><option value="">Loading all NFL teams…</option></select></label><label for="defenseSeason">SEASON<input id="defenseSeason" type="text" readonly value="2026"/></label></div>
- <div id="defenseDataStatus" class="defense-data-status" role="status">Connecting to season statistics…</div>
- <div id="defenseTeamReport" class="defense-team-report" aria-live="polite"></div>
- <p class="defense-disclaimer">Method: Sacks allowed and interceptions thrown are offensive outcomes. Sacks made and interceptions forced are credited to the opposing defense using that same game. They are historical team statistics, not forecasts or individual defender rankings. Source: nflverse weekly player data.</p>
-</section>
-<section class="player-lab" id="player-lab">
+  <section class="player-lab" id="player-lab">
 <div class="player-lab-head"><div><div class="pro-kicker">GRIDIRON PRO / PLAYER RESEARCH</div><h2>PLAYER PERFORMANCE LAB</h2><p>Compare real player game logs across passing, rushing and receiving. Recent averages are historical summaries, not future-game predictions.</p></div><span class="player-live-tag">REAL STATS WHEN AVAILABLE</span></div>
 <div class="player-lab-controls">
 <label>MATCHUP<select id="playerMatchup" aria-label="Select NFL matchup"><option value="">Loading matchups…</option></select></label>
@@ -82,4 +75,4 @@
   <p class="pro-data-disclosure">Historical allowance totals use nflverse weekly player statistics (CC BY 4.0; attribution: nflverse). Team averages are descriptive, not predictions. No paid membership is active.</p>
 </section>
 <section id="about" class="about"><h2>About Gridiron Intel</h2><p>Built for fans who want more than a scoreboard. This starter edition uses ESPN's unofficial public endpoints. Data fields, odds and injuries can be incomplete, delayed or unavailable. Historical head-to-head stats and advanced efficiency metrics are planned but not yet integrated.</p></section><footer>GRIDIRON INTEL • NOT AFFILIATED WITH ESPN OR THE NFL</footer></main></div>
-<div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><div class="dialogTools"><button type="button" id="shareGame" class="shareButton" aria-label="Share this matchup">↗ Share game</button><button id="close" aria-label="Close report">✕</button></div></div><div id="report"></div></div></div><script src="player-lab.js"></script><script src="defense.js"></script><script src="pro.js"></script><script src="injuries.js"></script><script src="defense.js"></script><script src="season-leaders.js"></script><script src="script.js"></script><script src="install.js"></script><script src="share.js"></script></body></html>
+<div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><div class="dialogTools"><button type="button" id="shareGame" class="shareButton" aria-label="Share this matchup">↗ Share game</button><button id="close" aria-label="Close report">✕</button></div></div><div id="report"></div></div></div><script src="player-lab.js"></script><script src="pro.js"></script><script src="injuries.js"></script><script src="season-leaders.js"></script><script src="script.js"></script><script src="install.js"></script><script src="share.js"></script></body></html>
