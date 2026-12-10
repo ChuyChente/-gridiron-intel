@@ -69,13 +69,13 @@ async function updateScheduleContext(preferHash=true){
 }
 
 function openView(view,updateHash=true){
- const chosen=["matchups","defense","pro","about"].includes(view)?view:"matchups";
- for(const name of ["matchups","defense","pro","about"])el(name).classList.toggle("hidden",name!==chosen);
+ const chosen=["matchups","pro","about"].includes(view)?view:"matchups";
+ for(const name of ["matchups","pro","about"])el(name).classList.toggle("hidden",name!==chosen);
  document.body.classList.toggle("pro-mode",chosen==="pro");
  document.querySelector(".stats").classList.toggle("hidden",chosen!=="matchups");
  document.querySelector(".select").classList.toggle("hidden",chosen!=="matchups");
- const title={matchups:"Weekly Matchups",defense:"Defense",pro:"Gridiron Pro",about:"About Gridiron Intel"};
- const subtitle={matchups:"Every game. One dashboard. Click a matchup for the full available breakdown.",defense:"Sacks, interceptions and game-by-game team performance for all 32 NFL teams.",pro:"Defensive matchup intelligence, organized by offensive skill position.",about:"Football analysis and available data sources."};
+ const title={matchups:"Weekly Matchups",pro:"Gridiron Pro",about:"About Gridiron Intel"};
+ const subtitle={matchups:"Every game. One dashboard. Click a matchup for the full available breakdown.",pro:"Detailed positional scouting, sacks, interceptions and team analytics.",about:"Football analysis and available data sources."};
  document.querySelector(".intro h1").textContent=title[chosen];
  document.querySelector(".intro p").textContent=subtitle[chosen];
  document.querySelectorAll("[data-view]").forEach(link=>link.classList.toggle("active",link.dataset.view===chosen));
@@ -84,8 +84,10 @@ function openView(view,updateHash=true){
 window.GridironOpenView=openView;
 function setupNavigation(){
  document.querySelectorAll("[data-view]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openView(link.dataset.view);}));
- if(location.hash==="#defense")openView("defense",false);
- else if(location.hash==="#pro")openView("pro",false);
+ if(["#defense","#pro-defense"].includes(location.hash)){
+  openView("pro",false);
+  requestAnimationFrame(()=>el("pro-defense")?.scrollIntoView({block:"start"}));
+ }else if(location.hash==="#pro")openView("pro",false);
  else if(location.hash==="#about")openView("about",false);
 }
 async function init(){
