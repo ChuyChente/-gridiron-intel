@@ -308,3 +308,11 @@ body.pro-mode .pro-section{padding-top:20px}
 .defense-passer-details p{font-size:10px;margin:6px 0;white-space:normal}
 @media(max-width:950px){.defense-report-grid,.defense-game-logs{grid-template-columns:1fr}}
 @media(max-width:550px){.defense-hero{padding:17px}.defense-hero h2{font-size:32px}.defense-controls{grid-template-columns:1fr}.defense-scoregroup{padding:12px}.defense-metric{padding:10px}.defense-metric strong{font-size:30px}}
+
+/* Defense is a subsection of Gridiron Pro, not its own main navigation screen */
+#pro-defense{scroll-margin-top:24px;margin-top:42px;padding-top:24px;border-top:1px solid #526071}
+#pro-defense .defense-hero{background:linear-gradient(120deg,#282637,#382e24);border-color:#8a7050}
+#pro-defense .defense-hero .eyebrow{color:#e8cc92}
+#pro-defense .defense-report-title{color:#ead19b}
+.pro-defense-link{background:transparent!important;color:#e9ce96!important;border:1px solid #ad8850!important}
+.pro-defense-link:hover{background:#51422e!important}
