@@ -82,7 +82,7 @@ function openView(view,updateHash=true){
  document.querySelectorAll("[data-view]").forEach(link=>link.classList.toggle("active",link.dataset.view===chosen));
  document.querySelectorAll("#mobileBottomNav [data-view]").forEach(link=>link.setAttribute("aria-current",link.dataset.view===chosen?"page":"false"));
  if(updateHash)history.replaceState(null,"",location.pathname+location.search+(chosen==="matchups"?"":"#"+chosen));
- if(updateHash&&window.matchMedia("(max-width:700px)").matches)window.scrollTo({top:0,behavior:"instant"});
+ if(updateHash&&window.matchMedia("(max-width:700px)").matches)window.scrollTo({top:0,behavior:"auto"});
 }
 window.GridironOpenView=openView;
 function setupNavigation(){
