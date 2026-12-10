@@ -499,3 +499,43 @@ body.pro-mode .pro-section{padding-top:20px}
 .seo-context{font-size:11px;border-left:2px solid #4d6650;padding:0 0 0 12px;margin:0 0 18px;max-width:990px}
 .seo-context p{font-size:11px;line-height:1.6;color:#94a9b8;margin:0}
 @media(max-width:700px){.seo-context{margin:0 0 13px}.seo-context p{font-size:10px;line-height:1.5}}
+
+/* Expanded free Game of the Week editorial scouting preview */
+.free-feature-editorial{position:relative;z-index:1;margin-top:23px;display:grid;gap:12px}
+.free-editorial-block{border:1px solid #486071;border-radius:10px;background:#10202ddc;padding:15px}
+.free-editorial-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1.05px;color:#dbf5c3;margin:0 0 11px}
+.free-editorial-mark{color:#b0c1bb80;font:800 20px 'Barlow Condensed',sans-serif;line-height:1}
+.free-editorial-block>p{font-size:12px;line-height:1.7;color:#d5e0e9;margin:0}
+.free-battle-table{display:grid;gap:0}
+.free-battle-row{border-top:1px solid #334b5d;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.free-battle-row:first-child{border-top:0;padding-top:0}
+.free-battle-row>span{font-size:10px;color:#aabecf;font-weight:700;letter-spacing:.1px;line-height:1.55}
+.free-battle-row>strong{color:#f2dfa9;font-size:11px;font-weight:800;line-height:1.45}
+.free-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.free-history-cell{border:1px solid #2d4a56;border-radius:8px;background:#1a3040;padding:12px;min-width:0}
+.free-history-cell>h4{font-size:10px;letter-spacing:.65px;color:#c5e2d0;margin:0 0 12px}
+.free-form-summary{color:#f0ebd7;font-size:11px;line-height:1.5;font-weight:800}
+.free-form-games{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.free-form-result{width:25px;height:25px;border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#364a59;color:#c5d5e3}
+.free-form-result.win{background:#284d38;color:#baf5b6}
+.free-form-result.loss{background:#4c3039;color:#ffbec1}
+.free-form-result.tie{background:#4e4a2e;color:#ffe3a3}
+.free-head-to-head{margin-top:11px}
+.free-meeting{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-top:1px solid #344e62;font-size:10px;color:#a9bfd2}
+.free-meeting:first-of-type{border-top:0}
+.free-meeting strong{color:#e7edf8;font-size:11px;text-align:right}
+.free-feature-editorial .free-data-caption{color:#a5b6c8;font-size:10px;line-height:1.6}
+.free-feature-game h2{position:relative;z-index:1}
+@media(max-width:1190px){.free-history-grid{grid-template-columns:1fr}}
+@media(min-width:1191px){.free-feature-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.75fr)}}
+@media(max-width:700px){
+ .free-feature-editorial{margin-top:19px;gap:10px}
+ .free-editorial-block{padding:12px}
+ .free-editorial-block>p{font-size:12px}
+ .free-battle-row{gap:5px;padding:10px 0}
+ .free-history-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .free-history-cell{padding:9px}
+ .free-form-summary{font-size:10px}
+ .free-meeting{flex-wrap:wrap}
+}
+@media(max-width:375px){.free-history-grid{grid-template-columns:1fr}}
