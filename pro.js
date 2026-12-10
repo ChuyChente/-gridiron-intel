@@ -28,6 +28,8 @@
   const metrics=byId("proMetrics"),note=byId("proDataStatus");
   if(!metrics||!note)return;
   metrics.replaceChildren();
+  const heading=byId("proPositionTitle");
+  if(heading)heading.textContent=({QB:"QUARTERBACK",RB:"RUNNING BACK",WR:"WIDE RECEIVER",TE:"TIGHT END"})[selectedPosition]+" ANALYSIS";
   const current=teams.find(t=>t.id===selectedTeam);
   note.textContent=current?current.name+" · "+selectedPosition+" · Full opponent-allowance dataset not yet connected.":"Choose a defense to explore available metric categories.";
   for(const [name,description] of positions[selectedPosition]){
