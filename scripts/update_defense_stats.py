@@ -48,13 +48,20 @@ def main():
         raise RuntimeError("Missing team field; expected recent_team or team")
     if not required.issubset(rows[0]):
         raise RuntimeError("Unexpected dataset columns: " + str(sorted(required - set(rows[0]))))
-    # Aggregate season-to-date team player leaders from the same NFL weekly dataset.
-    # The 2026 file is updated after completed regular-season games.
-    season_players = defaultdict(lambda: defaultdict(lambda: {
-        "name": "", "passing": 0.0, "rushing": 0.0, "receiving": 0.0
-    }))
+    # Season leaders and immutable pregame weekly snapshots from completed games.
+    # For week W, use ONLY rows from weeks < W, so the chosen game's
+    # later/final statistics cannot leak into its pregame season leaders.
+    # The latest "teams" value reflects all published regular-season games.
+    weekly_players = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
+    played_weeks = set()
     for row in rows:
         if (row.get("season_type") or "").upper() not in {"REG", "REGULAR"}:
+            continue
+        try:
+            week = int(row.get("week") or 0)
+        except ValueError:
+            continue
+        if week < 1 or week > 22:
             continue
         team_code = canonical(row.get("recent_team") or row.get("team"))
         player_id = (row.get("player_id") or row.get("player_name") or
@@ -62,23 +69,49 @@ def main():
         player_name = (row.get("player_display_name") or row.get("player_name") or "").strip()
         if not team_code or not player_id or not player_name:
             continue
-        totals = season_players[team_code][player_id]
-        totals["name"] = player_name
-        for source, dest_key in (("passing_yards", "passing"), ("rushing_yards", "rushing"),
-                                 ("receiving_yards", "receiving")):
-            totals[dest_key] += num(row, source)
-    team_leaders = {}
-    for team_code, players in sorted(season_players.items()):
-        team_leaders[team_code] = {}
+        played_weeks.add(week)
+        bucket = weekly_players[week][team_code][player_id]
+        bucket["name"] = player_name
+        for key, source in (("passing", "passing_yards"), ("rushing", "rushing_yards"),
+                            ("receiving", "receiving_yards")):
+            bucket[key] = bucket.get(key, 0.0) + num(row, source)
+
+    def top_three(players):
+        answer = {}
         for kind in ("passing", "rushing", "receiving"):
             ordered = sorted(
                 ({"name": p["name"], "yards": round(p[kind], 1)}
-                 for p in players.values() if p[kind] > 0),
+                 for p in players.values() if p.get(kind, 0) > 0),
                 key=lambda p: (-p["yards"], p["name"])
             )
-            team_leaders[team_code][kind] = ordered[:3]
+            answer[kind] = ordered[:3]
+        return answer
+
+    running = defaultdict(lambda: defaultdict(lambda: {
+        "name": "", "passing": 0.0, "rushing": 0.0, "receiving": 0.0
+    }))
+    season_teams = set()
+    for records in weekly_players.values():
+        season_teams.update(records.keys())
+    weekly_snapshots = {}
+    last_completed_week = max(played_weeks) if played_weeks else 0
+    for upcoming_week in range(1, last_completed_week + 2):
+        # Before this week, aggregate only games in earlier weeks.
+        if upcoming_week > 1:
+            for team_code, players in weekly_players.get(upcoming_week - 1, {}).items():
+                for player_id, row in players.items():
+                    dest = running[team_code][player_id]
+                    dest["name"] = row["name"]
+                    for kind in ("passing", "rushing", "receiving"):
+                        dest[kind] += row.get(kind, 0.0)
+        weekly_snapshots[str(upcoming_week)] = {
+            team_code: top_three(running.get(team_code, {}))
+            for team_code in sorted(season_teams)
+        }
+    team_leaders = weekly_snapshots[str(last_completed_week + 1)]
     if len(team_leaders) < 25:
         raise RuntimeError("Incomplete team-season leader dataset: " + str(len(team_leaders)))
+
     leaders_path = Path("data") / f"team-season-leaders-{SEASON}.json"
     leaders_payload = {
         "season": SEASON,
@@ -86,14 +119,19 @@ def main():
         "source": "nflverse weekly player statistics",
         "sourceUrl": URL,
         "scope": "regular season completed games",
+        "throughWeek": last_completed_week,
+        "weeks": weekly_snapshots,
         "teams": team_leaders
     }
     leaders_path.parent.mkdir(parents=True, exist_ok=True)
-    if not leaders_path.exists() or json.loads(leaders_path.read_text()).get("teams") != team_leaders:
-        leaders_path.write_text(json.dumps(leaders_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print("Wrote", leaders_path, "for", len(team_leaders), "teams")
+    if not leaders_path.exists() or any(
+        json.loads(leaders_path.read_text()).get(key) != leaders_payload[key]
+        for key in ("teams", "weeks", "throughWeek")
+    ):
+        leaders_path.write_text(json.dumps(leaders_payload, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        print("Wrote", leaders_path, "with pregame snapshots for", len(weekly_snapshots), "weeks")
     else:
-        print("Player leader totals unchanged")
+        print("Player season totals unchanged")
     # Each opponent/week is ONE game; aggregate ALL players at each position
     # before averaging. NFL team names are canonicalized for ESPN mapping.
     by_game = defaultdict(lambda: {p: defaultdict(float) for p in POSITIONS})
