@@ -274,3 +274,37 @@ body.pro-mode .pro-section{padding-top:20px}
 
 /* Allow all player-detail columns to scroll instead of compressing labels */
 .pro-weekly-table{min-width:900px}
+
+/* Defense tab: source-backed sacks and interceptions */
+.defense-section{margin-top:18px;padding-bottom:36px}
+.defense-hero{padding:25px 26px;background:linear-gradient(120deg,#14263b,#1e302d);border:1px solid #415b62;border-radius:12px;margin:0 0 16px}
+.defense-hero h2{font:800 43px 'Barlow Condensed',sans-serif;margin:7px 0 8px;color:#ecf4fd}
+.defense-hero p{font-size:12px;line-height:1.65;color:#b6c4d2;max-width:720px;margin:0}
+.defense-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.defense-controls label{display:flex;flex-direction:column;gap:8px;font-size:10px;color:#bde694;font-weight:800;letter-spacing:.8px}
+.defense-controls select,.defense-controls input{background:#243448;border:1px solid #475d71;border-radius:7px;padding:12px;color:#eff6fc;font-size:13px;width:100%;min-width:0}
+.defense-data-status{border:1px solid #496079;background:#17283c;padding:13px 16px;border-radius:8px;font-size:11px;color:#b8cddd;line-height:1.6;margin:15px 0}
+.defense-report-title{font:800 32px 'Barlow Condensed',sans-serif;margin:17px 0 5px}
+.defense-report-intro,.defense-disclaimer{font-size:11px;line-height:1.7;color:#a9b9c9;margin:8px 0 18px}
+.defense-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.defense-scoregroup{border:1px solid #475d6f;border-radius:10px;background:#142335;padding:18px;min-width:0}
+.defense-scoregroup h3,.defense-log h3{color:#d7ebc4;font-size:13px;letter-spacing:.8px;margin:0 0 15px}
+.defense-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.defense-metric{background:#1f3044;border:1px solid #41536a;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.defense-metric small{font-size:10px;line-height:1.4;font-weight:800;color:#b6c4d2}
+.defense-metric strong{font:800 36px 'Barlow Condensed',sans-serif;color:#eed093}
+.defense-metric p{font-size:11px;color:#e2eaf3;margin:0}
+.defense-metric .defense-rank{font-size:10px;color:#bbef8a;font-weight:800}
+.defense-metric .defense-explain{font-size:9px;color:#a4b3c4;font-weight:400;margin-top:6px}
+.defense-foot{font-size:10px;color:#a8bccb;line-height:1.65;margin:13px 0 0}
+.defense-game-logs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:17px}
+.defense-log{border:1px solid #40566b;border-radius:9px;background:#162638;padding:17px;min-width:0}
+.defense-log-scroll{overflow-x:auto;border-radius:6px;border:1px solid #3d5369}
+.defense-log-table{border-collapse:collapse;width:100%;min-width:390px;font-size:11px}
+.defense-log-table th{padding:11px 9px;background:#23374c;font-size:9px;letter-spacing:.5px;color:#b8cbd8;text-align:left;white-space:nowrap}
+.defense-log-table td{padding:11px 9px;border-top:1px solid #34495f;color:#d5e2ec}
+.defense-log-table tbody tr:nth-child(even){background:#1e3043}
+.defense-passer-details summary{cursor:pointer;color:#e4ce9d;white-space:nowrap;font-size:10px;font-weight:700}
+.defense-passer-details p{font-size:10px;margin:6px 0;white-space:normal}
+@media(max-width:950px){.defense-report-grid,.defense-game-logs{grid-template-columns:1fr}}
+@media(max-width:550px){.defense-hero{padding:17px}.defense-hero h2{font-size:32px}.defense-controls{grid-template-columns:1fr}.defense-scoregroup{padding:12px}.defense-metric{padding:10px}.defense-metric strong{font-size:30px}}
