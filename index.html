@@ -23,17 +23,17 @@
     <div><span class="pro-feature-icon">02</span><strong>PLAYER USAGE</strong><small>Workload and opportunity trends</small></div>
     <div><span class="pro-feature-icon">03</span><strong>ADVANCED EFFICIENCY</strong><small>Performance beyond basic totals</small></div>
   </div>
-  <div class="pro-workspace-head" id="pro-workspace"><div><div class="pro-kicker">THE SCOUTING LAB</div><h2>DEFENSE VS. POSITION</h2><p>Select an opposing defense and a skill position to explore the metrics being built into Pro.</p></div><span class="pro-workspace-state"><i></i> RESEARCH PREVIEW</span></div>
+  <div class="pro-workspace-head" id="pro-workspace"><div><div class="pro-kicker">THE SCOUTING LAB</div><h2>DEFENSE VS. POSITION</h2><p>Choose any NFL defense and a position to view opponent production allowed per game from completed games.</p></div><span class="pro-workspace-state"><i></i> RESEARCH PREVIEW</span></div>
   <div class="pro-lab">
     <aside class="pro-lab-sidebar">
       <div class="pro-field-label">01 / OPPONENT DEFENSE</div>
       <label for="proTeam">DEFENSIVE TEAM</label><select id="proTeam" aria-label="Choose opposing defense"><option value="">Choose a team</option></select>
       <div class="pro-field-label">02 / POSITION GROUP</div>
       <div class="pro-positions" role="group" aria-label="Offensive skill position"><button type="button" data-pro-pos="QB" class="selected" aria-pressed="true">QB</button><button type="button" data-pro-pos="RB" aria-pressed="false">RB</button><button type="button" data-pro-pos="WR" aria-pressed="false">WR</button><button type="button" data-pro-pos="TE" aria-pressed="false">TE</button></div>
-      <div class="pro-lab-sidebar-foot"><strong>DATA INTEGRITY FIRST</strong><p>Metrics appear only after we connect a verified historical statistics source. No estimates are presented as facts.</p></div>
+      <div class="pro-lab-sidebar-foot"><strong>DATA INTEGRITY FIRST</strong><p>Defensive allowances are calculated from completed 2026 regular-season NFL player statistics. Numbers are historical team averages, not forecasts.</p></div>
     </aside>
     <div class="pro-lab-main">
-      <div class="pro-lab-title"><div><div class="pro-kicker">POSITION INTELLIGENCE</div><h3 id="proPositionTitle">QUARTERBACK ANALYSIS</h3></div><span class="pro-data-chip">HISTORICAL DATA PENDING</span></div>
+      <div class="pro-lab-title"><div><div class="pro-kicker">POSITION INTELLIGENCE</div><h3 id="proPositionTitle">QUARTERBACK ANALYSIS</h3></div><span class="pro-data-chip">LOADING DEFENSIVE STATISTICS</span></div>
       <div id="proMetrics" class="pro-metrics" aria-live="polite"></div>
       <div class="pro-lab-insight"><span class="pro-insight-label">ANALYST STATUS</span><p id="proDataStatus">Choose a defense to explore available metric categories.</p></div>
     </div>
@@ -70,7 +70,7 @@
     <div><div class="pro-kicker">GRIDIRON PRO / FUTURE MEMBERSHIP</div><h2>BUILT FOR THE<br>DETAIL-OBSESSED.</h2><p>Pro is being developed. The eventual $4.99/month price is only a proposal. No subscription or billing is active.</p></div>
     <div class="pro-price-card"><span>PLANNED PRICING</span><strong>$4.99<small>/mo</small></strong><p>Free matchup information remains available. Advanced metrics arrive once verified sources are integrated.</p><div>NOT AVAILABLE TO PURCHASE</div></div>
   </div>
-  <p class="pro-data-disclosure">Research preview only. Defensive allowance totals and rankings are not yet connected. Metrics will need validated data and commercial usage rights before launch.</p>
+  <p class="pro-data-disclosure">Historical allowance totals use nflverse weekly player statistics (CC BY 4.0; attribution: nflverse). Team averages are descriptive, not predictions. No paid membership is active.</p>
 </section>
 <section id="about" class="about"><h2>About Gridiron Intel</h2><p>Built for fans who want more than a scoreboard. This starter edition uses ESPN's unofficial public endpoints. Data fields, odds and injuries can be incomplete, delayed or unavailable. Historical head-to-head stats and advanced efficiency metrics are planned but not yet integrated.</p></section><footer>GRIDIRON INTEL • NOT AFFILIATED WITH ESPN OR THE NFL</footer></main></div>
 <div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><button id="close" aria-label="Close report">✕</button></div><div id="report"></div></div></div><script src="player-lab.js"></script><script src="pro.js"></script><script src="script.js"></script><script src="install.js"></script></body></html>
