@@ -328,3 +328,10 @@ body.pro-mode .pro-section{padding-top:20px}
 .pro-team-pressure-table .pro-player-details p{line-height:1.5;margin:7px 0}
 .pro-defense-link{white-space:nowrap}
 @media(max-width:680px){.pro-positions .pro-team-button{grid-column:1 / -1}.pro-breakdown-toolbar{gap:12px}}
+
+/* Pro source status and on-demand retry */
+.pro-status-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#proRefreshStats{background:#263a50;border:1px solid #92784f;color:#f0d094;font-size:10px;font-weight:800;padding:9px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+#proRefreshStats:hover{background:#344c61}
+#proRefreshStats:focus-visible{outline:2px solid #efce8b;outline-offset:2px}
+@media(max-width:680px){.pro-status-actions{justify-content:flex-start}}
