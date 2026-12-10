@@ -47,7 +47,9 @@
   NYJ:"New York Jets",PHI:"Philadelphia Eagles",PIT:"Pittsburgh Steelers",SEA:"Seattle Seahawks",SF:"San Francisco 49ers",TB:"Tampa Bay Buccaneers",TEN:"Tennessee Titans",WAS:"Washington Commanders"
  };
  const TEAM_CODES={LA:"LAR",WSH:"WAS",JAX:"JAC"};
- let feed=null,feedError="",lastFetch=0;
+ const snapshot=window.GridironStatsSnapshot||null;
+ let feed=snapshot?.defense?.schemaVersion===2?snapshot.defense:null,feedError="",lastFetch=0;
+ let feedSource=feed?"bundled snapshot":"";
  async function loadDefenseFeed(season=2026){
   const year=Number(season)||2026,now=Date.now();
   if(feed?.season===year&&now-lastFetch<300000)return;
@@ -66,12 +68,17 @@
     fresh=body;break;
    }catch(err){errors.push(String(err.message||err));}
   }
-  if(fresh)feed=fresh;
-  else {feedError="Website and public GitHub data unavailable: "+errors.join("; ");if(feed?.season!==year)feed=null;}
+  if(fresh){feed=fresh;feedSource="live published data";feedError="";}
+  else {
+   feedError="Live data not reachable: "+errors.join("; ");
+   if(feed?.season!==year){feed=null;feedSource="";}
+   else feedSource="bundled snapshot";
+  }
   render();
  }
  let selectedPosition="QB",selectedTeam="",selectedWindow="season",selectedCode="",teams=[];
- let pressureFeed=null,pressureError="",pressureLoading=false,pressureLastAttempt=0;
+ let pressureFeed=snapshot?.pressure?.schemaVersion===1?snapshot.pressure:null,pressureError="",pressureLoading=false,pressureLastAttempt=0;
+ let pressureSource=pressureFeed?"bundled snapshot":"";
  const PRESSURE_RAW="https://raw.githubusercontent.com/ChuyChente/-gridiron-intel/main/data/";
  async function loadPressure(season){
   const yr=Number(season)||2026,now=Date.now();
@@ -88,10 +95,11 @@
      if(!response.ok)throw Error("HTTP "+response.status);
      const data=await response.json();
      if(Number(data.season)!==yr||data.schemaVersion!==1||Object.keys(data.teams||{}).length!==32)throw Error("Dataset incomplete");
-     pressureFeed=data;pressureError="";break;
+     pressureFeed=data;pressureSource="live published data";pressureError="";break;
     }catch(error){problems.push(String(error.message||error));}
    }
-   if(pressureFeed?.season!==yr){pressureFeed=null;pressureError="Pressure data unavailable: "+problems.join("; ");}
+   if(pressureFeed?.season!==yr){pressureFeed=null;pressureSource="";pressureError="Pressure data unavailable: "+problems.join("; ");}
+   else if(problems.length){pressureSource="bundled snapshot";pressureError="Live updates unavailable. Showing the last published snapshot.";}
   }finally{pressureLoading=false;render();}
  }
  function numberText(value,decimals=1){
@@ -126,7 +134,7 @@
    {name:"INTERCEPTIONS THROWN",group:off,key:"interceptionsThrown",rankKey:"interceptionsThrownPgRankMost",desc:"Interceptions thrown by this team's passers"}
   ];
   if(chip)chip.textContent=windowLabel.toUpperCase()+" · "+pressureFeed.throughWeek+" WKS";
-  note.textContent=current.name+" · "+year+" regular season through Week "+pressureFeed.throughWeek+" · "+windowLabel+" · Published "+String(pressureFeed.updated||"").slice(0,10)+" · Defensive and offensive categories are separated.";
+  note.textContent=current.name+" · "+year+" season through Week "+pressureFeed.throughWeek+" · "+windowLabel+" · "+pressureSource+" (published "+String(pressureFeed.updated||"").slice(0,10)+"). Defensive and offensive categories are separated.";
   for(const item of report){
    const container=document.createElement("article");container.className="pro-metric pro-pressure-metric";
    const label=document.createElement("div");label.className="pro-metric-label";label.textContent=item.name;
@@ -249,7 +257,7 @@
   if(chip)chip.textContent=rows?"PUBLISHED "+windowLabel.toUpperCase()+" DATA":"NO VERIFIED DATA";
   const fresh=feed?.updated&&Number.isFinite(Date.parse(feed.updated))&&Date.now()-Date.parse(feed.updated)<8*86400000;
   if(current&&rows){
-   note.textContent=current.name+" · "+selectedPosition+" · "+windowLabel+" · "+info.games+" completed defensive games in full sample. Source through Week "+info.throughWeek+"; file updated "+feed.updated.slice(0,10)+(fresh?".":" (source may be stale).")+" Combined opponent position totals, NOT individual-player averages.";
+   note.textContent=current.name+" · "+selectedPosition+" · "+windowLabel+" · "+info.games+" games · Through Week "+info.throughWeek+" · "+feedSource+" (source updated "+feed.updated.slice(0,10)+")."+(fresh?"":" Data may be out of date.")+" Combined opponent position totals, not single-player averages.";
   }else if(feedError){
    note.textContent="Unable to retrieve the detailed dataset: "+feedError+"; older/incomplete values will not be presented as verified.";
   }else note.textContent=current?"Loading detailed league data for "+current.name+"…":"Select a defense to see verified per-game position-group averages.";
