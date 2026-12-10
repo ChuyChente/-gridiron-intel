@@ -484,3 +484,13 @@ body.pro-mode .pro-section{padding-top:20px}
  .select{margin-left:0}
  .mobile-bottom-nav{gap:6px;padding-left:8px;padding-right:8px}
 }
+
+/* Matchup-specific, sourced scouting notes */
+.scouting-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.scouting-item{display:flex;align-items:start;gap:10px;padding:11px 12px;border:1px solid #344d61;background:#1c2d40;border-radius:8px}
+.scouting-item-icon{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#2f453b;color:#c7f296;font-size:14px;font-weight:800}
+.scouting-item-copy{min-width:0;flex:1}
+.scouting-item-copy strong{display:block;color:#e6f0fb;font-size:12px;line-height:1.35}
+.scouting-item-copy p{font-size:11px;color:#adbfce;line-height:1.65;margin:4px 0 0}
+.scouting-disclosure{margin:13px 0 0;color:#8fa4b8;font-size:10px;line-height:1.7;border-top:1px solid #314355;padding-top:12px}
+@media(max-width:700px){.scouting-item{padding:12px;gap:10px}.scouting-item-copy strong{font-size:13px}.scouting-item-copy p{font-size:12px}}
