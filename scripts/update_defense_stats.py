@@ -150,7 +150,7 @@ def main():
     if DEST.exists():
         try:
             prev = json.loads(DEST.read_text())
-            if prev.get("teams") == payload["teams"] and prev.get("throughWeek")==payload.get("throughWeek"):
+            if (prev.get("teams") == payload["teams"] and prev.get("throughWeek")==payload.get("throughWeek") and prev.get("schemaVersion")==payload.get("schemaVersion")):
                 print("No new games or stat revisions; unchanged")
                 return
         except (ValueError, OSError):
