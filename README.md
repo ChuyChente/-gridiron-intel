@@ -76,3 +76,9 @@ Open the **Gridiron Pro** tab at `#pro`, or click a game and choose one of its d
 **This is a UI preview only. No payments, accounts, Pro entitlement checks, or full defense-vs-position data feeds have been implemented.** The dashboard deliberately shows dashes and *Data pending* for metrics that do not have a verified underlying source. It does not generate odds, player prop predictions, or wagering recommendations.
 
 Before enabling paid memberships, integrate reliable historical player-game data, build and validate the defense-vs-position aggregation logic, confirm commercial data licensing, implement secure billing/authentication on a backend, and provide the required subscription and privacy disclosures.
+
+## Gridiron Pro visual redesign
+
+The Pro workspace now has its own gold-accented analyst lab, scouting hero, position-specific QB/RB/WR/TE panels, defensive team selector, roadmap, and proposed membership preview. The original free matchup dashboard remains separate. Use `#pro` to open the scouting lab directly.
+
+**Important:** This is a visually distinct product preview, not paid access. Opponent allowance metrics still show `Data pending` until a verified and commercially licensed data feed is connected; no billing or player prop recommendations are provided.
