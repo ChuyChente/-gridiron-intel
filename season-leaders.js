@@ -25,11 +25,11 @@
   const sections=categories.map(([key,title])=>{
    const leaders=values?.[key]||[];
    const body=leaders.length?leaders.map((p,i)=>
-    '<div class="team-leader-line"><span>'+(i===0?'<strong>★ </strong>':"")+escape(p.name)+'</span><b>'+Number(p.yards).toLocaleString("en-US",{maximumFractionDigits:1})+' YDS</b></div>'
+    '<div class="team-leader-line"><span>'+(i===0?'<strong>★ </strong>':"")+escape(p.name)+'</span><b>'+Number(p.yards).toLocaleString("en-US",{maximumFractionDigits:1})+' SEASON YDS</b></div>'
    ).join(""):'<p class="team-leader-unavailable">Season totals not available</p>';
    return '<div class="team-leader-category"><h4>'+title+'</h4>'+body+'</div>';
   }).join("");
-  return '<section class="panel team-leader-panel"><div class="team-leader-heading"><span class="team-leader-abbr">'+escape(team.abbr)+'</span><div><small>SEASON PLAYER LEADERS</small><h3>'+escape(team.name)+'</h3></div></div>'+sections+'</section>';
+  return '<section class="panel team-leader-panel"><div class="team-leader-heading"><span class="team-leader-abbr">'+escape(team.abbr)+'</span><div><small>2026 SEASON · TEAM LEADERS</small><h3>'+escape(team.name)+'</h3></div></div>'+sections+'</section>';
  }
  async function render(game,season){
   const root=document.getElementById("seasonTeamLeaders");
@@ -37,7 +37,7 @@
   const parent=root.closest(".team-leader-section");
   const year=Number(season)||2026;
   const title=parent?.querySelector(".team-leader-intro h3");
-  if(title)title.textContent=year+" Season Leaders by Team";
+  if(title)title.textContent=year+" Team Season Leaders";
   root.innerHTML='<p class="team-leader-loading">Loading '+year+' season statistics…</p>';
   let feed=null,error="";
   try{feed=await load(year);}catch(e){error=e.message||"Season totals unavailable";}
@@ -46,7 +46,7 @@
   const existing=parent?.querySelector(".team-leader-source");if(existing)existing.remove();
   const footer=document.createElement("p");
   footer.className="team-leader-source";
-  footer.textContent=feed?("Source: nflverse weekly player statistics · Regular season · Updated "+String(feed.updated||"").slice(0,10)+" · Totals, not game forecasts."):("Season data unavailable: "+error+" Team panels will populate when the dataset is published.");
+  footer.textContent=feed?("Source: nflverse weekly player statistics · Regular season · Updated "+String(feed.updated||"").slice(0,10)+" · These are season-to-date player totals, never individual game totals."):("Season data unavailable: "+error+" Team panels will populate when the dataset is published.");
   parent?.append(footer);
  }
  window.GridironSeasonLeaders={render};
