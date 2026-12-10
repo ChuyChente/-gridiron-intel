@@ -17,6 +17,7 @@
   "gameRecords": 386,
   "methodology": "Aggregate each offensive player-game row by opposing defense, opponent and week. Sum all players at each position before dividing by the defensive team's completed games. Every position-group yardage total is COMBINED across players, not an individual matchup. Rank 1 means MOST allowed.",
   "missingOptionalFields": [],
+  "schemaVersion": 2,
   "scope": "Regular season, QB/RB/WR/TE position group totals",
   "season": 2026,
   "source": "nflverse weekly player statistics",
@@ -25448,5 +25449,5 @@
     }
   },
   "throughWeek": 13,
-  "updated": "2026-12-10T09:38:08+00:00"
+  "updated": "2026-12-10T09:39:55+00:00"
 }
