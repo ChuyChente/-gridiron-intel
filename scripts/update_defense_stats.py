@@ -14,7 +14,7 @@ from pathlib import Path
 
 SEASON = int(os.getenv("NFL_SEASON") or (
     datetime.now(timezone.utc).year -
-    (1 if datetime.now(timezone.utc).month < 3 else 0)
+    (1 if datetime.now(timezone.utc).month < 8 else 0)
 ))
 URL = ("https://github.com/nflverse/nflverse-data/releases/download/"
        f"stats_player/stats_player_week_{SEASON}.csv")
