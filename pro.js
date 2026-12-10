@@ -8,6 +8,12 @@
   WR:[["WR receiving yards allowed / game","receivingYardsPg","Combined receiver production"],["WR receptions allowed / game","receptionsPg","Completed catches by wide receivers"],["WR receiving TDs allowed / game","receivingTdsPg","Touchdown catches by receivers"],["WR targets faced / game","targetsPg","Targets thrown to wide receivers"]],
   TE:[["TE receiving yards allowed / game","receivingYardsPg","Combined tight-end receiving production"],["TE receptions allowed / game","receptionsPg","Completed catches by tight ends"],["TE receiving TDs allowed / game","receivingTdsPg","Touchdown catches by tight ends"],["TE targets faced / game","targetsPg","Targets thrown to tight ends"]]
  };
+ const FULL_LEAGUE={
+  ARI:"Arizona Cardinals",ATL:"Atlanta Falcons",BAL:"Baltimore Ravens",BUF:"Buffalo Bills",CAR:"Carolina Panthers",CHI:"Chicago Bears",CIN:"Cincinnati Bengals",CLE:"Cleveland Browns",
+  DAL:"Dallas Cowboys",DEN:"Denver Broncos",DET:"Detroit Lions",GB:"Green Bay Packers",HOU:"Houston Texans",IND:"Indianapolis Colts",JAC:"Jacksonville Jaguars",KC:"Kansas City Chiefs",
+  LAC:"Los Angeles Chargers",LAR:"Los Angeles Rams",LV:"Las Vegas Raiders",MIA:"Miami Dolphins",MIN:"Minnesota Vikings",NE:"New England Patriots",NO:"New Orleans Saints",NYG:"New York Giants",
+  NYJ:"New York Jets",PHI:"Philadelphia Eagles",PIT:"Pittsburgh Steelers",SEA:"Seattle Seahawks",SF:"San Francisco 49ers",TB:"Tampa Bay Buccaneers",TEN:"Tennessee Titans",WAS:"Washington Commanders"
+ };
  const TEAM_CODES={LA:"LAR",WSH:"WAS",JAX:"JAC"};
  let feed=null,feedError="",lastFetch=0;
  async function loadDefenseFeed(season=2026){
@@ -26,19 +32,30 @@
  let selectedPosition="QB",selectedTeam="",teams=[];
  const byId=id=>document.getElementById(id);
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- function updateTeamChoices(games){
-  const map=new Map();
-  for(const g of games||[])for(const team of [g.away,g.home])if(team?.id)map.set(String(team.id),{id:String(team.id),name:team.name,abbr:team.abbr});
+ let lastGames=[];
+ function rebuildTeams(){
+  const map=new Map(Object.entries(FULL_LEAGUE).map(([code,name])=>[code,{id:"nfl:"+code,name,abbr:code}]));
+  for(const game of lastGames)for(const t of [game.away,game.home]){
+   if(!t?.id)continue;
+   const code=TEAM_CODES[t.abbr]||t.abbr;
+   if(!Object.prototype.hasOwnProperty.call(FULL_LEAGUE,code))continue;
+   map.set(code,{id:String(t.id),name:t.name,abbr:code});
+  }
   teams=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  const select=byId("proTeam");
-  if(!select)return;
+  const select=byId("proTeam");if(!select)return;
+  const prior=teams.find(t=>t.id===selectedTeam);
+  const previouslyChosenCode=prior?.abbr||(selectedTeam.startsWith("nfl:")?selectedTeam.slice(4):"");
   select.replaceChildren();
-  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose a defense";select.add(placeholder);
-  for(const team of teams){const option=document.createElement("option");option.value=team.id;option.textContent=team.name;select.add(option);}
-  if(!map.has(selectedTeam))selectedTeam="";
+  const empty=document.createElement("option");empty.value="";empty.textContent="Choose a defense";select.add(empty);
+  for(const t of teams){const option=document.createElement("option");option.value=t.id;option.textContent=t.name;select.add(option);}
+  if(!teams.some(t=>t.id===selectedTeam)){selectedTeam=teams.find(t=>t.abbr===previouslyChosenCode)?.id||"";}
   select.value=selectedTeam;
-  loadDefenseFeed(window.GridironNFLSeason||2026);
   render();
+ }
+ function updateTeamChoices(games){
+  lastGames=games||[];
+  rebuildTeams();
+  loadDefenseFeed(window.GridironNFLSeason||2026);
  }
  function render(){
   const metrics=byId("proMetrics"),note=byId("proDataStatus");
@@ -82,6 +99,8 @@
   }
  }
  function init(){
+  rebuildTeams();
+  loadDefenseFeed(2026);
   byId("proTeam")?.addEventListener("change",e=>selectTeam(e.target.value));
   document.querySelectorAll("[data-pro-pos]").forEach(button=>button.addEventListener("click",()=>{selectedPosition=button.dataset.proPos;render();}));
   render();
