@@ -43,8 +43,8 @@ function renderMatchupLeaders(summary,game){
  ).join("");
  const status=game?.status||"upcoming";
  const message=status==="upcoming"?
- "Game leaders will appear after kickoff once ESPN publishes player statistics. Use the Player Leaders tab for season rankings.":
- "ESPN has not published individual game leaders for this matchup. Use the Player Leaders tab for season rankings.";
+ "Game leaders will appear after kickoff once ESPN publishes player statistics. Season-long statistics are not included in this game report.":
+ "ESPN has not published individual game leaders for this matchup. Season-long statistics are not included in this game report.";
  return panel("Game player leaders","<p>"+message+"</p>");
 }
 async function openGame(game,changeUrl=true){showModal();el("dialogTitle").textContent=game.away.abbr+" @ "+game.home.abbr;el("report").innerHTML='<div class="placeholder">Loading scouting report…</div>';if(changeUrl)history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}&season=${state.season}&type=${state.seasonType}&week=${state.week}`);let summary={};try{const response=await fetch(`${API}/summary?event=${encodeURIComponent(game.id)}`);if(response.ok)summary=await response.json();}catch(error){console.warn("Game detail data unavailable",error);}if(el("overlay").classList.contains("hidden"))return;const competition=summary.header?.competitions?.[0]||{};const scoreboard=`<div class="versus"><div><strong>${safe(game.away.abbr)}</strong><small>${safe(game.away.name)}</small><small>${safe(game.away.record)}</small></div><div><strong>${safe(game.away.score)} : ${safe(game.home.score)}</strong><small>${safe(game.statusText)}</small></div><div><strong>${safe(game.home.abbr)}</strong><small>${safe(game.home.name)}</small><small>${safe(game.home.record)}</small></div></div>`;const info=panel("Game information",entry("Kickoff",game.kickoff)+entry("Venue",game.venue)+entry("Broadcast",game.broadcast)+entry("Game status",game.statusText));const overviewHTML=panel("Matchup overview",entry("Away team",game.away.name)+entry("Home team",game.home.name)+entry("Venue",game.venue));const teamPanels=(summary.boxscore?.teams||[]).map(t=>panel(t.team?.displayName||"Team statistics",(t.statistics||[]).slice(0,12).map(s=>entry(s.label||s.name,s.displayValue||s.value)).join("")||"<p>No box-score statistics yet.</p>")).join("");const injuries=summary.injuries||[];let injuryHTML="<p>Injury listings aren't available in this game feed. Confirm final statuses with official NFL or team injury reports.</p>";if(injuries.length){injuryHTML=injuries.map(group=>{const players=group.injuries||[];return`<h4>${safe(group.team?.displayName||"Team")}</h4>`+players.slice(0,12).map(p=>entry(p.athlete?.displayName||"Player",p.status||p.type?.description||"Listed")).join("");}).join("");}const leaders=renderMatchupLeaders(summary,game);const notes=panel("Scouting notes","<p>Compare team production, player output and injury status using the available data above. Not all advanced metrics are available in this first release.</p><p class='smallNote'>Data from ESPN's unofficial public feed. Statistics and injury updates may be incomplete or delayed.</p>");el("report").innerHTML=scoreboard+`<div class="reportGrid">${info}${overviewHTML}${teamPanels||panel("Team comparison","<p>Box-score data typically becomes available once the game begins. Pre-game advanced team rankings are planned for a later release.</p>")}${panel("Injury tracker",injuryHTML)}${leaders}${notes}</div>`; }
@@ -97,63 +97,21 @@ async function updateScheduleContext(preferHash=true){
  setSeasonLabel();updateWeekOptions();
 }
 
-const LEADER_FEED="https://site.api.espn.com/apis/site/v3/sports/football/nfl/leaders";
-const leaderAliases={passingYards:["passingYards"],passingTouchdowns:["passingTouchdowns"],rushingYards:["rushingYards"],rushingTouchdowns:["rushingTouchdowns"],receivingYards:["receivingYards"],receivingTouchdowns:["receivingTouchdowns"],totalTackles:["totalTackles","tackles"],sacks:["sacks"],interceptions:["interceptions","defensiveInterceptions"]};
-let leaderCategories=[],loadedLeadersSeason=0,leaderRequest=0;
-function getLeaderCategories(data){const root=data.leaders||data;return Array.isArray(root)?root:Array.isArray(root.categories)?root.categories:Array.isArray(data.categories)?data.categories:[];}
-function showLeaderCategory(){
- const key=el("leaderCategory").value,aliases=leaderAliases[key]||[key],grid=el("leaderGrid");grid.replaceChildren();
- const category=leaderCategories.find(c=>aliases.some(name=>String(c.name).toLowerCase()===name.toLowerCase()));
- if(!category){el("leadersStatus").textContent="This category is unavailable from ESPN.";grid.innerHTML='<div class="placeholder">No stats for that category. Try selecting a different statistic.</div>';return;}
- el("leadersStatus").textContent=(category.displayName||category.name)+" · "+state.season+" season";
- const rows=(category.leaders||[]).filter(p=>p&&p.athlete);
- if(!rows.length){grid.innerHTML='<div class="placeholder">No players have been listed in this category yet.</div>';return;}
- rows.forEach((p,i)=>{
-  const card=document.createElement("div");card.className="leaderCard";
-  const athlete=p.athlete||{},team=athlete.team||p.team||{};
-  card.innerHTML='<span class="leaderRank">#'+(i+1)+'</span><div class="leaderIdentity"><strong>'+safe(athlete.displayName||athlete.fullName||"Unknown player")+'</strong><small>'+safe(team.abbreviation||team.displayName||"NFL")+'</small></div><span class="leaderNumber">'+safe(p.displayValue??p.value??"—")+'</span>';
-  grid.append(card);
- });
+function setupNavigation(){
+ document.querySelectorAll("[data-view]").forEach(link=>link.addEventListener("click",e=>{
+  e.preventDefault();
+  const view=link.dataset.view;
+  const about=view==="about";
+  el("matchups").classList.toggle("hidden",about);
+  el("about").classList.toggle("hidden",!about);
+  document.querySelector(".stats").classList.toggle("hidden",about);
+  document.querySelector(".select").classList.toggle("hidden",about);
+  document.querySelector(".intro h1").textContent=about?"About Gridiron Intel":"Weekly Matchups";
+  document.querySelector(".intro p").textContent=about?"Football analysis and available data sources.":"Every game. One dashboard. Click a matchup for the full available breakdown.";
+  document.querySelectorAll("[data-view]").forEach(item=>item.classList.toggle("active",item.dataset.view===view));
+  history.replaceState(null,"",location.pathname+location.search+(about?"#about":""));
+ }));
 }
-async function loadLeaders(force=false){
- if(!force&&loadedLeadersSeason===state.season&&leaderCategories.length){showLeaderCategory();return;}
- const request=++leaderRequest;
- el("leadersStatus").textContent="Loading "+state.season+" NFL leaders…";
- el("leaderGrid").innerHTML='<div class="placeholder">Loading player rankings…</div>';
- try{
-  const response=await fetch(LEADER_FEED+"?season="+encodeURIComponent(state.season)+"&seasontype=2",{cache:"no-store"});
-  if(!response.ok)throw Error("HTTP "+response.status);
-  const data=await response.json();
-  if(request!==leaderRequest)return;
-  const categories=getLeaderCategories(data).filter(c=>Array.isArray(c.leaders));
-  if(!categories.length)throw Error("No leader categories returned");
-  leaderCategories=categories;loadedLeadersSeason=state.season;showLeaderCategory();
- }catch(error){
-  if(request!==leaderRequest)return;
-  console.warn("Leader feed failed",error);
-  el("leadersStatus").textContent="Live player rankings unavailable.";
-  el("leaderGrid").innerHTML='<div class="placeholder">The NFL leaders feed is unavailable right now. Try Refresh leaders, or <a href="https://www.espn.com/nfl/stats/player" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">view NFL leaders on ESPN</a>.</div>';
- }
-}
-function setPage(view,updateUrl=true){
- if(!["matchups","leaders","about"].includes(view))view="matchups";
- document.querySelectorAll("[data-view]").forEach(a=>a.classList.toggle("active",a.dataset.view===view));
- for(const id of ["matchups","leaders","about"])el(id).classList.toggle("hidden",id!==view);
- document.querySelector(".stats").classList.toggle("hidden",view!=="matchups");
- document.querySelector(".select").classList.toggle("hidden",view!=="matchups");
- document.querySelector(".intro h1").textContent=view==="leaders"?"Player Leaders":view==="about"?"About Gridiron Intel":"Weekly Matchups";
- document.querySelector(".intro p").textContent=view==="leaders"?"NFL season-long player rankings across key statistical categories.":view==="about"?"Football analysis and data sources.":"Every game. One dashboard. Click a matchup for the full available breakdown.";
- if(updateUrl)history.replaceState(null,"",location.pathname+location.search+(view==="matchups"?"":"#"+view));
- if(view==="leaders")loadLeaders();
-}
-function setupLeaders(){
- document.querySelectorAll("[data-view]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setPage(a.dataset.view);}));
- el("leaderCategory").addEventListener("change",showLeaderCategory);
- el("leadersRefresh").addEventListener("click",()=>loadLeaders(true));
- if(location.hash==="#leaders")setPage("leaders",false);
- else if(location.hash==="#about")setPage("about",false);
-}
-
 async function init(){
  const weekControl=el("week");
  try{await updateScheduleContext(true);}
@@ -170,7 +128,7 @@ async function init(){
  el("close").addEventListener("click",()=>{hideModal();history.replaceState(null,"",location.pathname+location.search);});
  el("overlay").addEventListener("click",e=>{if(e.target===el("overlay")){hideModal();history.replaceState(null,"",location.pathname+location.search);}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!el("overlay").classList.contains("hidden")){hideModal();history.replaceState(null,"",location.pathname+location.search);}});
- setupLeaders();
+ setupNavigation();
  await loadGames();
  const hash=new URLSearchParams(location.hash.slice(1));
  const requested=hash.get("game");
@@ -184,7 +142,7 @@ async function init(){
    if(old!==current)history.replaceState(null,"",location.pathname+location.search);
   }catch(e){console.warn("Unable to refresh NFL calendar",e);}
   await loadGames();
-  if(!el('leaders').classList.contains('hidden'))await loadLeaders(true);
+
  },120000);
 }
 init();
