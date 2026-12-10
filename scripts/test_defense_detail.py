@@ -51,6 +51,13 @@ class DefensiveCalculatorTests(unittest.TestCase):
         self.assertEqual(giant["allPositionPassingYardsPg"],200)
         self.assertEqual(giant["allPositionReceivingYardsPg"],280)
         self.assertEqual(len(giant["positions"]["WR"]["weekly"]),4)
+        # Per-player breakout must add up to the visible weekly group total.
+        for game in giant["positions"]["WR"]["weekly"]:
+            self.assertEqual(sum(p["yards"] for p in game["players"]),game["yards"])
+            self.assertEqual(len(game["players"]),1)
+            self.assertEqual(game["players"][0]["yards"],250)
+        self.assertEqual(giant["passingReceivingReconciliationGapPg"],80)
+
 
     def test_duplicate_player_week_cannot_double_counts(self):
         copy=self.rows+[dict(self.rows[0])]
