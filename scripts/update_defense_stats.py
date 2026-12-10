@@ -51,6 +51,23 @@ def main():
         raise RuntimeError("Missing team field; expected recent_team or team")
     if not required.issubset(rows[0]):
         raise RuntimeError("Unexpected dataset columns: " + str(sorted(required - set(rows[0]))))
+    # Pressure and turnover team profiles use the same verified weekly release.
+    from pressure_turnovers import build_pressure
+    pressure = build_pressure(rows, SEASON)
+    pressure["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pressure["sourceUrl"] = URL
+    pressure_path = Path("data") / f"team-pressure-turnovers-{SEASON}.json"
+    pressure_path.parent.mkdir(parents=True,exist_ok=True)
+    try:
+        previous = json.loads(pressure_path.read_text()) if pressure_path.exists() else {}
+    except (OSError, ValueError):
+        previous = {}
+    if (previous.get("teams") != pressure["teams"] or
+        previous.get("schemaVersion") != pressure["schemaVersion"]):
+        pressure_path.write_text(json.dumps(pressure,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+        print("Wrote",pressure_path,"for",len(pressure["teams"]),"teams")
+    else:
+        print("Sacks and interceptions unchanged")
     # Season leaders and immutable pregame weekly snapshots from completed games.
     # For week W, use ONLY rows from weeks < W, so the chosen game's
     # later/final statistics cannot leak into its pregame season leaders.
