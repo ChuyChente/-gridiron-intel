@@ -169,3 +169,14 @@ After the production deployment, test (in a private browser window):
 - `https://gridiron-intel.vtgrdinich.workers.dev/robots.txt` (plain text, HTTP 200)
 
 Then click **Verify** in Google Search Console. The GitHub repository and GitHub stats workflow alone do **not** deploy this website. Until Cloudflare uses this new build configuration and deploys it, Search Console verification will still fail.
+
+## Featured Matchup: expanded free weekly preview
+
+The Featured Matchup on the public homepage is now a distinctly richer editorial feature than regular game cards. It retains matchup records, kickoff, game status and three season-to-date players to watch, and adds:
+
+- **Why this game**: identifies same-division games or two winning-record teams when supported by the available scoreboard record, otherwise explains the published selection rule (upcoming first, highest combined win percentage).
+- **Key statistical battles**: compares offensive sacks allowed with opponent defensive sacks made; interceptions thrown with defensive interceptions forced; QB passing yards and RB rushing yards allowed per game, using the published snapshots when available.
+- **Recent form**: each side's most recent five verified completed regular-season results prior to the featured matchup, fetched from ESPN team schedule data.
+- **Head-to-head history**: up to three verified earlier meetings from the selected season and the preceding two regular seasons via ESPN team schedules.
+
+The expanded data only appears inside the Featured Matchup. Ordinary game cards remain quick and tappable. Older-week previews do not misuse later-week aggregate defensive statistics, and missing schedule comparisons are explicitly identified as unavailable. These historical comparisons are descriptive and not forecasts. ESPN's site API is unofficial and historical schedule availability may vary.
