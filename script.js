@@ -10,7 +10,7 @@ function team(row){const t=row?.team||{};return{id:t.id,abbr:t.abbreviation||"NF
 function eventToGame(event){const contest=event.competitions?.[0]||{};const rows=contest.competitors||[];const home=rows.find(c=>c.homeAway==="home");const away=rows.find(c=>c.homeAway==="away");if(!home||!away)return null;return{id:String(event.id),date:event.date,kickoff:kickoff(event.date),status:status(event),statusText:event.status?.type?.shortDetail||"Scheduled",home:team(home),away:team(away),venue:contest.venue?.fullName||"Venue not listed",broadcast:contest.broadcasts?.flatMap(b=>b.names||[])?.join(", ")||"Not listed"};}
 function teamHTML(t){return `<div class="team"><div class="teamInfo"><div class="abbr">${safe(t.abbr)}</div><div style="min-width:0"><div class="teamName">${safe(t.name)}</div><div class="record">${safe(t.record)}</div></div></div><span class="score">${safe(t.score)}</span></div>`;}
 function render(){const games=state.games.filter(g=>state.filter==="all"||g.status===state.filter);el("games").textContent=state.games.length;el("live").textContent=state.games.filter(g=>g.status==="live").length;el("final").textContent=state.games.filter(g=>g.status==="final").length;const grid=el("grid");grid.replaceChildren();if(!games.length){grid.innerHTML='<div class="placeholder">No matchups found for this filter and week. Select another filter or week.</div>';return;}games.forEach(g=>{const card=document.createElement("article");card.className="game";card.tabIndex=0;card.role="button";card.setAttribute("aria-label",g.away.name+" at "+g.home.name+" matchup details");card.innerHTML=`<div class="meta"><span>${safe(g.kickoff)}</span><span class="pill ${g.status}">${safe(g.statusText)}</span></div>${teamHTML(g.away)}${teamHTML(g.home)}<div class="bottom"><span>${safe(g.venue)}</span><span class="action">VIEW REPORT ↗</span></div>`;card.addEventListener("click",()=>openGame(g));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGame(g);}});grid.append(card);});}
-async function loadGames(){const id=++state.request;el("grid").innerHTML='<div class="placeholder">Loading this week’s NFL games…</div>';el("dataStatus").textContent="LOADING";try{const response=await fetch(`${API}/scoreboard?dates=${state.season}&seasontype=${state.seasonType}&week=${state.week}`,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(id!==state.request)return;state.games=(data.events||[]).map(eventToGame).filter(Boolean).sort((a,b)=>new Date(a.date)-new Date(b.date));el("dataStatus").textContent="CONNECTED";el("updated").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});render();window.GridironNFLSeason=state.season;window.GridironPro?.updateTeams(state.games);window.GridironPlayerLab?.updateGames(state.games,state.season);}catch(error){if(id!==state.request)return;state.games=[];el("dataStatus").textContent="OFFLINE";el("updated").textContent="Feed unavailable";el("games").textContent=el("live").textContent=el("final").textContent="—";el("grid").innerHTML='<div class="placeholder">Could not connect to the ESPN scoreboard. Verify your internet connection or try Refresh. This feed is unofficial and may change.</div>';console.error("Scoreboard failed",error);}}
+async function loadGames(){const id=++state.request;el("grid").innerHTML='<div class="placeholder">Loading this week’s NFL games…</div>';el("dataStatus").textContent="LOADING";try{const response=await fetch(`${API}/scoreboard?dates=${state.season}&seasontype=${state.seasonType}&week=${state.week}`,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(id!==state.request)return;state.games=(data.events||[]).map(eventToGame).filter(Boolean).sort((a,b)=>new Date(a.date)-new Date(b.date));el("dataStatus").textContent="CONNECTED";el("updated").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});render();window.GridironNFLSeason=state.season;window.GridironDefense?.load(state.season);window.GridironPro?.updateTeams(state.games);window.GridironPlayerLab?.updateGames(state.games,state.season);}catch(error){if(id!==state.request)return;state.games=[];el("dataStatus").textContent="OFFLINE";el("updated").textContent="Feed unavailable";el("games").textContent=el("live").textContent=el("final").textContent="—";el("grid").innerHTML='<div class="placeholder">Could not connect to the ESPN scoreboard. Verify your internet connection or try Refresh. This feed is unofficial and may change.</div>';console.error("Scoreboard failed",error);}}
 const entry=(name,value)=>`<div class="entry"><span>${safe(name)}</span><b>${safe(value)}</b></div>`;
 const panel=(title,body)=>`<section class="panel"><h3>${safe(title)}</h3>${body}</section>`;
 function showModal(){el("overlay").classList.remove("hidden");document.body.style.overflow="hidden";}
@@ -69,13 +69,13 @@ async function updateScheduleContext(preferHash=true){
 }
 
 function openView(view,updateHash=true){
- const chosen=["matchups","pro","about"].includes(view)?view:"matchups";
- for(const name of ["matchups","pro","about"])el(name).classList.toggle("hidden",name!==chosen);
+ const chosen=["matchups","defense","pro","about"].includes(view)?view:"matchups";
+ for(const name of ["matchups","defense","pro","about"])el(name).classList.toggle("hidden",name!==chosen);
  document.body.classList.toggle("pro-mode",chosen==="pro");
  document.querySelector(".stats").classList.toggle("hidden",chosen!=="matchups");
  document.querySelector(".select").classList.toggle("hidden",chosen!=="matchups");
- const title={matchups:"Weekly Matchups",pro:"Gridiron Pro",about:"About Gridiron Intel"};
- const subtitle={matchups:"Every game. One dashboard. Click a matchup for the full available breakdown.",pro:"Defensive matchup intelligence, organized by offensive skill position.",about:"Football analysis and available data sources."};
+ const title={matchups:"Weekly Matchups",defense:"Defense",pro:"Gridiron Pro",about:"About Gridiron Intel"};
+ const subtitle={matchups:"Every game. One dashboard. Click a matchup for the full available breakdown.",defense:"Sacks, interceptions and game-by-game team performance for all 32 NFL teams.",pro:"Defensive matchup intelligence, organized by offensive skill position.",about:"Football analysis and available data sources."};
  document.querySelector(".intro h1").textContent=title[chosen];
  document.querySelector(".intro p").textContent=subtitle[chosen];
  document.querySelectorAll("[data-view]").forEach(link=>link.classList.toggle("active",link.dataset.view===chosen));
@@ -84,7 +84,8 @@ function openView(view,updateHash=true){
 window.GridironOpenView=openView;
 function setupNavigation(){
  document.querySelectorAll("[data-view]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openView(link.dataset.view);}));
- if(location.hash==="#pro")openView("pro",false);
+ if(location.hash==="#defense")openView("defense",false);
+ else if(location.hash==="#pro")openView("pro",false);
  else if(location.hash==="#about")openView("about",false);
 }
 async function init(){
