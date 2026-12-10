@@ -6,7 +6,6 @@ A mobile-friendly NFL matchup analytics dashboard.
 
 - Automatically detected NFL season, week and postseason round
 - Automatic weekly scoreboard requests to ESPN's public feed
-- Player Leaders page with season-long passing, rushing, receiving and defensive categories
 - Clickable game cards with a detailed game-report dialog
 - Team records, scores, kickoff times and venue
 - Box-score and player leaders when available
@@ -50,6 +49,7 @@ Game summary injuries and leaders may be absent until close to or after kickoff.
 
 This project is not affiliated with the NFL or ESPN.
 
-## Player Leaders
 
-Open the **Player Leaders** navigation tab, or visit the site's `#leaders` link. Rankings are requested from ESPN's unofficial season-leaders feed. If ESPN is unavailable, the page displays a clear error and offers an external ESPN stats page rather than inventing rankings. The Players Leaders section is intended to refresh when opened and when refreshed manually.
+## Game player leaders
+
+Click a matchup to view individual game leaders when ESPN supplies their statistics. Before kickoff, or when game statistics are unavailable, the report explains the limitation rather than displaying blank player rows. There is no separate Player Leaders tab.
