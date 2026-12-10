@@ -186,7 +186,7 @@
   const scroll=document.createElement("div");scroll.className="pro-weekly-scroll";
   const grid=document.createElement("table");grid.className="pro-weekly-table";
   const header=document.createElement("thead");
-  header.innerHTML="<tr><th>WEEK</th><th>OPPONENT</th><th>GROUP YARDS</th><th>CATCHES</th><th>TARGETS</th><th>RUSHES</th><th>PASS ATT.</th><th>TDs</th></tr>";
+  header.innerHTML="<tr><th>WEEK</th><th>OPPONENT</th><th>GROUP YARDS</th><th>CATCHES</th><th>TARGETS</th><th>RUSHES</th><th>PASS ATT.</th><th>TDs</th><th>PLAYER BREAKDOWN</th></tr>";
   grid.append(header);
   const tbody=document.createElement("tbody");
   const values=[...(season.weekly||[])].sort((x,y)=>y.week-x.week);
@@ -195,6 +195,24 @@
    for(const val of ["W"+entry.week,entry.opponent,entry.yards,entry.receptions,entry.targets,entry.carries,entry.passingAttempts,entry.tds]){
     const cell=document.createElement("td");cell.textContent=val==null?"—":String(val);tr.append(cell);
    }
+   const cell=document.createElement("td");
+   const detail=document.createElement("details");detail.className="pro-player-details";
+   const trigger=document.createElement("summary");trigger.textContent="View players ("+(entry.players?.length||0)+")";detail.append(trigger);
+   if(Array.isArray(entry.players)&&entry.players.length){
+    const list=document.createElement("ul");list.className="pro-opponent-players";
+    for(const player of entry.players){
+     const line=document.createElement("li");
+     const name=document.createElement("strong");name.textContent=player.name||"Unknown player";
+     const yards=document.createElement("span");yards.textContent=player.yards+" yards";
+     const meta=document.createElement("small");
+     meta.textContent=selectedPosition==="QB"?"Attempts: "+(player.passAttempts??"—"):selectedPosition==="RB"?"Carries: "+(player.carries??"—")+" · Targets: "+(player.targets??"—"):"Catches: "+(player.receptions??"—")+" · Targets: "+(player.targets??"—");
+     line.append(name,yards,meta);list.append(line);
+    }
+    detail.append(list);
+   }else{
+    const msg=document.createElement("p");msg.textContent="Player-level details not available for this source update.";detail.append(msg);
+   }
+   cell.append(detail);tr.append(cell);
    tbody.append(tr);
   }
   grid.append(tbody);scroll.append(grid);table.append(scroll);deep.append(table);
