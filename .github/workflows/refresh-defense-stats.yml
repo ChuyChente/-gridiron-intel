@@ -1,6 +1,11 @@
 name: Refresh NFL Defense Position Stats
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_defense_stats.py'
+      - '.github/workflows/refresh-defense-stats.yml'
   schedule:
     - cron: "25 9 * * *"
 permissions:
