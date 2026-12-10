@@ -1,0 +1,937 @@
+{
+  "scope": "2026 regular season completed game weeks",
+  "season": 2026,
+  "source": "nflverse weekly player statistics",
+  "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+  "teams": {
+    "ARI": {
+      "games": 13,
+      "positions": {
+        "QB": {
+          "attemptsPg": 29.4,
+          "completionsPg": 19.0,
+          "passingTdsPg": 2.1,
+          "passingYardsPg": 228.0
+        },
+        "RB": {
+          "receivingYardsPg": 31.5,
+          "receptionsPg": 3.5,
+          "rushingYardsPg": 108.2,
+          "yardsPerCarry": 4.15
+        },
+        "TE": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 49.5,
+          "receptionsPg": 5.2,
+          "targetsPg": 7.0
+        },
+        "WR": {
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 147.1,
+          "receptionsPg": 10.2,
+          "targetsPg": 16.0
+        }
+      }
+    },
+    "ATL": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 34.2,
+          "completionsPg": 22.5,
+          "passingTdsPg": 1.8,
+          "passingYardsPg": 246.9
+        },
+        "RB": {
+          "receivingYardsPg": 38.4,
+          "receptionsPg": 4.9,
+          "rushingYardsPg": 105.9,
+          "yardsPerCarry": 4.51
+        },
+        "TE": {
+          "receivingTdsPg": 0.4,
+          "receivingYardsPg": 52.6,
+          "receptionsPg": 5.4,
+          "targetsPg": 7.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 155.0,
+          "receptionsPg": 11.9,
+          "targetsPg": 18.4
+        }
+      }
+    },
+    "BAL": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 31.4,
+          "completionsPg": 20.6,
+          "passingTdsPg": 1.3,
+          "passingYardsPg": 242.2
+        },
+        "RB": {
+          "receivingYardsPg": 18.8,
+          "receptionsPg": 3.8,
+          "rushingYardsPg": 86.5,
+          "yardsPerCarry": 3.67
+        },
+        "TE": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 54.3,
+          "receptionsPg": 4.8,
+          "targetsPg": 6.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 169.2,
+          "receptionsPg": 11.9,
+          "targetsPg": 18.1
+        }
+      }
+    },
+    "BUF": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 35.7,
+          "completionsPg": 21.2,
+          "passingTdsPg": 1.4,
+          "passingYardsPg": 237.3
+        },
+        "RB": {
+          "receivingYardsPg": 34.7,
+          "receptionsPg": 4.9,
+          "rushingYardsPg": 80.1,
+          "yardsPerCarry": 4.0
+        },
+        "TE": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 62.5,
+          "receptionsPg": 5.4,
+          "targetsPg": 8.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 137.2,
+          "receptionsPg": 10.6,
+          "targetsPg": 19.7
+        }
+      }
+    },
+    "CAR": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 36.5,
+          "completionsPg": 23.7,
+          "passingTdsPg": 1.4,
+          "passingYardsPg": 245.2
+        },
+        "RB": {
+          "receivingYardsPg": 32.9,
+          "receptionsPg": 5.2,
+          "rushingYardsPg": 110.5,
+          "yardsPerCarry": 4.95
+        },
+        "TE": {
+          "receivingTdsPg": 0.4,
+          "receivingYardsPg": 50.4,
+          "receptionsPg": 5.0,
+          "targetsPg": 7.6
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 161.8,
+          "receptionsPg": 13.5,
+          "targetsPg": 20.7
+        }
+      }
+    },
+    "CHI": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 31.3,
+          "completionsPg": 19.1,
+          "passingTdsPg": 1.2,
+          "passingYardsPg": 233.7
+        },
+        "RB": {
+          "receivingYardsPg": 35.7,
+          "receptionsPg": 4.4,
+          "rushingYardsPg": 88.6,
+          "yardsPerCarry": 4.77
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 45.8,
+          "receptionsPg": 4.3,
+          "targetsPg": 6.6
+        },
+        "WR": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 151.9,
+          "receptionsPg": 10.3,
+          "targetsPg": 17.8
+        }
+      }
+    },
+    "CIN": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.2,
+          "completionsPg": 20.6,
+          "passingTdsPg": 1.2,
+          "passingYardsPg": 239.2
+        },
+        "RB": {
+          "receivingYardsPg": 32.3,
+          "receptionsPg": 4.7,
+          "rushingYardsPg": 87.4,
+          "yardsPerCarry": 4.41
+        },
+        "TE": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 68.4,
+          "receptionsPg": 5.5,
+          "targetsPg": 8.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.0,
+          "receivingYardsPg": 138.4,
+          "receptionsPg": 10.4,
+          "targetsPg": 17.2
+        }
+      }
+    },
+    "CLE": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.1,
+          "completionsPg": 19.4,
+          "passingTdsPg": 1.3,
+          "passingYardsPg": 224.7
+        },
+        "RB": {
+          "receivingYardsPg": 24.3,
+          "receptionsPg": 3.5,
+          "rushingYardsPg": 102.2,
+          "yardsPerCarry": 4.52
+        },
+        "TE": {
+          "receivingTdsPg": 0.6,
+          "receivingYardsPg": 53.5,
+          "receptionsPg": 4.8,
+          "targetsPg": 6.7
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 145.5,
+          "receptionsPg": 11.0,
+          "targetsPg": 19.7
+        }
+      }
+    },
+    "DAL": {
+      "games": 13,
+      "positions": {
+        "QB": {
+          "attemptsPg": 30.5,
+          "completionsPg": 20.5,
+          "passingTdsPg": 1.8,
+          "passingYardsPg": 249.1
+        },
+        "RB": {
+          "receivingYardsPg": 35.4,
+          "receptionsPg": 3.9,
+          "rushingYardsPg": 115.4,
+          "yardsPerCarry": 4.78
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 45.2,
+          "receptionsPg": 4.6,
+          "targetsPg": 6.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 168.5,
+          "receptionsPg": 12.1,
+          "targetsPg": 18.2
+        }
+      }
+    },
+    "DEN": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 35.1,
+          "completionsPg": 20.8,
+          "passingTdsPg": 1.6,
+          "passingYardsPg": 235.0
+        },
+        "RB": {
+          "receivingYardsPg": 39.8,
+          "receptionsPg": 4.7,
+          "rushingYardsPg": 97.9,
+          "yardsPerCarry": 4.4
+        },
+        "TE": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 60.2,
+          "receptionsPg": 5.8,
+          "targetsPg": 8.1
+        },
+        "WR": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 132.7,
+          "receptionsPg": 10.1,
+          "targetsPg": 17.8
+        }
+      }
+    },
+    "DET": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 38.1,
+          "completionsPg": 24.1,
+          "passingTdsPg": 2.0,
+          "passingYardsPg": 260.5
+        },
+        "RB": {
+          "receivingYardsPg": 44.9,
+          "receptionsPg": 4.9,
+          "rushingYardsPg": 70.1,
+          "yardsPerCarry": 3.81
+        },
+        "TE": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 71.3,
+          "receptionsPg": 6.7,
+          "targetsPg": 9.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 148.1,
+          "receptionsPg": 12.6,
+          "targetsPg": 20.2
+        }
+      }
+    },
+    "GB": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.6,
+          "completionsPg": 21.0,
+          "passingTdsPg": 1.4,
+          "passingYardsPg": 212.3
+        },
+        "RB": {
+          "receivingYardsPg": 31.4,
+          "receptionsPg": 4.2,
+          "rushingYardsPg": 116.3,
+          "yardsPerCarry": 4.47
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 38.5,
+          "receptionsPg": 4.2,
+          "targetsPg": 6.3
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 142.4,
+          "receptionsPg": 12.6,
+          "targetsPg": 19.8
+        }
+      }
+    },
+    "HOU": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.4,
+          "completionsPg": 20.7,
+          "passingTdsPg": 1.2,
+          "passingYardsPg": 254.1
+        },
+        "RB": {
+          "receivingYardsPg": 26.0,
+          "receptionsPg": 4.8,
+          "rushingYardsPg": 85.4,
+          "yardsPerCarry": 3.93
+        },
+        "TE": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 52.2,
+          "receptionsPg": 4.6,
+          "targetsPg": 6.7
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 170.9,
+          "receptionsPg": 11.0,
+          "targetsPg": 18.8
+        }
+      }
+    },
+    "IND": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 28.8,
+          "completionsPg": 17.8,
+          "passingTdsPg": 1.7,
+          "passingYardsPg": 234.7
+        },
+        "RB": {
+          "receivingYardsPg": 38.0,
+          "receptionsPg": 3.8,
+          "rushingYardsPg": 108.4,
+          "yardsPerCarry": 4.56
+        },
+        "TE": {
+          "receivingTdsPg": 0.7,
+          "receivingYardsPg": 44.8,
+          "receptionsPg": 4.2,
+          "targetsPg": 6.0
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 153.6,
+          "receptionsPg": 9.7,
+          "targetsPg": 16.5
+        }
+      }
+    },
+    "JAC": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.9,
+          "completionsPg": 21.7,
+          "passingTdsPg": 1.2,
+          "passingYardsPg": 232.1
+        },
+        "RB": {
+          "receivingYardsPg": 31.2,
+          "receptionsPg": 4.8,
+          "rushingYardsPg": 67.8,
+          "yardsPerCarry": 3.67
+        },
+        "TE": {
+          "receivingTdsPg": 0.4,
+          "receivingYardsPg": 31.4,
+          "receptionsPg": 3.9,
+          "targetsPg": 6.3
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 170.4,
+          "receptionsPg": 13.0,
+          "targetsPg": 19.9
+        }
+      }
+    },
+    "KC": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 32.8,
+          "completionsPg": 19.6,
+          "passingTdsPg": 0.8,
+          "passingYardsPg": 201.0
+        },
+        "RB": {
+          "receivingYardsPg": 30.7,
+          "receptionsPg": 4.1,
+          "rushingYardsPg": 80.2,
+          "yardsPerCarry": 3.69
+        },
+        "TE": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 61.4,
+          "receptionsPg": 6.5,
+          "targetsPg": 9.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 107.3,
+          "receptionsPg": 8.8,
+          "targetsPg": 16.8
+        }
+      }
+    },
+    "LAC": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 29.3,
+          "completionsPg": 19.9,
+          "passingTdsPg": 1.6,
+          "passingYardsPg": 231.9
+        },
+        "RB": {
+          "receivingYardsPg": 25.2,
+          "receptionsPg": 4.0,
+          "rushingYardsPg": 103.4,
+          "yardsPerCarry": 4.07
+        },
+        "TE": {
+          "receivingTdsPg": 0.1,
+          "receivingYardsPg": 63.6,
+          "receptionsPg": 5.2,
+          "targetsPg": 6.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 143.0,
+          "receptionsPg": 10.7,
+          "targetsPg": 16.2
+        }
+      }
+    },
+    "LAR": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 31.8,
+          "completionsPg": 19.5,
+          "passingTdsPg": 1.0,
+          "passingYardsPg": 207.5
+        },
+        "RB": {
+          "receivingYardsPg": 42.6,
+          "receptionsPg": 4.9,
+          "rushingYardsPg": 67.6,
+          "yardsPerCarry": 3.44
+        },
+        "TE": {
+          "receivingTdsPg": 0.1,
+          "receivingYardsPg": 44.2,
+          "receptionsPg": 5.1,
+          "targetsPg": 8.1
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 120.7,
+          "receptionsPg": 9.3,
+          "targetsPg": 16.0
+        }
+      }
+    },
+    "LV": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 30.8,
+          "completionsPg": 20.0,
+          "passingTdsPg": 2.0,
+          "passingYardsPg": 247.8
+        },
+        "RB": {
+          "receivingYardsPg": 29.8,
+          "receptionsPg": 3.5,
+          "rushingYardsPg": 123.5,
+          "yardsPerCarry": 4.99
+        },
+        "TE": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 54.4,
+          "receptionsPg": 6.3,
+          "targetsPg": 8.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 163.6,
+          "receptionsPg": 10.2,
+          "targetsPg": 16.9
+        }
+      }
+    },
+    "MIA": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 28.2,
+          "completionsPg": 20.2,
+          "passingTdsPg": 1.8,
+          "passingYardsPg": 226.1
+        },
+        "RB": {
+          "receivingYardsPg": 35.0,
+          "receptionsPg": 4.7,
+          "rushingYardsPg": 107.6,
+          "yardsPerCarry": 4.3
+        },
+        "TE": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 53.9,
+          "receptionsPg": 5.3,
+          "targetsPg": 6.7
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 138.3,
+          "receptionsPg": 10.2,
+          "targetsPg": 14.2
+        }
+      }
+    },
+    "MIN": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 29.1,
+          "completionsPg": 17.7,
+          "passingTdsPg": 0.9,
+          "passingYardsPg": 200.7
+        },
+        "RB": {
+          "receivingYardsPg": 24.2,
+          "receptionsPg": 3.2,
+          "rushingYardsPg": 97.9,
+          "yardsPerCarry": 4.32
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 46.9,
+          "receptionsPg": 4.2,
+          "targetsPg": 6.7
+        },
+        "WR": {
+          "receivingTdsPg": 0.6,
+          "receivingYardsPg": 128.5,
+          "receptionsPg": 10.0,
+          "targetsPg": 16.4
+        }
+      }
+    },
+    "NE": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 31.9,
+          "completionsPg": 20.6,
+          "passingTdsPg": 1.6,
+          "passingYardsPg": 246.9
+        },
+        "RB": {
+          "receivingYardsPg": 36.2,
+          "receptionsPg": 4.1,
+          "rushingYardsPg": 93.4,
+          "yardsPerCarry": 4.25
+        },
+        "TE": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 42.3,
+          "receptionsPg": 4.3,
+          "targetsPg": 7.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.3,
+          "receivingYardsPg": 168.3,
+          "receptionsPg": 12.2,
+          "targetsPg": 17.9
+        }
+      }
+    },
+    "NO": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 30.3,
+          "completionsPg": 19.4,
+          "passingTdsPg": 1.6,
+          "passingYardsPg": 242.6
+        },
+        "RB": {
+          "receivingYardsPg": 35.8,
+          "receptionsPg": 4.2,
+          "rushingYardsPg": 106.8,
+          "yardsPerCarry": 4.23
+        },
+        "TE": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 59.7,
+          "receptionsPg": 5.3,
+          "targetsPg": 7.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 147.1,
+          "receptionsPg": 9.8,
+          "targetsPg": 16.3
+        }
+      }
+    },
+    "NYG": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 32.7,
+          "completionsPg": 20.2,
+          "passingTdsPg": 1.8,
+          "passingYardsPg": 214.2
+        },
+        "RB": {
+          "receivingYardsPg": 27.4,
+          "receptionsPg": 3.8,
+          "rushingYardsPg": 94.3,
+          "yardsPerCarry": 4.55
+        },
+        "TE": {
+          "receivingTdsPg": 0.4,
+          "receivingYardsPg": 48.7,
+          "receptionsPg": 5.7,
+          "targetsPg": 8.1
+        },
+        "WR": {
+          "receivingTdsPg": 1.1,
+          "receivingYardsPg": 138.5,
+          "receptionsPg": 10.7,
+          "targetsPg": 18.8
+        }
+      }
+    },
+    "NYJ": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 29.3,
+          "completionsPg": 18.9,
+          "passingTdsPg": 1.7,
+          "passingYardsPg": 204.5
+        },
+        "RB": {
+          "receivingYardsPg": 29.6,
+          "receptionsPg": 3.8,
+          "rushingYardsPg": 112.3,
+          "yardsPerCarry": 4.54
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 60.5,
+          "receptionsPg": 5.4,
+          "targetsPg": 7.6
+        },
+        "WR": {
+          "receivingTdsPg": 1.0,
+          "receivingYardsPg": 114.4,
+          "receptionsPg": 9.7,
+          "targetsPg": 15.8
+        }
+      }
+    },
+    "PHI": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.0,
+          "completionsPg": 20.6,
+          "passingTdsPg": 1.6,
+          "passingYardsPg": 248.6
+        },
+        "RB": {
+          "receivingYardsPg": 17.4,
+          "receptionsPg": 3.2,
+          "rushingYardsPg": 109.1,
+          "yardsPerCarry": 4.04
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 44.7,
+          "receptionsPg": 4.2,
+          "targetsPg": 5.6
+        },
+        "WR": {
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 185.8,
+          "receptionsPg": 13.0,
+          "targetsPg": 21.3
+        }
+      }
+    },
+    "PIT": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 35.3,
+          "completionsPg": 23.0,
+          "passingTdsPg": 1.0,
+          "passingYardsPg": 241.1
+        },
+        "RB": {
+          "receivingYardsPg": 44.0,
+          "receptionsPg": 6.0,
+          "rushingYardsPg": 69.4,
+          "yardsPerCarry": 3.51
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 46.8,
+          "receptionsPg": 4.3,
+          "targetsPg": 5.9
+        },
+        "WR": {
+          "receivingTdsPg": 0.4,
+          "receivingYardsPg": 150.5,
+          "receptionsPg": 12.6,
+          "targetsPg": 20.9
+        }
+      }
+    },
+    "SEA": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 30.6,
+          "completionsPg": 19.2,
+          "passingTdsPg": 1.0,
+          "passingYardsPg": 175.0
+        },
+        "RB": {
+          "receivingYardsPg": 27.8,
+          "receptionsPg": 4.7,
+          "rushingYardsPg": 65.4,
+          "yardsPerCarry": 3.14
+        },
+        "TE": {
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 44.2,
+          "receptionsPg": 5.1,
+          "targetsPg": 7.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 102.5,
+          "receptionsPg": 9.3,
+          "targetsPg": 16.5
+        }
+      }
+    },
+    "SF": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 36.2,
+          "completionsPg": 23.8,
+          "passingTdsPg": 1.7,
+          "passingYardsPg": 236.6
+        },
+        "RB": {
+          "receivingYardsPg": 35.1,
+          "receptionsPg": 5.7,
+          "rushingYardsPg": 70.9,
+          "yardsPerCarry": 3.52
+        },
+        "TE": {
+          "receivingTdsPg": 0.3,
+          "receivingYardsPg": 52.0,
+          "receptionsPg": 6.0,
+          "targetsPg": 8.2
+        },
+        "WR": {
+          "receivingTdsPg": 1.1,
+          "receivingYardsPg": 149.9,
+          "receptionsPg": 12.1,
+          "targetsPg": 20.0
+        }
+      }
+    },
+    "TB": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 32.7,
+          "completionsPg": 20.8,
+          "passingTdsPg": 1.3,
+          "passingYardsPg": 234.3
+        },
+        "RB": {
+          "receivingYardsPg": 26.3,
+          "receptionsPg": 4.1,
+          "rushingYardsPg": 78.5,
+          "yardsPerCarry": 3.99
+        },
+        "TE": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 60.8,
+          "receptionsPg": 5.5,
+          "targetsPg": 8.2
+        },
+        "WR": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 147.2,
+          "receptionsPg": 11.2,
+          "targetsPg": 17.8
+        }
+      }
+    },
+    "TEN": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 33.2,
+          "completionsPg": 23.8,
+          "passingTdsPg": 1.5,
+          "passingYardsPg": 279.8
+        },
+        "RB": {
+          "receivingYardsPg": 33.1,
+          "receptionsPg": 3.9,
+          "rushingYardsPg": 93.6,
+          "yardsPerCarry": 3.95
+        },
+        "TE": {
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 43.8,
+          "receptionsPg": 4.8,
+          "targetsPg": 6.8
+        },
+        "WR": {
+          "receivingTdsPg": 0.9,
+          "receivingYardsPg": 199.2,
+          "receptionsPg": 14.8,
+          "targetsPg": 20.2
+        }
+      }
+    },
+    "WAS": {
+      "games": 12,
+      "positions": {
+        "QB": {
+          "attemptsPg": 35.2,
+          "completionsPg": 23.2,
+          "passingTdsPg": 1.9,
+          "passingYardsPg": 256.3
+        },
+        "RB": {
+          "receivingYardsPg": 34.9,
+          "receptionsPg": 4.3,
+          "rushingYardsPg": 82.9,
+          "yardsPerCarry": 3.66
+        },
+        "TE": {
+          "receivingTdsPg": 0.8,
+          "receivingYardsPg": 74.5,
+          "receptionsPg": 6.5,
+          "targetsPg": 9.0
+        },
+        "WR": {
+          "receivingTdsPg": 1.0,
+          "receivingYardsPg": 147.2,
+          "receptionsPg": 12.3,
+          "targetsPg": 18.7
+        }
+      }
+    }
+  },
+  "updated": "2026-12-10T08:49:23+00:00"
+}
