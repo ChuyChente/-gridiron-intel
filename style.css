@@ -199,3 +199,23 @@ body.pro-mode .pro-section{padding-top:20px}
 .injury-team-block .injury-team-list{padding:8px 14px}
 .injury-team-block .injury-team-list[hidden]{display:none}
 @media(max-width:520px){.injury-list-button{gap:7px}.injury-list-button-action{flex-basis:100%;margin-left:0;padding-top:2px}}
+
+/* Separate game leaders for home and away teams */
+.team-leader-section{margin-top:18px}
+.team-leader-intro{margin-bottom:12px}
+.team-leader-intro h3{font-size:25px;margin:0 0 4px;color:var(--text)}
+.team-leader-intro p{margin:0;font-size:11px;color:var(--muted)}
+.team-leader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.team-leader-panel{border-color:#3e566d;min-width:0}
+.team-leader-heading{display:flex;align-items:center;gap:11px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.team-leader-abbr{width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;color:#12210c;background:var(--lime);font:800 20px 'Barlow Condensed'}
+.team-leader-heading small{font-size:9px;letter-spacing:1.1px;font-weight:800;color:var(--lime)}
+.team-leader-heading h3{margin:4px 0 0;font-size:24px}
+.team-leader-category{padding:8px 0 12px}
+.team-leader-category+.team-leader-category{border-top:1px solid var(--line)}
+.team-leader-category h4{margin:2px 0 9px;text-transform:uppercase;font-size:10px;letter-spacing:1px;color:#9eafc1}
+.team-leader-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px}
+.team-leader-line span{min-width:0}
+.team-leader-line b{white-space:nowrap;color:var(--lime)}
+.team-leader-line strong{color:#e8c578}
+@media(max-width:700px){.team-leader-grid{grid-template-columns:1fr}.team-leader-heading h3{font-size:22px}}
