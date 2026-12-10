@@ -1,4 +1,4 @@
-name: Refresh NFL Defense Position Stats
+name: Refresh Weekly NFL Statistics
 on:
   workflow_dispatch:
   push:
@@ -8,6 +8,7 @@ on:
       - '.github/workflows/refresh-defense-stats.yml'
   schedule:
     - cron: "25 9 * * *"
+    - cron: "25 18 * * 1,2"
 permissions:
   contents: write
 concurrency:
@@ -23,10 +24,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compute defense-vs-position statistics
+      - name: Compute defense and season player statistics
         run: python scripts/update_defense_stats.py
-        env:
-          NFL_SEASON: "2026"
       - name: Commit data if changed
         run: |
           if [[ -n "$(git status --porcelain data/)" ]]; then
@@ -35,7 +34,12 @@ jobs:
             git add data/
             git commit -m "Update verified 2026 season statistics"
             git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git push origin HEAD:main && exit 0
+              git pull --rebase origin main
+            done
+            echo "Unable to publish updated statistics" >&2
+            exit 1
           else
             echo "No stat changes."
           fi
