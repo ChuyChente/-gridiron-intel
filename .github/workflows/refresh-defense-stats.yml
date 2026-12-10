@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_defense_stats.py'
+      - 'scripts/defense_detail.py'
+      - 'scripts/test_defense_detail.py'
       - '.github/workflows/refresh-defense-stats.yml'
   schedule:
     - cron: "25 9 * * *"
@@ -24,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate defensive aggregation
+        run: python -m unittest discover -s scripts -p "test_*.py"
       - name: Compute defense and season player statistics
         run: python scripts/update_defense_stats.py
       - name: Commit data if changed
