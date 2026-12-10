@@ -140,3 +140,11 @@ Every available matchup card now previews two published defensive comparison met
 Free season leader data is bundled in `home-data.js` and built by `scripts/build_snapshot.py` using `data/team-season-leaders-YEAR.json`. For a regular-season Week N pregame preview the player data uses the **Week N snapshot**, which only includes games from earlier weeks. Defensive comparison data is drawn from the current published `stats-snapshot.js` and **is not shown for earlier weeks where it would leak future results**. Missing data is displayed as unavailable, not fabricated. The scheduled GitHub workflow refreshes both bundles when nflverse posts new weekly statistics. Stats and team records remain subject to source update timing, corrections and provider differences.
 
 No Pro subscription or billing has been enabled, and no wagering recommendations or betting lines are included.
+
+## Portrait-phone navigation and discoverability
+
+The mobile layout (up to 700px viewport width) now includes a **persistent bottom navigation bar** with a prominent **Gridiron Pro** entry and a short **Explore Pro** preview on the Matchups screen. The app header shows a compact GI logo, while the score counters, week selector, filters and matchup cards have responsive touch sizes. On very narrow screens (375px and below), header/actions and promotional card stack vertically.
+
+A new **Tap any matchup card** prompt sits above the featured matchups. Every game card has a large, visible **TAP TO VIEW FULL MATCHUP** action; the entire card remains clickable and keyboard accessible. On phones, matchup reports open as full-height dialogs with a sticky top bar/Close button, and the installed PWA reserves space for mobile navigation and bottom device safe areas. The view switcher also updates active navigation states and scrolls to the top when switching views.
+
+There is no active subscription, billing or paywall. The Pro tab is currently an analytics preview; promotion copy explicitly says Explore Pro rather than claiming access must be purchased.
