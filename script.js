@@ -16,43 +16,55 @@ const panel=(title,body)=>`<section class="panel"><h3>${safe(title)}</h3>${body}
 function showModal(){el("overlay").classList.remove("hidden");document.body.style.overflow="hidden";}
 function hideModal(){el("overlay").classList.add("hidden");document.body.style.overflow="";}
 function renderMatchupLeaders(summary,game){
- const teams=[game.away,game.home];
+ const categories=[
+  {key:"passing",title:"Passing",alias:["pass","passing"],fields:["passingyards","passyards","passyds","passyd","pyds"]},
+  {key:"rushing",title:"Rushing",alias:["rush","rushing"],fields:["rushingyards","rushyards","rushyds","rushyd","ryds"]},
+  {key:"receiving",title:"Receiving",alias:["receiv","receiving"],fields:["receivingyards","receiveyards","receivingyds","recyds","recyd"]}
+ ];
+ const norm=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const valueOf=x=>{
+  if(x==null||String(x).trim()==="")return null;
+  const n=Number(String(x).replace(/,/g,""));
+  return Number.isFinite(n)?n:null;
+ };
  const groups=summary.boxscore?.players||[];
- const categories=[["passing","Passing"],["rushing","Rushing"],["receiving","Receiving"]];
- const number=value=>{
-  const n=Number(String(value??"").replace(/,/g,"").trim());
-  return String(value??"").trim()!==""&&Number.isFinite(n)?n:null;
- };
- const catName=cat=>String(cat.name||cat.displayName||cat.type||"").toLowerCase().replace(/[^a-z]/g,"");
- const gamePlayersFor=team=>{
-  const group=groups.find(row=>String(row.team?.id||"")===String(team.id)||String(row.team?.abbreviation||"").toLowerCase()===String(team.abbr).toLowerCase());
-  const sections=[];
-  for(const [key,title] of categories){
-   const stat=group?.statistics?.find(item=>catName(item).includes(key));
-   if(!stat)continue;
-   const names=stat.names||[],labels=stat.labels||[];
-   let index=-1;
-   for(let i=0;i<Math.max(names.length,labels.length);i++){
-    const name=String(names[i]||"").toLowerCase().replace(/[^a-z]/g,"");
-    const label=String(labels[i]||"").toLowerCase().replace(/[^a-z]/g,"");
-    if(["passingyards","rushingyards","receivingyards","passyds","rushyds","recyds"].includes(name)){index=i;break;}
-    if(["yds","yards"].includes(name)||["yds","yards"].includes(label)){index=i;break;}
-   }
-   if(index<0)continue;
-   const players=(stat.athletes||stat.players||[]).map(item=>{
-    const athlete=item.athlete||item.player||{};
-    const name=athlete.displayName||athlete.fullName||athlete.name;
-    const value=number(item.stats?.[index]??item.statistics?.[index]);
-    return name&&value!==null?{name,value}:null;
-   }).filter(Boolean).sort((x,y)=>y.value-x.value);
-   if(players.length)sections.push('<div class="team-leader-category"><h4>'+safe(title)+'</h4>'+players.slice(0,3).map((p,i)=>'<div class="team-leader-line"><span>'+(i===0?'<strong>★ </strong>':'')+safe(p.name)+'</span><b>'+safe(p.value)+' YDS</b></div>').join("")+'</div>');
+ function teamRows(t){
+  const row=groups.find(g=>String(g.team?.id||"")===String(t.id)||norm(g.team?.abbreviation)===norm(t.abbr));
+  return row?.statistics||[];
+ }
+ function getLeaders(group,cat){
+  const key=norm(group.name||group.displayName||group.type||"");
+  if(!cat.alias.some(a=>key.includes(a)))return [];
+  const fields=group.names||[],labels=group.labels||[];
+  let index=-1;
+  // ESPN commonly labels a total-yardage column as YDS inside an identified category.
+  for(let i=0;i<Math.max(fields.length,labels.length);i++){
+   const name=norm(fields[i]),label=norm(labels[i]);
+   if(cat.fields.includes(name)||cat.fields.includes(label)){index=i;break;}
+   if(["yds","yards"].includes(name)||["yds","yards"].includes(label)){index=i;break;}
   }
-  const empty=game.status==="upcoming"?"Game stats will appear after kickoff when ESPN publishes them.":"Individual game statistics are not available for this team.";
-  return '<section class="panel team-leader-panel"><div class="team-leader-heading"><span class="team-leader-abbr">'+safe(team.abbr)+'</span><div><small>TEAM PLAYER LEADERS</small><h3>'+safe(team.name)+'</h3></div></div>'+(sections.length?sections.join(""):'<p>'+empty+'</p>')+'</section>';
- };
- return '<div class="team-leader-section"><div class="team-leader-intro"><h3>Player Leaders by Team</h3><p>Passing, rushing and receiving yards for each team in this game—not combined leaders.</p></div><div class="team-leader-grid">'+teams.map(gamePlayersFor).join("")+'</div></div>';
+  if(index<0)return [];
+  return (group.athletes||group.players||[]).map(p=>{
+   const athlete=p.athlete||p.player||{};
+   const name=athlete.displayName||athlete.fullName||athlete.name||p.displayName;
+   const yards=valueOf(p.stats?.[index]??p.statistics?.[index]);
+   return name&&yards!==null?{name,yards}:null;
+  }).filter(Boolean).sort((x,y)=>y.yards-x.yards).slice(0,3);
+ }
+ function teamPanel(t){
+  const stats=teamRows(t);
+  const sections=categories.map(cat=>{
+   const group=stats.find(stat=>cat.alias.some(a=>norm(stat.name||stat.displayName||stat.type||"").includes(a)));
+   const leaders=group?getLeaders(group,cat):[];
+   const rows=leaders.length?leaders.map((p,i)=>'<div class="team-leader-line"><span>'+(i===0?'<strong>★ </strong>':"")+safe(p.name)+'</span><b>'+safe(p.yards)+' YDS</b></div>').join("")
+    :'<p class="team-leader-unavailable">'+(game.status==="upcoming"?"Available after kickoff":"Game stat not provided")+'</p>';
+   return '<div class="team-leader-category"><h4>'+cat.title+'</h4>'+rows+'</div>';
+  }).join("");
+  return '<section class="panel team-leader-panel"><div class="team-leader-heading"><span class="team-leader-abbr">'+safe(t.abbr)+'</span><div><small>TEAM PLAYER LEADERS</small><h3>'+safe(t.name)+'</h3></div></div>'+sections+'</section>';
+ }
+ return '<section class="team-leader-section" aria-label="Player leaders for each team"><div class="team-leader-intro"><h3>Player Leaders by Team</h3><p>Individual game leaders for each team · Passing / Rushing / Receiving'+(game.status==="upcoming"?" · Pre-game stats not available":"")+'</p></div><div class="team-leader-grid">'+[game.away,game.home].map(teamPanel).join("")+'</div></section>';
 }
-async function openGame(game,changeUrl=true){showModal();el("dialogTitle").textContent=game.away.abbr+" @ "+game.home.abbr;el("report").innerHTML='<div class="placeholder">Loading scouting report…</div>';if(changeUrl)history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}&season=${state.season}&type=${state.seasonType}&week=${state.week}`);let summary={};try{const response=await fetch(`${API}/summary?event=${encodeURIComponent(game.id)}`);if(response.ok)summary=await response.json();}catch(error){console.warn("Game detail data unavailable",error);}if(el("overlay").classList.contains("hidden"))return;const competition=summary.header?.competitions?.[0]||{};const scoreboard=`<div class="versus"><div><strong>${safe(game.away.abbr)}</strong><small>${safe(game.away.name)}</small><small>${safe(game.away.record)}</small></div><div><strong>${safe(game.away.score)} : ${safe(game.home.score)}</strong><small>${safe(game.statusText)}</small></div><div><strong>${safe(game.home.abbr)}</strong><small>${safe(game.home.name)}</small><small>${safe(game.home.record)}</small></div></div>`;const info=panel("Game information",entry("Kickoff",game.kickoff)+entry("Venue",game.venue)+entry("Broadcast",game.broadcast)+entry("Game status",game.statusText));const overviewHTML=panel("Matchup overview",entry("Away team",game.away.name)+entry("Home team",game.home.name)+entry("Venue",game.venue));const teamPanels=(summary.boxscore?.teams||[]).map(t=>panel(t.team?.displayName||"Team statistics",(t.statistics||[]).slice(0,12).map(s=>entry(s.label||s.name,s.displayValue||s.value)).join("")||"<p>No box-score statistics yet.</p>")).join("");const leaders=renderMatchupLeaders(summary,game);const notes=panel("Scouting notes","<p>Compare team production, player output and injury status using the available data above. Not all advanced metrics are available in this first release.</p><p class='smallNote'>Data from ESPN's unofficial public feed. Statistics and injury updates may be incomplete or delayed.</p>");el("report").innerHTML=scoreboard+`<div class="reportGrid">${info}${overviewHTML}${teamPanels||panel("Team comparison","<p>Box-score data typically becomes available once the game begins. Pre-game advanced team rankings are planned for a later release.</p>")}${panel("Injury Intelligence",'<div id="injuryReport" class="injury-report"><p>Loading injury reports…</p></div>')}${notes}</div>${leaders}<section id="proGameBlock" class="pro-game-feature"><div class="eyebrow">✦ GRIDIRON PRO PREVIEW</div><h3>Defense vs. Position</h3><p data-pro-game-title></p><p>See how each defense performs against QBs, RBs, WRs, and TEs. Live opponent-allowance data is not connected yet.</p><div data-pro-game-teams class="pro-game-buttons"></div><button type="button" id="openPlayerLab" class="pro-game-button">Explore player game logs</button></section>`; window.GridironInjuries?.renderForGame(game,summary);window.GridironPro?.showGame(game);el("openPlayerLab")?.addEventListener("click",()=>window.GridironPlayerLab?.openForGame(game)); }
+async function openGame(game,changeUrl=true){showModal();el("dialogTitle").textContent=game.away.abbr+" @ "+game.home.abbr;el("report").innerHTML='<div class="placeholder">Loading scouting report…</div>';if(changeUrl)history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}&season=${state.season}&type=${state.seasonType}&week=${state.week}`);let summary={};try{const response=await fetch(`${API}/summary?event=${encodeURIComponent(game.id)}`);if(response.ok)summary=await response.json();}catch(error){console.warn("Game detail data unavailable",error);}if(el("overlay").classList.contains("hidden"))return;const competition=summary.header?.competitions?.[0]||{};const scoreboard=`<div class="versus"><div><strong>${safe(game.away.abbr)}</strong><small>${safe(game.away.name)}</small><small>${safe(game.away.record)}</small></div><div><strong>${safe(game.away.score)} : ${safe(game.home.score)}</strong><small>${safe(game.statusText)}</small></div><div><strong>${safe(game.home.abbr)}</strong><small>${safe(game.home.name)}</small><small>${safe(game.home.record)}</small></div></div>`;const info=panel("Game information",entry("Kickoff",game.kickoff)+entry("Venue",game.venue)+entry("Broadcast",game.broadcast)+entry("Game status",game.statusText));const overviewHTML=panel("Matchup overview",entry("Away team",game.away.name)+entry("Home team",game.home.name)+entry("Venue",game.venue));const teamPanels=(summary.boxscore?.teams||[]).map(t=>panel(t.team?.displayName||"Team statistics",(t.statistics||[]).slice(0,12).map(s=>entry(s.label||s.name,s.displayValue||s.value)).join("")||"<p>No box-score statistics yet.</p>")).join("");const leaders=renderMatchupLeaders(summary,game);const notes=panel("Scouting notes","<p>Compare team production, player output and injury status using the available data above. Not all advanced metrics are available in this first release.</p><p class='smallNote'>Data from ESPN's unofficial public feed. Statistics and injury updates may be incomplete or delayed.</p>");el("report").innerHTML=scoreboard+leaders+`<div class="reportGrid">${info}${overviewHTML}${teamPanels||panel("Team comparison","<p>Box-score data typically becomes available once the game begins. Pre-game advanced team rankings are planned for a later release.</p>")}${panel("Injury Intelligence",'<div id="injuryReport" class="injury-report"><p>Loading injury reports…</p></div>')}${notes}</div><section id="proGameBlock" class="pro-game-feature"><div class="eyebrow">✦ GRIDIRON PRO PREVIEW</div><h3>Defense vs. Position</h3><p data-pro-game-title></p><p>See how each defense performs against QBs, RBs, WRs, and TEs. Live opponent-allowance data is not connected yet.</p><div data-pro-game-teams class="pro-game-buttons"></div><button type="button" id="openPlayerLab" class="pro-game-button">Explore player game logs</button></section>`; window.GridironInjuries?.renderForGame(game,summary);window.GridironPro?.showGame(game);el("openPlayerLab")?.addEventListener("click",()=>window.GridironPlayerLab?.openForGame(game)); }
 function setSeasonLabel(){const tag=document.querySelector(".tag");if(tag)tag.textContent=state.season+" SEASON";}
 function entriesFromFeed(data){
  const seasons=data.leagues?.[0]?.calendar||[];
