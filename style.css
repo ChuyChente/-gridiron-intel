@@ -186,3 +186,16 @@ body.pro-mode .pro-section{padding-top:20px}
 .injury-footnote{border-top:1px solid #35485c;margin-top:15px!important;padding-top:12px;color:#8da1b7;font-size:10px!important;line-height:1.6}
 .injury-empty,.injury-loading{font-size:11px;color:#bac7d4;line-height:1.6}
 @media(max-width:650px){.injury-highlight-grid{grid-template-columns:1fr}.injury-highlight{padding:10px}}
+
+/* Explicit full injury list buttons for both matchup teams */
+.injury-team-block{border:1px solid #42576c;border-radius:8px;margin:11px 0;background:#142537;overflow:hidden}
+.injury-list-button{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:14px 13px;width:100%;background:linear-gradient(120deg,#1e3549,#172c3e);border:0;color:#f0f6ff;text-align:left;cursor:pointer}
+.injury-list-button:hover{background:#2a4256}
+.injury-list-button:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
+.injury-list-button[aria-expanded="true"]{background:#273e51;border-bottom:1px solid #42576c}
+.injury-list-button-name{font-weight:800;font-size:12px}
+.injury-list-button-count{font-size:10px;color:#aebed1}
+.injury-list-button-action{margin-left:auto;color:var(--lime);font-size:11px;font-weight:800}
+.injury-team-block .injury-team-list{padding:8px 14px}
+.injury-team-block .injury-team-list[hidden]{display:none}
+@media(max-width:520px){.injury-list-button{gap:7px}.injury-list-button-action{flex-basis:100%;margin-left:0;padding-top:2px}}
