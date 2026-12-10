@@ -5,17 +5,50 @@
 <section class="stats"><div class="stat"><small>GAMES</small><strong id="games">—</strong><span>On this week's slate</span></div><div class="stat"><small>LIVE</small><strong id="live">—</strong><span>In progress</span></div><div class="stat"><small>FINAL</small><strong id="final">—</strong><span>Completed</span></div><div class="stat"><small>DATA STATUS</small><strong id="dataStatus" class="status">LOADING</strong><span id="updated">Connecting to ESPN</span></div></section>
 <section id="matchups"><div class="sectionbar"><div><h2>Game slate</h2><p>Choose a game to explore available team stats, player leaders, injury listings and game details.</p></div><button id="refresh">↻ Refresh</button></div><div class="filters"><button data-filter="all" class="on">All games</button><button data-filter="live">Live</button><button data-filter="upcoming">Upcoming</button><button data-filter="final">Final</button></div><div class="grid" id="grid"><div class="placeholder">Loading matchup data…</div></div></section>
 <section id="pro" class="pro-section hidden">
-<div class="pro-heading">
- <div><div class="eyebrow">✦ GRIDIRON INTEL PRO · PREVIEW</div><h2>Position Matchup Intelligence</h2><p>Explore the defensive numbers that matter for quarterback, running back, wide receiver, and tight end matchups.</p></div>
- <span class="pro-coming">PREVIEW · NOT FOR SALE</span>
-</div>
-<div class="pro-pricing"><article><strong>GRIDIRON FREE</strong><h3>$0</h3><p>Weekly matchups, scores, available game leaders, and injuries.</p><span>AVAILABLE NOW</span></article><article class="pro-featured"><strong>GRIDIRON PRO · PLANNED</strong><h3>$4.99 <small>/ month · proposed</small></h3><p>Defense vs. position, usage trends, opponent allowances, and historical statistical comparisons.</p><span>NO BILLING ENABLED</span></article></div>
-<div class="pro-analysis">
- <div class="pro-controls"><label for="proTeam">DEFENSE TO ANALYZE</label><select id="proTeam" aria-label="Choose opposing defense"><option value="">Choose a team</option></select></div>
- <div class="pro-positions" role="group" aria-label="Offensive skill position"><button type="button" data-pro-pos="QB" class="selected" aria-pressed="true">QB</button><button type="button" data-pro-pos="RB" aria-pressed="false">RB</button><button type="button" data-pro-pos="WR" aria-pressed="false">WR</button><button type="button" data-pro-pos="TE" aria-pressed="false">TE</button></div>
- <div id="proMetrics" class="pro-metrics" aria-live="polite"></div>
- <div class="pro-notice"><strong>Data status</strong><p id="proDataStatus">Choose a defense to explore available metric categories.</p><p>This is an interactive feature preview. Actual defense-vs-position totals and rankings require a verified, commercially permitted historical data source. No projections, odds, or paid access are active.</p></div>
-</div>
+  <div class="pro-hero">
+    <div class="pro-hero-copy">
+      <div class="pro-kicker"><span class="pro-diamond">◆</span> GRIDIRON INTEL <strong>PRO</strong> <span class="pro-beta">ANALYST PREVIEW</span></div>
+      <h2>BEYOND THE<br><span>BOX SCORE.</span></h2>
+      <p>Scout the defense. Understand player usage. Explore the matchups behind the numbers.</p>
+      <div class="pro-hero-actions"><a href="#pro-workspace" class="pro-primary">OPEN ANALYST WORKSPACE ↓</a><span>NO PAYMENT REQUIRED · PREVIEW ONLY</span></div>
+    </div>
+    <div class="pro-hero-visual" aria-hidden="true">
+      <span class="pro-chart-title">DEFENSIVE RESEARCH / LAB</span>
+      <div class="pro-radar"><span class="radar-ring ring-one"></span><span class="radar-ring ring-two"></span><span class="radar-ring ring-three"></span><span class="radar-cross h"></span><span class="radar-cross v"></span><span class="radar-core">GI</span></div>
+      <div class="pro-signal"><span>POSITION STUDY</span><strong>QB / RB / WR / TE</strong><small>LIVE GAME CONTEXT + FUTURE ADVANCED METRICS</small></div>
+    </div>
+  </div>
+  <div class="pro-feature-tray">
+    <div><span class="pro-feature-icon">01</span><strong>OPPONENT DEFENSE</strong><small>Position-specific allowances</small></div>
+    <div><span class="pro-feature-icon">02</span><strong>PLAYER USAGE</strong><small>Workload and opportunity trends</small></div>
+    <div><span class="pro-feature-icon">03</span><strong>ADVANCED EFFICIENCY</strong><small>Performance beyond basic totals</small></div>
+  </div>
+  <div class="pro-workspace-head" id="pro-workspace"><div><div class="pro-kicker">THE SCOUTING LAB</div><h2>DEFENSE VS. POSITION</h2><p>Select an opposing defense and a skill position to explore the metrics being built into Pro.</p></div><span class="pro-workspace-state"><i></i> RESEARCH PREVIEW</span></div>
+  <div class="pro-lab">
+    <aside class="pro-lab-sidebar">
+      <div class="pro-field-label">01 / OPPONENT DEFENSE</div>
+      <label for="proTeam">DEFENSIVE TEAM</label><select id="proTeam" aria-label="Choose opposing defense"><option value="">Choose a team</option></select>
+      <div class="pro-field-label">02 / POSITION GROUP</div>
+      <div class="pro-positions" role="group" aria-label="Offensive skill position"><button type="button" data-pro-pos="QB" class="selected" aria-pressed="true">QB</button><button type="button" data-pro-pos="RB" aria-pressed="false">RB</button><button type="button" data-pro-pos="WR" aria-pressed="false">WR</button><button type="button" data-pro-pos="TE" aria-pressed="false">TE</button></div>
+      <div class="pro-lab-sidebar-foot"><strong>DATA INTEGRITY FIRST</strong><p>Metrics appear only after we connect a verified historical statistics source. No estimates are presented as facts.</p></div>
+    </aside>
+    <div class="pro-lab-main">
+      <div class="pro-lab-title"><div><div class="pro-kicker">POSITION INTELLIGENCE</div><h3 id="proPositionTitle">QUARTERBACK ANALYSIS</h3></div><span class="pro-data-chip">HISTORICAL DATA PENDING</span></div>
+      <div id="proMetrics" class="pro-metrics" aria-live="polite"></div>
+      <div class="pro-lab-insight"><span class="pro-insight-label">ANALYST STATUS</span><p id="proDataStatus">Choose a defense to explore available metric categories.</p></div>
+    </div>
+  </div>
+  <div class="pro-roadmap-heading"><div class="pro-kicker">WHAT PRO WILL UNLOCK</div><h2>DEEPER FOOTBALL INTELLIGENCE</h2></div>
+  <div class="pro-roadmap">
+    <article><span>01 / MATCHUP SPLITS</span><h3>HOW DEFENSES PERFORM</h3><p>Opposing offensive production by position, recent games, and home/away splits.</p><b>PLANNED</b></article>
+    <article><span>02 / PLAYER TRENDS</span><h3>WHO GETS THE OPPORTUNITIES</h3><p>Snap participation, target share, carries, red-zone involvement, and recent production.</p><b>PLANNED</b></article>
+    <article><span>03 / EFFICIENCY</span><h3>GO BEYOND YARDAGE</h3><p>EPA/play, success rate and explosive-play trends with sourcing and sample sizes.</p><b>PLANNED</b></article>
+  </div>
+  <div class="pro-bottom">
+    <div><div class="pro-kicker">GRIDIRON PRO / FUTURE MEMBERSHIP</div><h2>BUILT FOR THE<br>DETAIL-OBSESSED.</h2><p>Pro is being developed. The eventual $4.99/month price is only a proposal. No subscription or billing is active.</p></div>
+    <div class="pro-price-card"><span>PLANNED PRICING</span><strong>$4.99<small>/mo</small></strong><p>Free matchup information remains available. Advanced metrics arrive once verified sources are integrated.</p><div>NOT AVAILABLE TO PURCHASE</div></div>
+  </div>
+  <p class="pro-data-disclosure">Research preview only. Defensive allowance totals and rankings are not yet connected. Metrics will need validated data and commercial usage rights before launch.</p>
 </section>
 <section id="about" class="about"><h2>About Gridiron Intel</h2><p>Built for fans who want more than a scoreboard. This starter edition uses ESPN's unofficial public endpoints. Data fields, odds and injuries can be incomplete, delayed or unavailable. Historical head-to-head stats and advanced efficiency metrics are planned but not yet integrated.</p></section><footer>GRIDIRON INTEL • NOT AFFILIATED WITH ESPN OR THE NFL</footer></main></div>
 <div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><button id="close" aria-label="Close report">✕</button></div><div id="report"></div></div></div><script src="pro.js"></script><script src="script.js"></script><script src="install.js"></script></body></html>
