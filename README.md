@@ -130,3 +130,13 @@ The standalone **Defense** navigation tab and the additional separately scrollin
 - expandable passer contributions when the published player feed contains them.
 
 The position-view menu and SACKS + INT share the same team selection, and old `#defense` and `#pro-defense` links route into the unified view. The daily published `data/team-pressure-turnovers-YEAR.json` remains the source. These statistics are historical, and the feed can lag or contain statistical revisions. There is no billing or paywall yet.
+
+## Free homepage preview (featured matchup, advantages, players)
+
+The free Matchups homepage now includes **Featured Matchup** (automatically chosen from the selected week's slate; upcoming matchups are preferred, then combined available win percentage, otherwise earliest kickoff) and **Players to Watch**, showing two teams' passing leaders plus one matchup-wide receiving leader when completed-game statistics exist. These are *season-to-date yardage totals, not projected game performance*.
+
+Every available matchup card now previews two published defensive comparison metrics. Opening any matchup adds a free **Team Advantages & Players to Watch** view with up to three comparable defensive metrics and three players, followed by a link to the full Pro scouting workspace.
+
+Free season leader data is bundled in `home-data.js` and built by `scripts/build_snapshot.py` using `data/team-season-leaders-YEAR.json`. For a regular-season Week N pregame preview the player data uses the **Week N snapshot**, which only includes games from earlier weeks. Defensive comparison data is drawn from the current published `stats-snapshot.js` and **is not shown for earlier weeks where it would leak future results**. Missing data is displayed as unavailable, not fabricated. The scheduled GitHub workflow refreshes both bundles when nflverse posts new weekly statistics. Stats and team records remain subject to source update timing, corrections and provider differences.
+
+No Pro subscription or billing has been enabled, and no wagering recommendations or betting lines are included.
