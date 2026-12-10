@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/update_defense_stats.py'
       - 'scripts/defense_detail.py'
+      - 'scripts/pressure_turnovers.py'
+      - 'scripts/test_pressure_turnovers.py'
       - 'scripts/test_defense_detail.py'
       - '.github/workflows/refresh-defense-stats.yml'
   schedule:
