@@ -71,6 +71,121 @@
   render();
  }
  let selectedPosition="QB",selectedTeam="",selectedWindow="season",teams=[];
+ let pressureFeed=null,pressureError="",pressureLoading=false,pressureLastAttempt=0;
+ const PRESSURE_RAW="https://raw.githubusercontent.com/ChuyChente/-gridiron-intel/main/data/";
+ async function loadPressure(season){
+  const yr=Number(season)||2026,now=Date.now();
+  if(pressureFeed?.season===yr && now-pressureLastAttempt<300000)return;
+  if(pressureLoading || (pressureError&&now-pressureLastAttempt<60000))return;
+  pressureLastAttempt=now;pressureLoading=true;pressureError="";
+  const path="team-pressure-turnovers-"+yr+".json";
+  const attempts=["/data/"+path,PRESSURE_RAW+path];
+  const problems=[];
+  try{
+   for(const base of attempts){
+    try{
+     const response=await fetch(base+"?v="+Math.floor(now/300000),{cache:"no-store"});
+     if(!response.ok)throw Error("HTTP "+response.status);
+     const data=await response.json();
+     if(Number(data.season)!==yr||data.schemaVersion!==1||Object.keys(data.teams||{}).length!==32)throw Error("Dataset incomplete");
+     pressureFeed=data;pressureError="";break;
+    }catch(error){problems.push(String(error.message||error));}
+   }
+   if(pressureFeed?.season!==yr){pressureFeed=null;pressureError="Pressure data unavailable: "+problems.join("; ");}
+  }finally{pressureLoading=false;render();}
+ }
+ function numberText(value,decimals=1){
+  return value==null||!Number.isFinite(Number(value))?"—":Number(value).toLocaleString("en-US",{maximumFractionDigits:decimals});
+ }
+ function renderTeamPressure(metrics,deep,note,chip,current,code,windowLabel){
+  const available=pressureFeed?.teams?.[code];
+  const year=Number(window.GridironNFLSeason||2026);
+  if(chip)chip.textContent=available?"PUBLISHED TEAM STATS":"DATA UNAVAILABLE";
+  if(!available){
+   note.textContent=current?(pressureError||"Loading season sacks and interceptions for "+current.name+"…"):"Choose an NFL team to inspect sacks and interceptions.";
+   const para=document.createElement("p");
+   para.textContent=pressureError||"Team pressure and interception breakdown will appear when the source data loads.";
+   deep?.append(para);
+   if(current&&!pressureLoading)void loadPressure(year);
+   return;
+  }
+  const off=available.offense,def=available.defense;
+  const windowMap={season:0,last5:5,last3:3};
+  const recent=windowMap[selectedWindow];
+  const segment=(arr)=>recent?arr.slice(-recent):arr;
+  const totals=(arr,key)=>segment(arr).reduce((sum,g)=>sum+(Number(g[key])||0),0);
+  const perGame=(arr,key)=>{
+   const chosen=segment(arr);
+   return chosen.length?totals(arr,key)/chosen.length:null;
+  };
+  const seasonTotals=selectedWindow==="season";
+  const report=[
+   {name:"SACKS MADE",group:def,key:"sacksMade",rankKey:"sacksMadePgRankMost",desc:"Sacks suffered by opponents when facing this team's defense"},
+   {name:"INTERCEPTIONS FORCED",group:def,key:"interceptionsForced",rankKey:"interceptionsForcedPgRankMost",desc:"Passes intercepted against opposing offenses"},
+   {name:"SACKS ALLOWED",group:off,key:"sacksAllowed",rankKey:"sacksAllowedPgRankMost",desc:"Times this team's offense has had its passers sacked"},
+   {name:"INTERCEPTIONS THROWN",group:off,key:"interceptionsThrown",rankKey:"interceptionsThrownPgRankMost",desc:"Interceptions thrown by this team's passers"}
+  ];
+  if(chip)chip.textContent=windowLabel.toUpperCase()+" · "+pressureFeed.throughWeek+" WKS";
+  note.textContent=current.name+" · "+year+" regular season through Week "+pressureFeed.throughWeek+" · "+windowLabel+" · Published "+String(pressureFeed.updated||"").slice(0,10)+" · Defensive and offensive categories are separated.";
+  for(const item of report){
+   const container=document.createElement("article");container.className="pro-metric pro-pressure-metric";
+   const label=document.createElement("div");label.className="pro-metric-label";label.textContent=item.name;
+   const total=document.createElement("strong");total.textContent=numberText(totals(item.group.weekly,item.key),0);
+   const detail=document.createElement("small");detail.textContent=numberText(perGame(item.group.weekly,item.key),2)+" per game · "+segment(item.group.weekly).length+" games";
+   const explanation=document.createElement("span");explanation.className="pro-pressure-explain";explanation.textContent=item.desc;
+   const rank=document.createElement("span");rank.className="pro-metric-status";
+   rank.textContent=seasonTotals?"#"+item.group[item.rankKey]+" MOST / 32 TEAMS · SEASON":"RECENT-GAME SAMPLE · "+windowLabel.toUpperCase();
+   container.append(label,total,detail,explanation,rank);metrics.append(container);
+  }
+  if(!deep)return;
+  const header=document.createElement("div");header.className="pro-deep-header";
+  const h=document.createElement("h3");h.textContent=current.name+" — Sacks & Interceptions";
+  const summary=document.createElement("p");summary.textContent="Compare defensive pressure and turnovers with offensive pass protection. The same team can have high sacks made AND high sacks allowed. Figures are team totals, not individual defender attribution.";
+  header.append(h,summary);deep.append(header);
+  const panels=document.createElement("div");panels.className="pro-depth-summary";
+  const snap=[
+   ["DEFENSE LAST 5 SACKS/G",numberText(def.last5?.sacksMade,2)],
+   ["DEFENSE LAST 5 INT/G",numberText(def.last5?.interceptionsForced,2)],
+   ["OFFENSE LAST 5 SACKS ALLOWED/G",numberText(off.last5?.sacksAllowed,2)],
+   ["OFFENSE LAST 5 INT THROWN/G",numberText(off.last5?.interceptionsThrown,2)]
+  ];
+  for(const [name,val] of snap){const box=document.createElement("div");box.className="pro-depth-stat";const nameNode=document.createElement("small");nameNode.textContent=name;const figure=document.createElement("strong");figure.textContent=val;box.append(nameNode,figure);panels.append(box);}
+  deep.append(panels);
+  function gameLog(title,arr,teamIsOffense){
+   const area=document.createElement("div");area.className="pro-weekly-wrap";
+   const sectionTitle=document.createElement("h4");sectionTitle.textContent=title;area.append(sectionTitle);
+   const wrap=document.createElement("div");wrap.className="pro-weekly-scroll";
+   const table=document.createElement("table");table.className="pro-weekly-table pro-team-pressure-table";
+   const thead=document.createElement("thead");const hrow=document.createElement("tr");
+   for(const label of ["WEEK","OPPONENT",teamIsOffense?"SACKS ALLOWED":"SACKS MADE",teamIsOffense?"INT THROWN":"INT FORCED",...(teamIsOffense?["PASSERS"]:[])]){
+    const th=document.createElement("th");th.textContent=label;hrow.append(th);
+   }
+   thead.append(hrow);table.append(thead);
+   const body=document.createElement("tbody");
+   for(const entry of [...segment(arr)].reverse()){
+    const row=document.createElement("tr");
+    for(const cell of ["W"+entry.week,entry.opponent,teamIsOffense?entry.sacksAllowed:entry.sacksMade,teamIsOffense?entry.interceptionsThrown:entry.interceptionsForced]){
+     const td=document.createElement("td");td.textContent=cell==null?"—":String(cell);row.append(td);
+    }
+    if(teamIsOffense){
+     const td=document.createElement("td");
+     const details=document.createElement("details");details.className="pro-player-details";
+     const label=document.createElement("summary");label.textContent="Passer breakdown";details.append(label);
+     if(entry.players?.length){for(const p of entry.players){const line=document.createElement("p");line.textContent=p.name+" · "+p.sacksAllowed+" sacks · "+p.interceptionsThrown+" INT";details.append(line);}}
+     else{const line=document.createElement("p");line.textContent="No individual sacks or interceptions listed";details.append(line);}
+     td.append(details);row.append(td);
+    }
+    body.append(row);
+   }
+   table.append(body);wrap.append(table);area.append(wrap);deep.append(area);
+  }
+  gameLog("DEFENSE — SACKS MADE & INTERCEPTIONS FORCED BY WEEK",def.weekly,false);
+  gameLog("OFFENSE — SACKS ALLOWED & INTERCEPTIONS THROWN BY WEEK",off.weekly,true);
+  const disclosure=document.createElement("p");disclosure.className="pro-method";
+  disclosure.textContent="Source: "+pressureFeed.source+"; "+pressureFeed.methodology+" Last-three and last-five views select completed games, not calendar weeks. Numbers may differ from official team box scores if upstream records or player attributions are revised. Rankings are season-wide (1 means MOST, not best).";
+  deep.append(disclosure);
+ }
+
  const byId=id=>document.getElementById(id);
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  let lastGames=[];
