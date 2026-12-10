@@ -85,20 +85,31 @@ function render(root,game,groups,origin,error){
   return {team:t,players:uniquePlayers(found?.players||[])};
  });
  const total=sides.reduce((n,x)=>n+x.players.length,0);
- if(!total){
-  root.innerHTML='<div class="injury-empty">No injury entries were supplied for these teams.'+(error?' League report request was unavailable.':'')+' Verify the official game injury report for a complete and current status.</div>';
-  return;
- }
  const combined=sides.flatMap(g=>g.players.map(p=>({...p,teamName:g.team.name})));
- // Label as a watchlist, since position alone is NOT a validated measure of player value.
- const prioritized=combined.filter(p=>statusRank(p.status)>=2).sort((a,b)=>priority(b)-priority(a)).slice(0,6);
- const highlight=prioritized.length?prioritized:combined.sort((a,b)=>priority(b)-priority(a)).slice(0,4);
- const featured=highlight.map(p=>'<div class="injury-highlight"><div class="injury-highlight-top"><strong>'+esc(p.name)+'</strong><span class="injury-status '+badgeClass(p.status)+'">'+esc(p.status)+'</span></div><small>'+esc(p.teamName)+' · '+esc(p.position||"Position not listed")+'</small>'+(p.detail?'<p>'+esc(p.detail)+'</p>':"")+'</div>').join("");
- const lists=sides.map(g=>{
+ // Watchlist uses listed availability + position. It does not rank real-world impact.
+ const highlighted=combined.filter(p=>statusRank(p.status)>=2)
+  .sort((a,b)=>priority(b)-priority(a)).slice(0,6);
+ const featured=highlighted.map(p=>
+  '<div class="injury-highlight"><div class="injury-highlight-top"><strong>'+esc(p.name)+'</strong><span class="injury-status '+badgeClass(p.status)+'">'+esc(p.status)+'</span></div><small>'+esc(p.teamName)+' · '+esc(p.position||"Position not listed")+'</small>'+(p.detail?'<p>'+esc(p.detail)+'</p>':"")+'</div>'
+ ).join("");
+ const lists=sides.map((g,i)=>{
   const entries=[...g.players].sort((a,b)=>priority(b)-priority(a)||a.name.localeCompare(b.name));
-  return '<details class="injury-team-details"><summary><span>'+esc(g.team.name)+'</span><b>'+entries.length+' reported</b><span aria-hidden="true">⌄</span></summary><div class="injury-team-list">'+(entries.length?entries.map(row).join(""):'<p>No entries supplied for this team.</p>')+'</div></details>';
+  const label=esc(g.team.name);
+  const listId="injury-full-"+i;
+  const count=entries.length+" reported";
+  return '<div class="injury-team-block"><button type="button" class="injury-list-button" data-injury-toggle="'+i+'" aria-controls="'+listId+'" aria-expanded="false"><span class="injury-list-button-name">'+label+'</span><span class="injury-list-button-count">'+count+'</span><span class="injury-list-button-action">View Full Injury List <span aria-hidden="true">⌄</span></span></button><div id="'+listId+'" class="injury-team-list" hidden>'+(entries.length?entries.map(row).join(""):'<p class="injury-empty">No injuries were supplied for '+label+' by the connected data feed. This does not confirm a healthy roster. Check the official team report.</p>')+'</div></div>';
  }).join("");
- root.innerHTML='<div class="injury-headline"><strong>Key injury watch</strong><span>'+total+' total reported entries</span></div><p class="injury-help">Prioritized by reported availability status and position—not a medical assessment or verified player impact ranking. All listed injuries are available below.</p><div class="injury-highlight-grid">'+featured+'</div><div class="injury-full-title"><strong>Full reported injury list</strong><span>Expand either team</span></div>'+lists+'<p class="injury-footnote">Source: '+esc(origin)+'. Feed may be incomplete or delayed; official team/NFL game-status reports are authoritative.'+(error?' Supplemental league data was unavailable.':'')+'</p>';
+ const top=highlighted.length?'<div class="injury-highlight-grid">'+featured+'</div>':'<p class="injury-empty">No confirmed Out, Doubtful, or Questionable statuses were supplied for this matchup. Players with other listed statuses may still appear in the full lists.</p>';
+ root.innerHTML='<div class="injury-headline"><strong>Key injury watch</strong><span>'+total+' reported entries</span></div><p class="injury-help">Key watch: reported Out, Doubtful, or Questionable statuses, prioritized by position. This is not a verified player-impact ranking.</p>'+top+'<div class="injury-full-title"><strong>Full injury reports by team</strong><span>Tap each team to expand</span></div>'+lists+'<p class="injury-footnote">Showing all injuries returned by '+esc(origin)+', not necessarily the full official game injury report. Statuses and practice participation may be absent or delayed. Check official NFL/team reports.'+(error?' The broader league injury feed was unavailable.':'')+'</p>';
+ root.querySelectorAll("[data-injury-toggle]").forEach(button=>button.addEventListener("click",()=>{
+  const panel=document.getElementById(button.getAttribute("aria-controls"));
+  if(!panel)return;
+  const open=button.getAttribute("aria-expanded")==="true";
+  panel.hidden=open;
+  button.setAttribute("aria-expanded",String(!open));
+  const action=button.querySelector(".injury-list-button-action");
+  if(action)action.innerHTML=(open?"View Full Injury List":"Hide Full Injury List")+' <span aria-hidden="true">'+(open?"⌄":"⌃")+'</span>';
+ }));
 }
 async function loadLeague(){
  if(cached&&Date.now()-cachedAt<120000)return cached;
