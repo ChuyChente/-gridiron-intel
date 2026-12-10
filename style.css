@@ -316,3 +316,15 @@ body.pro-mode .pro-section{padding-top:20px}
 #pro-defense .defense-report-title{color:#ead19b}
 .pro-defense-link{background:transparent!important;color:#e9ce96!important;border:1px solid #ad8850!important}
 .pro-defense-link:hover{background:#51422e!important}
+
+/* Unified Pro position picker: sacks and interception reports live in this same panel */
+.pro-positions .pro-team-button{grid-column:1 / -1;border:1px solid #d9b474;background:#403725;color:#f5dcaa;font-weight:800;letter-spacing:.8px}
+.pro-positions .pro-team-button.selected{background:#e9c985!important;color:#182434!important;border-color:#e9c985!important}
+.pro-positions .pro-team-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pro-pressure-metric small{font-size:11px;color:#c4d0df}
+.pro-pressure-metric .pro-pressure-explain{font-size:11px;line-height:1.55;color:#9bb5c9}
+.pro-team-pressure-table{min-width:530px}
+.pro-team-pressure-table td:first-child{color:#f1d18c;font-weight:800}
+.pro-team-pressure-table .pro-player-details p{line-height:1.5;margin:7px 0}
+.pro-defense-link{white-space:nowrap}
+@media(max-width:680px){.pro-positions .pro-team-button{grid-column:1 / -1}.pro-breakdown-toolbar{gap:12px}}
