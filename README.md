@@ -99,3 +99,15 @@ The feature uses `/teams/{id}/roster` on ESPN's public Site API and `/athletes/{
 Each game report now shows a **Key Injury Watch** (up to six reported players prioritized using listed availability status and a position-based heuristic) followed by expandable injury lists for **both teams without the prior 12-player cutoff**. Rows include reported status, position, and injury details when ESPN provides them. This watchlist is a quick research aid, not a verified impact score or definitive active/inactive designation.
 
 The app tries ESPN's league-wide NFL injury report first, then falls back to the selected game's ESPN summary if the broader report is unavailable. If the provider returns no injuries, the interface says data is missing instead of assuming everyone is healthy. Injury statuses can change; confirm with official NFL/team game-status reports before relying on a listing. A service-worker cache bump refreshes installed apps.
+
+## Automatic statistics freshness
+
+Gridiron Intel has two refresh layers:
+
+- **ESPN public feed (unofficial):** The weekly schedule, scores, team records, and matchup cards refresh about every two minutes while the website is open and visible. Opening a game fetches its available ESPN game summary and injuries again. An open game now refreshes its season leader view and injury report during the regular scoreboard polling cycle. Injury feed coverage can be incomplete and practice/game designations may lag official reports.
+- **nflverse weekly player dataset:** GitHub Actions downloads the currently active NFL season's published regular-season stats and rebuilds `data/team-season-leaders-YEAR.json` (including snapshots prior to every week) and `data/defense-vs-position-YEAR.json`. Scheduled checks run daily at 09:25 UTC and on Mondays/Tuesdays at 18:25 UTC, plus manual workflow triggers. The workflow commits a change when available statistics change.
+- **App data loading:** Season leaders and defensive statistics reload on a short cache interval and use GitHub's public raw data files as a fallback if the deployed site's `/data/` path is unavailable. Each section identifies the last available published data period. After a new release or site update, an installed PWA may need to reload to pick up new code.
+- **Player history:** The player lab fetches ESPN player rosters/game logs when the user chooses a team, player and yardage category; it does not maintain an independent weekly historical cache.
+- **Accuracy:** These are *published source figures*, not guaranteed immediate real-time availability. If nflverse, ESPN or the deployment is delayed/unavailable, the product cannot guarantee complete current statistics. The game injury reports in particular must be confirmed with official league/team sources. No fabricated values or guaranteed refresh success are claimed.
+
+GitHub Actions: `.github/workflows/refresh-defense-stats.yml` runs `scripts/update_defense_stats.py` to regenerate both season-leader and defense-versus-position datasets.
