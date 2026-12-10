@@ -119,3 +119,14 @@ The upgraded Pro scouting lab provides **real, source-derived regular-season def
 The dataset uses one row per published player/game, grouped by the **opposing defense and offensive position**, with all players at that position added before dividing by completed defensive games. For example, "WR receiving yards allowed / game" is combined receiving yards by opposing wide receivers; it is **not the same as total team passing yards allowed**. Pro displays both the all-position receiving total and the opposing QB passing total for context, along with their reconciliation difference.
 
 The computation is in `scripts/defense_detail.py`; automated regression checks are in `scripts/test_defense_detail.py`. The existing `scripts/update_defense_stats.py` produces this detailed schema as well as weekly team season leaders, and GitHub Actions updates both when the published upstream data changes. Optional missing stat columns display as unavailable rather than a fabricated zero. Each report shows its source coverage and date. Results are descriptive historical statistics, **not projections**. NFL official data and third-party providers can differ on accounting, stat corrections, position assignments, and update timing. This internal calculation/test process is not a guarantee of independent official-stat verification.
+
+## Unified Pro defense workspace
+
+The standalone **Defense** navigation tab and the additional separately scrolling Defense section have been removed. All of their statistics are now inside the existing **Gridiron Pro → Defensive Intelligence** workspace alongside the QB/RB/WR/TE position categories. Select **SACKS + INT** using the existing defensive-team selector to see:
+
+- defensive sacks made and interceptions forced;
+- offensive sacks allowed and interceptions thrown;
+- full-season totals, per-game rates, latest three/five-game comparisons, season-wide ranking, and opponent-by-opponent logs;
+- expandable passer contributions when the published player feed contains them.
+
+The position-view menu and SACKS + INT share the same team selection, and old `#defense` and `#pro-defense` links route into the unified view. The daily published `data/team-pressure-turnovers-YEAR.json` remains the source. These statistics are historical, and the feed can lag or contain statistical revisions. There is no billing or paywall yet.
