@@ -12,7 +12,10 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-SEASON = int(os.getenv("NFL_SEASON", datetime.now(timezone.utc).year))
+SEASON = int(os.getenv("NFL_SEASON") or (
+    datetime.now(timezone.utc).year -
+    (1 if datetime.now(timezone.utc).month < 3 else 0)
+))
 URL = ("https://github.com/nflverse/nflverse-data/releases/download/"
        f"stats_player/stats_player_week_{SEASON}.csv")
 DEST = Path("data") / f"defense-vs-position-{SEASON}.json"
@@ -195,7 +198,7 @@ def main():
                "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "source": "nflverse weekly player statistics",
                "sourceUrl": URL,
-               "scope": "2026 regular season completed game weeks",
+               "scope": f"{SEASON} regular season completed game weeks",
                "teams": result}
     DEST.parent.mkdir(parents=True, exist_ok=True)
     output = json.dumps(payload, indent=2, sort_keys=True) + "\n"
