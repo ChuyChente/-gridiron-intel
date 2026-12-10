@@ -9,7 +9,7 @@ A mobile-friendly NFL matchup analytics dashboard.
 - Clickable game cards with a detailed game-report dialog
 - Team records, scores, kickoff times and venue
 - Box-score and player leaders when available
-- Injury listings and betting snapshot when supplied by ESPN
+- Injury listings and matchup information when supplied by ESPN
 - Refresh button, game-status filters and automatic polling every two minutes
 - Shareable game URLs using `#game=EVENT_ID&week=WEEK`
 - Dark, responsive sports-analytics design
@@ -45,6 +45,6 @@ This website uses ESPN's **unofficial** publicly accessible JSON endpoints at `h
 
 The dashboard uses the **2026 season**. To change it, edit `YEAR` in `script.js`.
 
-Game summary injuries, odds and leaders may be absent until close to or after kickoff. Official NFL injury reports should be used to confirm player availability.
+Game summary injuries and leaders may be absent until close to or after kickoff. Official NFL injury reports should be used to confirm player availability.
 
 This project is not affiliated with the NFL or ESPN.
