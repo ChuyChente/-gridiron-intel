@@ -382,6 +382,13 @@
   loadDefenseFeed(window.GridironNFLSeason||2026);
   loadPressure(window.GridironNFLSeason||2026);
   byId("proTeam")?.addEventListener("change",e=>selectTeam(e.target.value));
+  byId("proRefreshStats")?.addEventListener("click",()=>{
+   lastFetch=0;pressureLastAttempt=0;pressureError="";feedError="";
+   const year=window.GridironNFLSeason||2026;
+   const status=byId("proDataStatus");if(status)status.textContent="Checking published NFL data…";
+   void loadDefenseFeed(year);
+   void loadPressure(year);
+  });
   document.querySelectorAll("[data-pro-pos]").forEach(button=>button.addEventListener("click",()=>{selectedPosition=button.dataset.proPos;render();}));
   document.querySelectorAll("[data-pro-window]").forEach(button=>button.addEventListener("click",()=>{selectedWindow=button.dataset.proWindow;render();}));
   document.querySelectorAll("[data-open-pro-team]").forEach(link=>link.addEventListener("click",()=>{selectedPosition="TEAM";render();}));
