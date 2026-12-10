@@ -73,7 +73,7 @@ Open the **Gridiron Pro** tab at `#pro`, or click a game and choose one of its d
 - Switch between QB, RB, WR and TE to see which opponent-allowance metrics are planned.
 - See the proposed Free ($0) and Pro ($4.99/month) tiers.
 
-**This is a UI preview only. No payments, accounts, Pro entitlement checks, or full defense-vs-position data feeds have been implemented.** The dashboard deliberately shows dashes and *Data pending* for metrics that do not have a verified underlying source. It does not generate odds, player prop predictions, or wagering recommendations.
+**No payments, accounts, or Pro entitlement checks have been implemented. Historical defense-vs-position averages are now connected; other advanced Pro features may still be previews.** The dashboard deliberately shows dashes and *Data pending* for metrics that do not have a verified underlying source. It does not generate odds, player prop predictions, or wagering recommendations.
 
 Before enabling paid memberships, integrate reliable historical player-game data, build and validate the defense-vs-position aggregation logic, confirm commercial data licensing, implement secure billing/authentication on a backend, and provide the required subscription and privacy disclosures.
 
@@ -81,7 +81,7 @@ Before enabling paid memberships, integrate reliable historical player-game data
 
 The Pro workspace now has its own gold-accented analyst lab, scouting hero, position-specific QB/RB/WR/TE panels, defensive team selector, roadmap, and proposed membership preview. The original free matchup dashboard remains separate. Use `#pro` to open the scouting lab directly.
 
-**Important:** This is a visually distinct product preview, not paid access. Opponent allowance metrics still show `Data pending` until a verified and commercially licensed data feed is connected; no billing or player prop recommendations are provided.
+**Important:** This is a visually distinct product preview, not paid access. Opponent allowance metrics now derive from the nflverse player-stats release. Licensing and commercial readiness must be reviewed before a paid launch.
 
 ## Player Performance Lab (historical stats)
 
@@ -111,3 +111,11 @@ Gridiron Intel has two refresh layers:
 - **Accuracy:** These are *published source figures*, not guaranteed immediate real-time availability. If nflverse, ESPN or the deployment is delayed/unavailable, the product cannot guarantee complete current statistics. The game injury reports in particular must be confirmed with official league/team sources. No fabricated values or guaranteed refresh success are claimed.
 
 GitHub Actions: `.github/workflows/refresh-defense-stats.yml` runs `scripts/update_defense_stats.py` to regenerate both season-leader and defense-versus-position datasets.
+
+## Defense vs Position: audited opponent production (December 2026)
+
+The upgraded Pro scouting lab provides **real, source-derived regular-season defensive allowances** for all 32 NFL teams and four offensive positions (QB, RB, WR, TE). Each opponent defense has full-season, last-five, and last-three **per-game** statistical views. The drill-down includes each completed opponent/week, yards, targets, catches, carries, attempts, touchdowns where available, and expandable **individual player contributions**. A rank of **#1 most yards allowed** means the defense conceded the most in that position group, *not* the best defense.
+
+The dataset uses one row per published player/game, grouped by the **opposing defense and offensive position**, with all players at that position added before dividing by completed defensive games. For example, "WR receiving yards allowed / game" is combined receiving yards by opposing wide receivers; it is **not the same as total team passing yards allowed**. Pro displays both the all-position receiving total and the opposing QB passing total for context, along with their reconciliation difference.
+
+The computation is in `scripts/defense_detail.py`; automated regression checks are in `scripts/test_defense_detail.py`. The existing `scripts/update_defense_stats.py` produces this detailed schema as well as weekly team season leaders, and GitHub Actions updates both when the published upstream data changes. Optional missing stat columns display as unavailable rather than a fabricated zero. Each report shows its source coverage and date. Results are descriptive historical statistics, **not projections**. NFL official data and third-party providers can differ on accounting, stat corrections, position assignments, and update timing. This internal calculation/test process is not a guarantee of independent official-stat verification.
