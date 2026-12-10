@@ -156,7 +156,7 @@ def main():
         except (ValueError, OSError):
             pass
     DEST.write_text(output, encoding="utf-8")
-    print("Wrote", DEST, "with", len(result), "defenses")
+    print("Wrote", DEST, "with", len(payload["teams"]), "defenses")
 
 
 if __name__ == "__main__":
