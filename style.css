@@ -259,3 +259,15 @@ body.pro-mode .pro-section{padding-top:20px}
 .pro-method{margin-top:15px;border-top:1px solid #364b60;padding:15px 0 3px;font-size:10px;line-height:1.75;color:#a7b8c8}
 @media(max-width:1050px){.pro-depth-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.pro-breakdown-toolbar{align-items:start}.pro-depth-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-depth-stat strong{font-size:23px}.pro-deep-header h3{font-size:25px}.pro-window-buttons button{font-size:10px;padding:8px 10px}}
+
+/* Expandable original player contributions behind every defensive game */
+.pro-weekly-table th:last-child,.pro-weekly-table td:last-child{min-width:185px}
+.pro-player-details summary{cursor:pointer;color:#eaca91;font-weight:800;font-size:10px;white-space:nowrap}
+.pro-player-details summary:focus-visible{outline:2px solid #f1d395;outline-offset:2px}
+.pro-player-details[open] summary{margin-bottom:10px}
+.pro-opponent-players{list-style:none;margin:0;padding:0;min-width:190px}
+.pro-opponent-players li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 7px;border-top:1px solid #34495f;padding:7px 0}
+.pro-opponent-players strong{color:#e5ecf5;font-size:10px}
+.pro-opponent-players span{color:#efcd8e;font-size:10px;font-weight:800}
+.pro-opponent-players small{flex-basis:100%;color:#8ba3b9;font-size:9px}
+.pro-player-details p{color:#9bb1c5;font-size:10px;white-space:normal}
