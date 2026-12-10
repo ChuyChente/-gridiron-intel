@@ -151,3 +151,38 @@ body.pro-mode .pro-section{padding-top:20px}
 .shareToast{position:fixed;right:18px;bottom:18px;z-index:120;background:#20354a;color:#fff;border:1px solid #8da5b9;border-radius:9px;box-shadow:0 8px 32px #0008;padding:12px 18px;font-size:12px;font-weight:700}
 .shareToast[hidden]{display:none}
 @media(max-width:700px){.shareButton{font-size:11px;padding:8px 10px}.dialogTools{gap:6px}.dialogTools #shareGame{font-size:10px;padding:7px 9px}.headerActions{gap:5px}}
+
+/* Injury Intelligence – notable cases + complete reported roster */
+.injury-report{min-width:0}
+.injury-headline,.injury-full-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.injury-headline strong,.injury-full-title strong{font-size:12px;color:#edf7ff}
+.injury-headline span,.injury-full-title span{font-size:10px;color:var(--lime);font-weight:700}
+.injury-help{font-size:11px!important;line-height:1.6;margin:9px 0 13px!important;color:#aebed1}
+.injury-highlight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 19px}
+.injury-highlight{border:1px solid #53636d;border-left:3px solid #f0bb74;background:#1d2c3c;border-radius:6px;padding:11px;min-width:0}
+.injury-highlight-top{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.injury-highlight strong{font-size:12px}
+.injury-highlight small{display:block;color:#a5b7cb;font-size:10px;margin-top:7px}
+.injury-highlight p{color:#d0d9e3;font-size:10px!important;margin:8px 0 0!important}
+.injury-status{display:inline-block;flex-shrink:0;border:1px solid #4b5b6a;border-radius:4px;padding:4px 6px;background:#27394c;color:#b3c9db;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.2px}
+.injury-out{background:#4f292f;border-color:#7d444a;color:#ffc4c4}
+.injury-questionable{background:#4a3928;border-color:#8a6b43;color:#ffdc99}
+.injury-other{background:#25394c;border-color:#45637a;color:#c9d7e8}
+.injury-full-title{border-top:1px solid #3a4c60;padding-top:13px;margin-bottom:10px}
+.injury-team-details{border:1px solid #384c61;border-radius:7px;margin:9px 0;background:#152335;overflow:hidden}
+.injury-team-details summary{list-style:none;cursor:pointer;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:11px}
+.injury-team-details summary::-webkit-details-marker{display:none}
+.injury-team-details summary span:first-child{font-weight:800;color:#eff4fb}
+.injury-team-details summary b{margin-left:auto;font-size:10px;color:#bbd0df}
+.injury-team-details[open] summary{border-bottom:1px solid #3a5066;background:#1c2d40}
+.injury-team-list{padding:7px 13px}
+.injury-player{padding:12px 0;border-bottom:1px solid #2c4154}
+.injury-player:last-child{border-bottom:0}
+.injury-player-top{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.injury-player-top strong{font-size:12px}
+.injury-player-top small{color:#a2b4c6;font-size:10px}
+.injury-player-top .injury-status{margin-left:auto}
+.injury-player p{font-size:10px!important;color:#acbacc;margin:6px 0 0!important}
+.injury-footnote{border-top:1px solid #35485c;margin-top:15px!important;padding-top:12px;color:#8da1b7;font-size:10px!important;line-height:1.6}
+.injury-empty,.injury-loading{font-size:11px;color:#bac7d4;line-height:1.6}
+@media(max-width:650px){.injury-highlight-grid{grid-template-columns:1fr}.injury-highlight{padding:10px}}
