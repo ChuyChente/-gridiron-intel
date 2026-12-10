@@ -139,73 +139,18 @@ def main():
         print("Wrote", leaders_path, "with pregame snapshots for", len(weekly_snapshots), "weeks")
     else:
         print("Player season totals unchanged")
-    # Each opponent/week is ONE game; aggregate ALL players at each position
-    # before averaging. NFL team names are canonicalized for ESPN mapping.
-    by_game = defaultdict(lambda: {p: defaultdict(float) for p in POSITIONS})
-    for row in rows:
-        if (row.get("season_type") or "").upper() not in {"REG", "REGULAR"}:
-            continue
-        try:
-            week = int(row.get("week") or 0)
-        except ValueError:
-            continue
-        defense = canonical(row.get("opponent_team"))
-        offense = canonical(row.get("recent_team") or row.get("team"))
-        position = (row.get("position") or "").upper()
-        if not defense or not offense or not week or position not in POSITIONS:
-            continue
-        if defense == offense:
-            continue
-        bucket = by_game[(defense, week)][position]
-        for key in ("passing_yards", "passing_tds", "completions", "attempts",
-                    "rushing_yards", "carries", "receiving_yards", "receptions",
-                    "receiving_tds", "targets"):
-            bucket[key] += num(row, key)
-    if not by_game:
-        raise RuntimeError("No regular season team games found in dataset")
-    defenses = defaultdict(list)
-    for (defense, week), positions in by_game.items():
-        defenses[defense].append({"week": week, "positions": positions})
-    result = {}
-    for defense, weeks in sorted(defenses.items()):
-        total_games = len(weeks)
-        categories = {}
-        for position in POSITIONS:
-            sums = defaultdict(float)
-            for game in weeks:
-                for key, value in game["positions"][position].items():
-                    sums[key] += value
-            def pg(key):
-                return round(sums[key] / total_games, 1)
-            if position == "QB":
-                metrics = {"passingYardsPg": pg("passing_yards"),
-                           "passingTdsPg": pg("passing_tds"),
-                           "completionsPg": pg("completions"),
-                           "attemptsPg": pg("attempts")}
-            elif position == "RB":
-                metrics = {"rushingYardsPg": pg("rushing_yards"),
-                           "yardsPerCarry": round(sums["rushing_yards"] / sums["carries"], 2) if sums["carries"] else None,
-                           "receivingYardsPg": pg("receiving_yards"),
-                           "receptionsPg": pg("receptions")}
-            else:
-                metrics = {"receivingYardsPg": pg("receiving_yards"),
-                           "receptionsPg": pg("receptions"),
-                           "receivingTdsPg": pg("receiving_tds"),
-                           "targetsPg": pg("targets")}
-            categories[position] = metrics
-        result[defense] = {"games": total_games, "positions": categories}
-    payload = {"season": SEASON,
-               "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "source": "nflverse weekly player statistics",
-               "sourceUrl": URL,
-               "scope": f"{SEASON} regular season completed game weeks",
-               "teams": result}
+    # Enforce one player-game row per team/week; expose every source game
+    # alongside league ranks and last 3/5 game trend metrics for auditing.
+    from defense_detail import build_defenses
+    payload = build_defenses(rows, SEASON)
+    payload["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    payload["sourceUrl"] = URL
     DEST.parent.mkdir(parents=True, exist_ok=True)
     output = json.dumps(payload, indent=2, sort_keys=True) + "\n"
     if DEST.exists():
         try:
             prev = json.loads(DEST.read_text())
-            if prev.get("teams") == payload["teams"]:
+            if prev.get("teams") == payload["teams"] and prev.get("throughWeek")==payload.get("throughWeek"):
                 print("No new games or stat revisions; unchanged")
                 return
         except (ValueError, OSError):
