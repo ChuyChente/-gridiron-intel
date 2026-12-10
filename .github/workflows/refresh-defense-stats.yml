@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_defense_stats.py'
+      - 'scripts/build_snapshot.py'
       - 'scripts/defense_detail.py'
       - 'scripts/pressure_turnovers.py'
       - 'scripts/test_pressure_turnovers.py'
@@ -32,12 +33,14 @@ jobs:
         run: python -m unittest discover -s scripts -p "test_*.py"
       - name: Compute defense and season player statistics
         run: python scripts/update_defense_stats.py
+      - name: Build self-contained browser statistics snapshot
+        run: python scripts/build_snapshot.py
       - name: Commit data if changed
         run: |
-          if [[ -n "$(git status --porcelain data/)" ]]; then
+          if [[ -n "$(git status --porcelain -- data/ stats-snapshot.js)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/
+            git add data/ stats-snapshot.js
             git commit -m "Update verified 2026 season statistics"
             git -c pull.rebase=true pull --rebase -X theirs origin main
             for attempt in 1 2 3; do
