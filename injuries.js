@@ -62,7 +62,7 @@ function uniquePlayers(players){
 }
 function statusRank(s){
  const x=norm(s);
- if(/outforseason|injuredreserve|seasonending|ruledout|\bout\b|inactive|suspended/.test(x)||x==="out")return 4;
+ if(x.startsWith("out")||x==="ir"||x.startsWith("inactive")||x.includes("injuredreserve")||x.includes("seasonending")||x.includes("ruledout"))return 4;
  if(x.includes("doubtful"))return 3;
  if(x.includes("questionable"))return 2;
  if(x.includes("probable")||x.includes("daytoday"))return 1;
