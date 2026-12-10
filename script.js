@@ -15,34 +15,39 @@ const entry=(name,value)=>`<div class="entry"><span>${safe(name)}</span><b>${saf
 const panel=(title,body)=>`<section class="panel"><h3>${safe(title)}</h3>${body}</section>`;
 function showModal(){el("overlay").classList.remove("hidden");document.body.style.overflow="hidden";}
 function hideModal(){el("overlay").classList.add("hidden");document.body.style.overflow="";}
-function renderMatchupLeaders(summary){
- // ESPN game summaries can group leaders by team and then by statistic,
- // rather than providing players directly under the outer group.
- const categories=[];
- function visit(node,depth=0){
-  if(!node||depth>4)return;
-  if(Array.isArray(node)){node.forEach(child=>visit(child,depth+1));return;}
+function renderMatchupLeaders(summary,game){
+ const byStat=[];
+ const validPlayer=(p)=>{
+  if(!p||typeof p!=="object")return null;
+  const athlete=p.athlete||p.player;
+  const name=athlete?.displayName||athlete?.fullName||athlete?.name;
+  const raw=p.displayValue??p.value??p.statistics?.[0]?.displayValue;
+  if(!name||raw==null||String(raw).trim()===""||String(raw)==="—")return null;
+  return {name:String(name),value:String(raw)};
+ };
+ const visit=(node,depth=0)=>{
+  if(!node||depth>5)return;
+  if(Array.isArray(node)){node.forEach(n=>visit(n,depth+1));return;}
   if(typeof node!=="object")return;
   if(Array.isArray(node.leaders)){
-   const valid=node.leaders.filter(p=>{
-    const athlete=p?.athlete||p?.player||{};
-    const name=athlete.displayName||athlete.fullName||athlete.name||p?.displayName;
-    return Boolean(name&&(p?.displayValue!=null||p?.value!=null||p?.statistics?.[0]?.displayValue!=null));
-   });
-   if(valid.length)categories.push({name:node.displayName||node.name||"Player leaders",players:valid});
+   const matches=node.leaders.map(validPlayer).filter(Boolean);
+   if(matches.length)byStat.push({label:node.displayName||node.name||"Game leaders",rows:matches});
    else visit(node.leaders,depth+1);
   }
- }
+ };
  visit(summary.leaders||[]);
- if(!categories.length)return panel("Player leaders","<p>Individual game leaders are not available from ESPN for this matchup yet.</p>");
- return categories.slice(0,8).map(category=>panel(category.name,category.players.slice(0,5).map(p=>{
-  const athlete=p.athlete||p.player||{};
-  const name=athlete.displayName||athlete.fullName||athlete.name||p.displayName;
-  const value=p.displayValue??p.value??p.statistics?.[0]?.displayValue;
-  return entry(name,value);
- }).join(""))).join("");
+ // ESPN sometimes publishes the leaders inside the competition instead of at top level.
+ if(!byStat.length)visit(summary.header?.competitions?.[0]?.leaders||[]);
+ if(byStat.length)return byStat.slice(0,8).map(group=>
+  panel(group.label,group.rows.slice(0,5).map(player=>entry(player.name,player.value)).join(""))
+ ).join("");
+ const status=game?.status||"upcoming";
+ const message=status==="upcoming"?
+ "Game leaders will appear after kickoff once ESPN publishes player statistics. Use the Player Leaders tab for season rankings.":
+ "ESPN has not published individual game leaders for this matchup. Use the Player Leaders tab for season rankings.";
+ return panel("Game player leaders","<p>"+message+"</p>");
 }
-async function openGame(game,changeUrl=true){showModal();el("dialogTitle").textContent=game.away.abbr+" @ "+game.home.abbr;el("report").innerHTML='<div class="placeholder">Loading scouting report…</div>';if(changeUrl)history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}&season=${state.season}&type=${state.seasonType}&week=${state.week}`);let summary={};try{const response=await fetch(`${API}/summary?event=${encodeURIComponent(game.id)}`);if(response.ok)summary=await response.json();}catch(error){console.warn("Game detail data unavailable",error);}if(el("overlay").classList.contains("hidden"))return;const competition=summary.header?.competitions?.[0]||{};const scoreboard=`<div class="versus"><div><strong>${safe(game.away.abbr)}</strong><small>${safe(game.away.name)}</small><small>${safe(game.away.record)}</small></div><div><strong>${safe(game.away.score)} : ${safe(game.home.score)}</strong><small>${safe(game.statusText)}</small></div><div><strong>${safe(game.home.abbr)}</strong><small>${safe(game.home.name)}</small><small>${safe(game.home.record)}</small></div></div>`;const info=panel("Game information",entry("Kickoff",game.kickoff)+entry("Venue",game.venue)+entry("Broadcast",game.broadcast)+entry("Game status",game.statusText));const overviewHTML=panel("Matchup overview",entry("Away team",game.away.name)+entry("Home team",game.home.name)+entry("Venue",game.venue));const teamPanels=(summary.boxscore?.teams||[]).map(t=>panel(t.team?.displayName||"Team statistics",(t.statistics||[]).slice(0,12).map(s=>entry(s.label||s.name,s.displayValue||s.value)).join("")||"<p>No box-score statistics yet.</p>")).join("");const injuries=summary.injuries||[];let injuryHTML="<p>Injury listings aren't available in this game feed. Confirm final statuses with official NFL or team injury reports.</p>";if(injuries.length){injuryHTML=injuries.map(group=>{const players=group.injuries||[];return`<h4>${safe(group.team?.displayName||"Team")}</h4>`+players.slice(0,12).map(p=>entry(p.athlete?.displayName||"Player",p.status||p.type?.description||"Listed")).join("");}).join("");}const leaders=renderMatchupLeaders(summary);const notes=panel("Scouting notes","<p>Compare team production, player output and injury status using the available data above. Not all advanced metrics are available in this first release.</p><p class='smallNote'>Data from ESPN's unofficial public feed. Statistics and injury updates may be incomplete or delayed.</p>");el("report").innerHTML=scoreboard+`<div class="reportGrid">${info}${overviewHTML}${teamPanels||panel("Team comparison","<p>Box-score data typically becomes available once the game begins. Pre-game advanced team rankings are planned for a later release.</p>")}${panel("Injury tracker",injuryHTML)}${leaders}${notes}</div>`; }
+async function openGame(game,changeUrl=true){showModal();el("dialogTitle").textContent=game.away.abbr+" @ "+game.home.abbr;el("report").innerHTML='<div class="placeholder">Loading scouting report…</div>';if(changeUrl)history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}&season=${state.season}&type=${state.seasonType}&week=${state.week}`);let summary={};try{const response=await fetch(`${API}/summary?event=${encodeURIComponent(game.id)}`);if(response.ok)summary=await response.json();}catch(error){console.warn("Game detail data unavailable",error);}if(el("overlay").classList.contains("hidden"))return;const competition=summary.header?.competitions?.[0]||{};const scoreboard=`<div class="versus"><div><strong>${safe(game.away.abbr)}</strong><small>${safe(game.away.name)}</small><small>${safe(game.away.record)}</small></div><div><strong>${safe(game.away.score)} : ${safe(game.home.score)}</strong><small>${safe(game.statusText)}</small></div><div><strong>${safe(game.home.abbr)}</strong><small>${safe(game.home.name)}</small><small>${safe(game.home.record)}</small></div></div>`;const info=panel("Game information",entry("Kickoff",game.kickoff)+entry("Venue",game.venue)+entry("Broadcast",game.broadcast)+entry("Game status",game.statusText));const overviewHTML=panel("Matchup overview",entry("Away team",game.away.name)+entry("Home team",game.home.name)+entry("Venue",game.venue));const teamPanels=(summary.boxscore?.teams||[]).map(t=>panel(t.team?.displayName||"Team statistics",(t.statistics||[]).slice(0,12).map(s=>entry(s.label||s.name,s.displayValue||s.value)).join("")||"<p>No box-score statistics yet.</p>")).join("");const injuries=summary.injuries||[];let injuryHTML="<p>Injury listings aren't available in this game feed. Confirm final statuses with official NFL or team injury reports.</p>";if(injuries.length){injuryHTML=injuries.map(group=>{const players=group.injuries||[];return`<h4>${safe(group.team?.displayName||"Team")}</h4>`+players.slice(0,12).map(p=>entry(p.athlete?.displayName||"Player",p.status||p.type?.description||"Listed")).join("");}).join("");}const leaders=renderMatchupLeaders(summary,game);const notes=panel("Scouting notes","<p>Compare team production, player output and injury status using the available data above. Not all advanced metrics are available in this first release.</p><p class='smallNote'>Data from ESPN's unofficial public feed. Statistics and injury updates may be incomplete or delayed.</p>");el("report").innerHTML=scoreboard+`<div class="reportGrid">${info}${overviewHTML}${teamPanels||panel("Team comparison","<p>Box-score data typically becomes available once the game begins. Pre-game advanced team rankings are planned for a later release.</p>")}${panel("Injury tracker",injuryHTML)}${leaders}${notes}</div>`; }
 function setSeasonLabel(){const tag=document.querySelector(".tag");if(tag)tag.textContent=state.season+" SEASON";}
 function entriesFromFeed(data){
  const seasons=data.leagues?.[0]?.calendar||[];
