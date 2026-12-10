@@ -76,7 +76,7 @@ async function render(game,season,week,seasonType){
  root.innerHTML=[game.away,game.home].map(t=>teamPanel(t,values)).join("");
  const footer=document.createElement("p");footer.className="team-leader-source";
  footer.textContent=data&&values?
-  ("2026 regular-season cumulative player yards through Week "+through+" (before the selected game's week) · Source: nflverse · Data updated "+String(data.updated||"").slice(0,10)+". Updates automatically from completed games."):
+  (year+" regular-season cumulative player yards through Week "+through+" (before the selected game's week) · Source: nflverse · Data updated "+String(data.updated||"").slice(0,10)+". Updates automatically from completed games."):
   ("Season statistics unavailable: "+(error||"The data feed has not published this week's totals.")+". The app will not show invented stats.");
  section?.append(footer);
 }
