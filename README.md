@@ -148,3 +148,11 @@ The mobile layout (up to 700px viewport width) now includes a **persistent botto
 A new **Tap any matchup card** prompt sits above the featured matchups. Every game card has a large, visible **TAP TO VIEW FULL MATCHUP** action; the entire card remains clickable and keyboard accessible. On phones, matchup reports open as full-height dialogs with a sticky top bar/Close button, and the installed PWA reserves space for mobile navigation and bottom device safe areas. The view switcher also updates active navigation states and scrolls to the top when switching views.
 
 There is no active subscription, billing or paywall. The Pro tab is currently an analytics preview; promotion copy explicitly says Explore Pro rather than claiming access must be purchased.
+
+## Google search discovery and SEO
+
+The homepage contains a descriptive page title, meta description, canonical HTTPS URL, social preview metadata, schema.org WebSite JSON-LD, and a readable paragraph describing the available NFL analytics. Root-level `robots.txt` permits indexing and advertises `sitemap.xml`, which includes only the canonical homepage. The Pro view is currently a JavaScript hash state (`#pro`), not a distinct crawlable URL, and therefore is not listed separately in the sitemap.
+
+**To submit:** After verifying that the live Cloudflare site serves the latest version, open Google Search Console (https://search.google.com/search-console), add a **URL-prefix property** for `https://gridiron-intel.vtgrdinich.workers.dev/`, verify ownership using the verification method offered by Google, submit `https://gridiron-intel.vtgrdinich.workers.dev/sitemap.xml` under **Sitemaps**, then inspect and request indexing of `https://gridiron-intel.vtgrdinich.workers.dev/`. Verification must be completed by a site owner. These actions cannot be completed by committing to GitHub alone. Indexing and search placement are determined by Google and are not guaranteed.
+
+Deployment caution: GitHub commits and passing statistics refresh actions do not prove Cloudflare Workers has published the latest site files. Check the live `/robots.txt` and `/sitemap.xml` URLs and Cloudflare deployment status before Search Console submission.
