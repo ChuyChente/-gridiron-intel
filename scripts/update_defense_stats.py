@@ -44,7 +44,9 @@ def main():
     print("Source rows:", len(rows))
     required = {"opponent_team", "week", "season_type", "position", "passing_yards",
                 "rushing_yards", "receiving_yards", "receptions"}
-    if not ({"recent_team", "team"} & set(rows[0])):\n        raise RuntimeError("Missing team field; expected recent_team or team")\n    if not required.issubset(rows[0]):
+    if not ({"recent_team", "team"} & set(rows[0])):
+        raise RuntimeError("Missing team field; expected recent_team or team")
+    if not required.issubset(rows[0]):
         raise RuntimeError("Unexpected dataset columns: " + str(sorted(required - set(rows[0]))))
     # Each opponent/week is ONE game; aggregate ALL players at each position
     # before averaging. NFL team names are canonicalized for ESPN mapping.
