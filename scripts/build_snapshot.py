@@ -34,6 +34,31 @@ def main():
                            for game in stats.get("weekly", [])]
             }
         compact_defense[code] = {**team, "positions": positions}
+    # Also build small, pregame-safe free homepage player spotlights.
+    leaders_path = directory / f"team-season-leaders-{year}.json"
+    leaders = json.loads(leaders_path.read_text())
+    if (leaders.get("season") != year or len(leaders.get("teams", {})) != 32
+        or not leaders.get("weeks")):
+        raise RuntimeError("Free homepage player leaders are incomplete")
+    home_weeks = {
+        week: {
+            team: {category: items.get(category, [])[:2]
+                   for category in ("passing", "rushing", "receiving")}
+            for team, items in teams.items()
+        }
+        for week, teams in leaders["weeks"].items()
+    }
+    home_data = {"season": year, "throughWeek": leaders.get("throughWeek"),
+                 "updated": leaders.get("updated"), "source": leaders.get("source"),
+                 "weeks": home_weeks}
+    home_file = Path("home-data.js")
+    home_prefix = "window.GridironHomeData="
+    home_output = ("/* Pregame season-to-date player leaders for free homepage features. */\n"
+                   + home_prefix + json.dumps(home_data, separators=(",", ":"),
+                                              ensure_ascii=False) + ";\n")
+    if not home_file.exists() or home_file.read_text() != home_output:
+        home_file.write_text(home_output, encoding="utf-8")
+        print("Updated free homepage season leaders for", year)
     snapshot = {
         "defense": {**defense, "teams": compact_defense},
         "pressure": pressure
