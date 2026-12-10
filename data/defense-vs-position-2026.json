@@ -27,6 +27,7 @@
       "allPositionPassingYardsPg": 228.0,
       "allPositionReceivingYardsPg": 228.0,
       "games": 13,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 29.4,
@@ -859,6 +860,7 @@
       "allPositionPassingYardsPg": 246.9,
       "allPositionReceivingYardsPg": 246.0,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.9,
       "positions": {
         "QB": {
           "attemptsPg": 34.2,
@@ -1651,6 +1653,7 @@
       "allPositionPassingYardsPg": 242.2,
       "allPositionReceivingYardsPg": 242.3,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.1,
       "positions": {
         "QB": {
           "attemptsPg": 31.4,
@@ -2443,6 +2446,7 @@
       "allPositionPassingYardsPg": 237.3,
       "allPositionReceivingYardsPg": 234.4,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 2.9,
       "positions": {
         "QB": {
           "attemptsPg": 35.7,
@@ -3235,6 +3239,7 @@
       "allPositionPassingYardsPg": 245.2,
       "allPositionReceivingYardsPg": 245.2,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 36.5,
@@ -4027,6 +4032,7 @@
       "allPositionPassingYardsPg": 233.7,
       "allPositionReceivingYardsPg": 233.7,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 31.3,
@@ -4819,6 +4825,7 @@
       "allPositionPassingYardsPg": 239.2,
       "allPositionReceivingYardsPg": 239.2,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 33.3,
@@ -5611,6 +5618,7 @@
       "allPositionPassingYardsPg": 224.7,
       "allPositionReceivingYardsPg": 223.3,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 1.3,
       "positions": {
         "QB": {
           "attemptsPg": 33.1,
@@ -6403,6 +6411,7 @@
       "allPositionPassingYardsPg": 249.1,
       "allPositionReceivingYardsPg": 249.1,
       "games": 13,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 30.5,
@@ -7235,6 +7244,7 @@
       "allPositionPassingYardsPg": 235.0,
       "allPositionReceivingYardsPg": 232.7,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 2.3,
       "positions": {
         "QB": {
           "attemptsPg": 35.1,
@@ -8027,6 +8037,7 @@
       "allPositionPassingYardsPg": 261.1,
       "allPositionReceivingYardsPg": 264.9,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 3.8,
       "positions": {
         "QB": {
           "attemptsPg": 38.1,
@@ -8819,6 +8830,7 @@
       "allPositionPassingYardsPg": 212.3,
       "allPositionReceivingYardsPg": 212.3,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 33.6,
@@ -9611,6 +9623,7 @@
       "allPositionPassingYardsPg": 254.1,
       "allPositionReceivingYardsPg": 249.2,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 4.9,
       "positions": {
         "QB": {
           "attemptsPg": 33.4,
@@ -10403,6 +10416,7 @@
       "allPositionPassingYardsPg": 237.5,
       "allPositionReceivingYardsPg": 236.4,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 1.1,
       "positions": {
         "QB": {
           "attemptsPg": 28.8,
@@ -11195,6 +11209,7 @@
       "allPositionPassingYardsPg": 233.2,
       "allPositionReceivingYardsPg": 233.0,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.2,
       "positions": {
         "QB": {
           "attemptsPg": 33.9,
@@ -11987,6 +12002,7 @@
       "allPositionPassingYardsPg": 201.0,
       "allPositionReceivingYardsPg": 199.4,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 1.6,
       "positions": {
         "QB": {
           "attemptsPg": 32.8,
@@ -12779,6 +12795,7 @@
       "allPositionPassingYardsPg": 231.9,
       "allPositionReceivingYardsPg": 231.9,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 29.3,
@@ -13571,6 +13588,7 @@
       "allPositionPassingYardsPg": 207.5,
       "allPositionReceivingYardsPg": 207.4,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.1,
       "positions": {
         "QB": {
           "attemptsPg": 31.8,
@@ -14363,6 +14381,7 @@
       "allPositionPassingYardsPg": 247.8,
       "allPositionReceivingYardsPg": 247.8,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 30.8,
@@ -15155,6 +15174,7 @@
       "allPositionPassingYardsPg": 226.1,
       "allPositionReceivingYardsPg": 227.3,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 1.2,
       "positions": {
         "QB": {
           "attemptsPg": 28.2,
@@ -15947,6 +15967,7 @@
       "allPositionPassingYardsPg": 200.7,
       "allPositionReceivingYardsPg": 199.6,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 1.1,
       "positions": {
         "QB": {
           "attemptsPg": 29.1,
@@ -16739,6 +16760,7 @@
       "allPositionPassingYardsPg": 246.9,
       "allPositionReceivingYardsPg": 246.9,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 31.9,
@@ -17531,6 +17553,7 @@
       "allPositionPassingYardsPg": 242.6,
       "allPositionReceivingYardsPg": 242.6,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 30.3,
@@ -18323,6 +18346,7 @@
       "allPositionPassingYardsPg": 214.2,
       "allPositionReceivingYardsPg": 213.9,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.3,
       "positions": {
         "QB": {
           "attemptsPg": 32.7,
@@ -19115,6 +19139,7 @@
       "allPositionPassingYardsPg": 204.5,
       "allPositionReceivingYardsPg": 204.5,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 29.3,
@@ -19907,6 +19932,7 @@
       "allPositionPassingYardsPg": 248.6,
       "allPositionReceivingYardsPg": 247.8,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.8,
       "positions": {
         "QB": {
           "attemptsPg": 33.0,
@@ -20699,6 +20725,7 @@
       "allPositionPassingYardsPg": 241.1,
       "allPositionReceivingYardsPg": 241.1,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 35.3,
@@ -21491,6 +21518,7 @@
       "allPositionPassingYardsPg": 175.0,
       "allPositionReceivingYardsPg": 174.5,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.5,
       "positions": {
         "QB": {
           "attemptsPg": 30.6,
@@ -22283,6 +22311,7 @@
       "allPositionPassingYardsPg": 236.6,
       "allPositionReceivingYardsPg": 237.0,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.4,
       "positions": {
         "QB": {
           "attemptsPg": 36.3,
@@ -23075,6 +23104,7 @@
       "allPositionPassingYardsPg": 234.3,
       "allPositionReceivingYardsPg": 234.3,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
           "attemptsPg": 32.7,
@@ -23867,6 +23897,7 @@
       "allPositionPassingYardsPg": 279.8,
       "allPositionReceivingYardsPg": 276.0,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 3.8,
       "positions": {
         "QB": {
           "attemptsPg": 33.3,
@@ -24659,6 +24690,7 @@
       "allPositionPassingYardsPg": 257.5,
       "allPositionReceivingYardsPg": 256.7,
       "games": 12,
+      "passingReceivingReconciliationGapPg": 0.8,
       "positions": {
         "QB": {
           "attemptsPg": 35.3,
@@ -25449,5 +25481,5 @@
     }
   },
   "throughWeek": 13,
-  "updated": "2026-12-10T09:39:55+00:00"
+  "updated": "2026-12-10T09:40:40+00:00"
 }
