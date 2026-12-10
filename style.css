@@ -271,3 +271,6 @@ body.pro-mode .pro-section{padding-top:20px}
 .pro-opponent-players span{color:#efcd8e;font-size:10px;font-weight:800}
 .pro-opponent-players small{flex-basis:100%;color:#8ba3b9;font-size:9px}
 .pro-player-details p{color:#9bb1c5;font-size:10px;white-space:normal}
+
+/* Allow all player-detail columns to scroll instead of compressing labels */
+.pro-weekly-table{min-width:900px}
