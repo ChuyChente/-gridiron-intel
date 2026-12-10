@@ -70,7 +70,7 @@
   else {feedError="Website and public GitHub data unavailable: "+errors.join("; ");if(feed?.season!==year)feed=null;}
   render();
  }
- let selectedPosition="QB",selectedTeam="",selectedWindow="season",teams=[];
+ let selectedPosition="QB",selectedTeam="",selectedWindow="season",selectedCode="",teams=[];
  let pressureFeed=null,pressureError="",pressureLoading=false,pressureLastAttempt=0;
  const PRESSURE_RAW="https://raw.githubusercontent.com/ChuyChente/-gridiron-intel/main/data/";
  async function loadPressure(season){
@@ -200,11 +200,14 @@
   teams=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
   const select=byId("proTeam");if(!select)return;
   const prior=teams.find(t=>t.id===selectedTeam);
-  const previouslyChosenCode=prior?.abbr||(selectedTeam.startsWith("nfl:")?selectedTeam.slice(4):"");
+  const previouslyChosenCode=prior?.abbr||selectedCode||(selectedTeam.startsWith("nfl:")?selectedTeam.slice(4):"");
   select.replaceChildren();
   const empty=document.createElement("option");empty.value="";empty.textContent="Choose a defense";select.add(empty);
   for(const t of teams){const option=document.createElement("option");option.value=t.id;option.textContent=t.name;select.add(option);}
-  if(!teams.some(t=>t.id===selectedTeam)){selectedTeam=teams.find(t=>t.abbr===previouslyChosenCode)?.id||"";}
+  if(!teams.some(t=>t.id===selectedTeam)){
+   selectedTeam=teams.find(t=>t.abbr===previouslyChosenCode)?.id||teams[0]?.id||"";
+  }
+  selectedCode=teams.find(t=>t.id===selectedTeam)?.abbr||"";
   select.value=selectedTeam;
   render();
  }
@@ -351,7 +354,7 @@
   method.textContent="Method: One player-game row is allocated to its listed opposing defense, regular-season week, and QB/RB/WR/TE position. We add production from every player at the selected position, then divide by that defense's "+info.games+" recorded games. The last 3 and last 5 use the same method. If a metric is missing from the source, it is shown as unavailable—not zero. Data source: nflverse weekly player stats; coverage through Week "+feed.throughWeek+". Position labels and advanced metrics may not match different providers' accounting conventions.";
   deep.append(method);
  }
- function selectTeam(id){selectedTeam=String(id||"");const dropdown=byId("proTeam");if(dropdown){if([...dropdown.options].some(o=>o.value===selectedTeam))dropdown.value=selectedTeam;else selectedTeam="";}render();}
+ function selectTeam(id){selectedTeam=String(id||"");const dropdown=byId("proTeam");if(dropdown){if([...dropdown.options].some(o=>o.value===selectedTeam))dropdown.value=selectedTeam;else selectedTeam="";}selectedCode=teams.find(t=>t.id===selectedTeam)?.abbr||"";render();}
  function showGamePro(game){
   const side=byId("proGameBlock");if(!side)return;
   const title=side.querySelector("[data-pro-game-title]");
