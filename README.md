@@ -4,7 +4,7 @@ A mobile-friendly NFL matchup analytics dashboard.
 
 ## First working release
 
-- NFL regular-season schedule for 2026, Weeks 1–18
+- Automatically detected NFL season, week and postseason round
 - Automatic weekly scoreboard requests to ESPN's public feed
 - Clickable game cards with a detailed game-report dialog
 - Team records, scores, kickoff times and venue
@@ -24,7 +24,7 @@ The repository holds a static website in:
 - `style.css` — visual design and responsive layouts
 - `script.js` — scoreboard, filters and game reports
 
-No npm dependencies or build step needed. You can preview locally by running `python -m http.server 8000` in the repository folder and visiting `http://localhost:8000`.
+No npm dependencies or build step needed. The GitHub source is updated, but Cloudflare deployment requires a configured Git connection or manual deployment. You can preview locally by running `python -m http.server 8000` in the repository folder and visiting `http://localhost:8000`.
 
 ## Publish using Cloudflare Pages
 
@@ -43,7 +43,7 @@ Once connected, pushes to `main` should trigger new deployments automatically.
 
 This website uses ESPN's **unofficial** publicly accessible JSON endpoints at `https://site.api.espn.com` for scoreboards and game summaries. They are free to access without API keys, but not officially supported or guaranteed. ESPN may change response formats, browser permissions, or access policies at any time. The site reports unavailable data instead of inventing results.
 
-The dashboard uses the **2026 season**. To change it, edit `YEAR` in `script.js`.
+The dashboard automatically detects the current NFL season and active week (including preseason and postseason) using ESPN's scoreboard calendar. The week selector follows the current season. If the calendar request fails, a basic fallback is used.
 
 Game summary injuries and leaders may be absent until close to or after kickoff. Official NFL injury reports should be used to confirm player availability.
 
