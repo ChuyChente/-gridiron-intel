@@ -102,6 +102,129 @@ function comparisonHTML(game,state){
  d.rows.map(m=>'<div class="free-comparison-row"><span>'+escape(m.label)+'</span><strong class="'+(m.winner===0?"free-metric-lead":"")+'">'+val(m.values[0])+'</strong><strong class="'+(m.winner===1?"free-metric-lead":"")+'">'+val(m.values[1])+'</strong></div>').join("")+
  '<p class="free-data-caption">Historical regular-season defense metrics through Week '+d.through+'. Highlight marks the better value for this metric, not a predicted winner. Source: nflverse.</p>';
 }
+
+/* Matchup-week editorial preview: only comparisons supported by the published snapshot. */
+const DIVISIONS={
+ ARI:"NFC West",ATL:"NFC South",BAL:"AFC North",BUF:"AFC East",CAR:"NFC South",
+ CHI:"NFC North",CIN:"AFC North",CLE:"AFC North",DAL:"NFC East",DEN:"AFC West",
+ DET:"NFC North",GB:"NFC North",HOU:"AFC South",IND:"AFC South",JAC:"AFC South",
+ KC:"AFC West",LAC:"AFC West",LAR:"NFC West",LV:"AFC West",MIA:"AFC East",
+ MIN:"NFC North",NE:"AFC East",NO:"NFC South",NYG:"NFC East",NYJ:"AFC East",
+ PHI:"NFC East",PIT:"AFC North",SEA:"NFC West",SF:"NFC West",TB:"NFC South",
+ TEN:"AFC South",WAS:"NFC East"
+};
+function whyGame(game){
+ const a=game.away,b=game.home;
+ if(DIVISIONS[code(a)]&&DIVISIONS[code(a)]===DIVISIONS[code(b)])
+  return "Division matchup: both teams compete in the "+DIVISIONS[code(a)]+".";
+ const x=recordPct(a),y=recordPct(b);
+ if(x!==null&&y!==null&&x>.5&&y>.5)
+  return "Two teams with winning records meet: "+a.abbr+" "+a.record+" and "+b.abbr+" "+b.record+".";
+ return "Featured from this week’s slate using the teams’ combined listed win percentages. Upcoming games are prioritized.";
+}
+function keyBattles(game,state){
+ const d=contextFor(state);
+ if(!d)return '<p class="free-data-caption">Comparable pregame statistical battles are not available for this selected week. We do not use statistics from later games.</p>';
+ const a=code(game.away),b=code(game.home),da=d.defense[a],db=d.defense[b],pa=d.pressure[a],pb=d.pressure[b];
+ if(!da||!db||!pa||!pb)return '<p class="free-data-caption">Team-by-team comparisons are not available in the published snapshot.</p>';
+ const rows=[];
+ function add(title,attack,protect,opponent,oppRate,unit){
+  if([attack,protect,opponent,oppRate].some(x=>x==null||!Number.isFinite(Number(x))))return;
+  rows.push('<div class="free-battle-row"><span>'+escape(title)+'</span><strong>'+
+   escape(game.away.abbr)+' '+val(attack,2)+' vs '+escape(game.home.abbr)+' '+val(protect,2)+'</strong>'+
+   '<strong>'+escape(game.home.abbr)+' '+val(opponent,2)+' vs '+escape(game.away.abbr)+' '+val(oppRate,2)+'</strong></div>');
+ }
+ add("PASS-RUSH BATTLE · OFFENSIVE SACKS ALLOWED / DEFENSIVE SACKS MADE",
+   pa.offense?.sacksAllowedPg,pb.defense?.sacksMadePg,pb.offense?.sacksAllowedPg,pa.defense?.sacksMadePg);
+ add("BALL SECURITY · OFFENSIVE INT THROWN / DEFENSIVE INT FORCED",
+   pa.offense?.interceptionsThrownPg,pb.defense?.interceptionsForcedPg,
+   pb.offense?.interceptionsThrownPg,pa.defense?.interceptionsForcedPg);
+ const qpA=da.positions?.QB?.passingYardsPg,qpB=db.positions?.QB?.passingYardsPg;
+ if(qpA!=null&&qpB!=null)rows.push('<div class="free-battle-row"><span>QB PASS YARDS ALLOWED / GAME</span>'+
+   '<strong>'+escape(game.away.abbr)+': '+val(qpA,1)+'</strong><strong>'+escape(game.home.abbr)+': '+val(qpB,1)+'</strong></div>');
+ const rbA=da.positions?.RB?.rushingYardsPg,rbB=db.positions?.RB?.rushingYardsPg;
+ if(rbA!=null&&rbB!=null)rows.push('<div class="free-battle-row"><span>RB RUSH YARDS ALLOWED / GAME</span>'+
+   '<strong>'+escape(game.away.abbr)+': '+val(rbA,1)+'</strong><strong>'+escape(game.home.abbr)+': '+val(rbB,1)+'</strong></div>');
+ return rows.length?rows.join("")+
+ '<p class="free-data-caption">Published season averages through Week '+d.through+' · nflverse. Each battle lists the away offense against the home defense, then the reverse. Descriptive statistics, not predictions.</p>':
+ '<p class="free-data-caption">No verified matchup comparisons currently available.</p>';
+}
+/* The ESPN team schedule endpoint provides completed game results and opponents.
+   Cache per team/season to avoid repeated requests when switching filters. */
+const schedules=new Map();
+async function teamSchedule(id,season){
+ const key=String(id)+":"+String(season);
+ if(schedules.has(key))return schedules.get(key);
+ const promise=(async()=>{
+  const url="https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/"+encodeURIComponent(id)+
+   "/schedule?season="+encodeURIComponent(season)+"&seasontype=2";
+  const res=await fetch(url,{cache:"no-store"});
+  if(!res.ok)throw Error("NFL team schedule HTTP "+res.status);
+  const body=await res.json();
+  return Array.isArray(body.events)?body.events:[];
+ })();
+ schedules.set(key,promise);
+ try{return await promise;}catch(error){schedules.delete(key);throw error;}
+}
+function completedGames(events,firstId,cutoff){
+ const rows=[];
+ for(const ev of events||[]){
+  const competition=ev.competitions?.[0]||{};
+  const comps=competition.competitors||[];
+  const ours=comps.find(c=>String(c.team?.id)===String(firstId));
+  const theirs=comps.find(c=>String(c.team?.id)!==String(firstId));
+  const date=Date.parse(ev.date);
+  const final=ev.status?.type?.completed===true||competition.status?.type?.completed===true;
+  if(!final||!ours||!theirs||!Number.isFinite(date)||date>=cutoff)continue;
+  function score(c){const n=typeof c.score==="object"?c.score?.value:c.score;return n==null?null:Number(n);}
+  const points=score(ours),other=score(theirs);
+  if(!Number.isFinite(points)||!Number.isFinite(other))continue;
+  rows.push({date,otherId:String(theirs.team?.id),otherName:theirs.team?.displayName||theirs.team?.name||"Opponent",
+   points,other,gameId:String(ev.id||""),result:points===other?"T":points>other?"W":"L"});
+ }
+ return rows.sort((x,y)=>y.date-x.date);
+}
+function formHTML(rows,team){
+ const recent=rows.slice(0,5);
+ if(!recent.length)return '<p class="free-data-caption">No verified completed games are available before this matchup.</p>';
+ const wins=recent.filter(g=>g.result==="W").length,losses=recent.filter(g=>g.result==="L").length,ties=recent.filter(g=>g.result==="T").length;
+ return '<div class="free-form-summary">'+escape(team.abbr)+' · '+wins+'–'+losses+(ties?'–'+ties:"")+' in last '+recent.length+' completed games</div>'+
+ '<div class="free-form-games">'+recent.map(g=>
+ '<span class="free-form-result '+(g.result==="W"?"win":g.result==="L"?"loss":"tie")+
+ '" title="'+escape(g.otherName)+": "+g.points+"-"+g.other+'">'+g.result+'</span>').join("")+'</div>'+
+ '<p class="free-data-caption">Most recent on the left · ESPN completed game results</p>';
+}
+async function loadFeatureHistory(game,state){
+ const root=$("freeFeatureHistory");
+ if(!root)return;
+ const token=game.id+":"+state.season+":"+state.week+":"+state.seasonType;
+ root.dataset.previewToken=token;
+ const cutoff=Date.parse(game.date);
+ if(!Number.isFinite(cutoff)||!/^\d+$/.test(String(game.away.id))||!/^\d+$/.test(String(game.home.id))){
+  root.innerHTML='<p class="free-data-caption">Recent game results and previous meetings could not be verified for these teams.</p>';
+  return;
+ }
+ const season=Number(state.season);
+ const [away,home,older1,older2]=await Promise.allSettled([
+  teamSchedule(game.away.id,season),teamSchedule(game.home.id,season),
+  teamSchedule(game.away.id,season-1),teamSchedule(game.away.id,season-2)]);
+ if(root.dataset.previewToken!==token)return;
+ const a=away.status==="fulfilled"?completedGames(away.value,game.away.id,cutoff):[];
+ const b=home.status==="fulfilled"?completedGames(home.value,game.home.id,cutoff):[];
+ const recentA='<section class="free-history-cell"><h4>'+escape(game.away.abbr)+' · RECENT FORM</h4>'+formHTML(a,game.away)+'</section>';
+ const recentB='<section class="free-history-cell"><h4>'+escape(game.home.abbr)+' · RECENT FORM</h4>'+formHTML(b,game.home)+'</section>';
+ const meetings=[...a];
+ for(const result of [older1,older2])if(result.status==="fulfilled")
+  meetings.push(...completedGames(result.value,game.away.id,cutoff));
+ const h2h=meetings.filter(g=>g.otherId===String(game.home.id));
+ const unique=[...new Map(h2h.sort((x,y)=>y.date-x.date).map(g=>[g.gameId||g.date,g])).values()].slice(0,3);
+ let history;
+ if(!unique.length)history='<p class="free-data-caption">No previous completed head-to-head meetings verified in the available current and prior two regular-season schedules.</p>';
+ else history=unique.map(g=>'<div class="free-meeting"><span>'+new Date(g.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+'</span>'+
+ '<strong>'+escape(game.away.abbr)+' '+g.points+' · '+escape(game.home.abbr)+' '+g.other+'</strong></div>').join("");
+ root.innerHTML='<div class="free-history-grid">'+recentA+recentB+'</div>'+
+ '<section class="free-history-cell free-head-to-head"><h4>PREVIOUS MEETINGS</h4>'+history+'</section>';
+}
 function renderHome(state,openGame){
  const root=$("freeHighlights");
  if(!root)return;
