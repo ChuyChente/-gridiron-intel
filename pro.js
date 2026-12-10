@@ -212,6 +212,7 @@
   lastGames=games||[];
   rebuildTeams();
   loadDefenseFeed(window.GridironNFLSeason||2026);
+  loadPressure(window.GridironNFLSeason||2026);
  }
  function render(){
   const metrics=byId("proMetrics"),note=byId("proDataStatus"),deep=byId("proDeepDive");
@@ -220,8 +221,23 @@
   if(deep)deep.replaceChildren();
   const current=teams.find(t=>t.id===selectedTeam);
   const heading=byId("proPositionTitle");
-  if(heading)heading.textContent=({QB:"QUARTERBACK",RB:"RUNNING BACK",WR:"WIDE RECEIVER",TE:"TIGHT END"})[selectedPosition]+" ANALYSIS";
+  if(heading)heading.textContent=selectedPosition==="TEAM"?"TEAM SACKS & INTERCEPTIONS":({QB:"QUARTERBACK",RB:"RUNNING BACK",WR:"WIDE RECEIVER",TE:"TIGHT END"})[selectedPosition]+" ANALYSIS";
   const code=current?(TEAM_CODES[current.abbr]||current.abbr):null;
+  if(selectedPosition==="TEAM"){
+   const windowLabel=selectedWindow==="season"?"Full season":selectedWindow==="last5"?"Last 5 games":"Last 3 games";
+   document.querySelectorAll("[data-pro-pos]").forEach(button=>{
+    const active=button.dataset.proPos===selectedPosition;
+    button.classList.toggle("selected",active);
+    button.setAttribute("aria-pressed",String(active));
+   });
+   document.querySelectorAll("[data-pro-window]").forEach(button=>{
+    const active=button.dataset.proWindow===selectedWindow;
+    button.classList.toggle("selected",active);
+    button.setAttribute("aria-pressed",String(active));
+   });
+   renderTeamPressure(metrics,deep,note,document.querySelector(".pro-data-chip"),current,code,windowLabel);
+   return;
+  }
   const info=code&&feed?.teams?.[code];
   const season=info?.positions?.[selectedPosition];
   const rows=selectedWindow==="season"?season:season?.[selectedWindow];
@@ -352,12 +368,17 @@
  }
  function init(){
   rebuildTeams();
-  loadDefenseFeed(2026);
+  loadDefenseFeed(window.GridironNFLSeason||2026);
+  loadPressure(window.GridironNFLSeason||2026);
   byId("proTeam")?.addEventListener("change",e=>selectTeam(e.target.value));
   document.querySelectorAll("[data-pro-pos]").forEach(button=>button.addEventListener("click",()=>{selectedPosition=button.dataset.proPos;render();}));
   document.querySelectorAll("[data-pro-window]").forEach(button=>button.addEventListener("click",()=>{selectedWindow=button.dataset.proWindow;render();}));
+  document.querySelectorAll("[data-open-pro-team]").forEach(link=>link.addEventListener("click",()=>{selectedPosition="TEAM";render();}));
+
   render();
  }
- window.GridironPro={updateTeams:updateTeamChoices,showGame:showGamePro,selectTeam};
+ window.GridironPro={updateTeams:updateTeamChoices,showGame:showGamePro,selectTeam,openTeamDefense:()=>{
+   selectedPosition="TEAM";render();byId("pro-workspace")?.scrollIntoView({block:"start",behavior:"smooth"});
+  }};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
