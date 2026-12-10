@@ -100,6 +100,7 @@ async function updateScheduleContext(preferHash=true){
 function openView(view,updateHash=true){
  const chosen=["matchups","pro","about"].includes(view)?view:"matchups";
  for(const name of ["matchups","pro","about"])el(name).classList.toggle("hidden",name!==chosen);
+ document.body.classList.toggle("pro-mode",chosen==="pro");
  document.querySelector(".stats").classList.toggle("hidden",chosen!=="matchups");
  document.querySelector(".select").classList.toggle("hidden",chosen!=="matchups");
  const title={matchups:"Weekly Matchups",pro:"Gridiron Pro",about:"About Gridiron Intel"};
