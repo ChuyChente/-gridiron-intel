@@ -156,3 +156,16 @@ The homepage contains a descriptive page title, meta description, canonical HTTP
 **To submit:** After verifying that the live Cloudflare site serves the latest version, open Google Search Console (https://search.google.com/search-console), add a **URL-prefix property** for `https://gridiron-intel.vtgrdinich.workers.dev/`, verify ownership using the verification method offered by Google, submit `https://gridiron-intel.vtgrdinich.workers.dev/sitemap.xml` under **Sitemaps**, then inspect and request indexing of `https://gridiron-intel.vtgrdinich.workers.dev/`. Verification must be completed by a site owner. These actions cannot be completed by committing to GitHub alone. Indexing and search placement are determined by Google and are not guaranteed.
 
 Deployment caution: GitHub commits and passing statistics refresh actions do not prove Cloudflare Workers has published the latest site files. Check the live `/robots.txt` and `/sitemap.xml` URLs and Cloudflare deployment status before Search Console submission.
+
+## Cloudflare Workers deployment setup (required for live Search Console verification)
+
+This repository now includes `wrangler.json` and `scripts/build-site.mjs`, which copies the public website into `dist/`. The deploy bundle includes `index.html` (Google verification meta tag), `sitemap.xml`, `robots.txt`, JavaScript/CSS, icons and published JSON statistics. It excludes GitHub scripts and other repository internals.
+
+For Cloudflare Workers Builds: connect GitHub repository `ChuyChente/-gridiron-intel`, production branch `main`, root directory `/`, Worker name `gridiron-intel`, build command `npm run build`, deploy command `npx wrangler deploy`. Ensure Git integration has the repository access it requires and that the builds produce a **deployment**, not merely a preview/version upload. If the Worker was originally created manually, verify carefully that attaching the Git integration to this existing Worker is supported and does not overwrite custom Worker routing/code you wish to preserve.
+
+After the production deployment, test (in a private browser window):
+- `https://gridiron-intel.vtgrdinich.workers.dev/` (View Source should contain the exact Google verification meta tag)
+- `https://gridiron-intel.vtgrdinich.workers.dev/sitemap.xml` (XML, HTTP 200)
+- `https://gridiron-intel.vtgrdinich.workers.dev/robots.txt` (plain text, HTTP 200)
+
+Then click **Verify** in Google Search Console. The GitHub repository and GitHub stats workflow alone do **not** deploy this website. Until Cloudflare uses this new build configuration and deploys it, Search Console verification will still fail.
