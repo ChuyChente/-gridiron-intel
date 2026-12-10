@@ -93,3 +93,9 @@ Gridiron Pro now includes a **Player Performance Lab** at `#player-lab` within t
 - If the unofficial ESPN player game-log feed is reachable and returns the required stat category, view recent game-by-game values, last-five-game average, season sample average, highest recent game, sample size, and historical chart.
 
 The feature uses `/teams/{id}/roster` on ESPN's public Site API and `/athletes/{id}/gamelog?season={year}` on ESPN's unofficial Web API. **Browser accessibility and reliability are not guaranteed; when requests or stat fields fail, the UI shows an availability message instead of fabricated values.** Current values are *descriptive historical game statistics*, not predictions or individually recommended yardage targets. Defensive matchup allowances, true predictive modeling, backtesting, and paid memberships are not implemented. Any future commercial use of feeds must be reviewed for acceptable licensing.
+
+## Matchup injury intelligence
+
+Each game report now shows a **Key Injury Watch** (up to six reported players prioritized using listed availability status and a position-based heuristic) followed by expandable injury lists for **both teams without the prior 12-player cutoff**. Rows include reported status, position, and injury details when ESPN provides them. This watchlist is a quick research aid, not a verified impact score or definitive active/inactive designation.
+
+The app tries ESPN's league-wide NFL injury report first, then falls back to the selected game's ESPN summary if the broader report is unavailable. If the provider returns no injuries, the interface says data is missing instead of assuming everyone is healthy. Injury statuses can change; confirm with official NFL/team game-status reports before relying on a listing. A service-worker cache bump refreshes installed apps.
