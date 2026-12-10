@@ -38,7 +38,29 @@
       <div class="pro-lab-insight"><span class="pro-insight-label">ANALYST STATUS</span><p id="proDataStatus">Choose a defense to explore available metric categories.</p></div>
     </div>
   </div>
-  <div class="pro-roadmap-heading"><div class="pro-kicker">WHAT PRO WILL UNLOCK</div><h2>DEEPER FOOTBALL INTELLIGENCE</h2></div>
+  <section class="player-lab" id="player-lab">
+<div class="player-lab-head"><div><div class="pro-kicker">GRIDIRON PRO / PLAYER RESEARCH</div><h2>PLAYER PERFORMANCE LAB</h2><p>Compare real player game logs across passing, rushing and receiving. Recent averages are historical summaries, not future-game predictions.</p></div><span class="player-live-tag">REAL STATS WHEN AVAILABLE</span></div>
+<div class="player-lab-controls">
+<label>MATCHUP<select id="playerMatchup" aria-label="Select NFL matchup"><option value="">Loading matchups…</option></select></label>
+<label>OFFENSE<select id="playerOffense" aria-label="Select offense"><option value="">Choose a matchup first</option></select></label>
+<label>PLAYER<select id="playerAthlete" aria-label="Select player"><option value="">Choose a team first</option></select></label>
+<label>YARDAGE TYPE<select id="playerStatType" aria-label="Select stat category"><option value="passing">Passing yards</option><option value="rushing">Rushing yards</option><option value="receiving">Receiving yards</option></select></label>
+</div>
+<div id="playerLabStatus" class="player-lab-status" role="status">Select a matchup and offensive team to load players.</div>
+<div class="player-lab-results hidden" id="playerLabResults">
+<div class="player-lab-summary"><div class="player-identity"><strong id="playerName">—</strong><span id="playerContext">—</span></div><div class="player-lab-chips"><span id="playerSeason">—</span><span>Completed games only</span></div></div>
+<div class="player-stat-grid">
+<div><small>LAST 5 GAME AVG.</small><strong id="playerLast5">—</strong><span>Yards per game</span></div>
+<div><small>SEASON SAMPLE AVG.</small><strong id="playerSeasonAvg">—</strong><span>Yards per logged game</span></div>
+<div><small>LAST 5 HIGH</small><strong id="playerMax">—</strong><span>Highest game in sample</span></div>
+<div><small>GAMES ANALYZED</small><strong id="playerGames">—</strong><span>Available sample</span></div>
+</div>
+<div class="player-chart-section"><h3>RECENT GAME-BY-GAME PRODUCTION</h3><div id="playerChart" class="player-yard-chart" aria-label="Player historical yardage chart"></div></div>
+<div><h3>GAME LOG</h3><div class="player-log-wrap"><table class="player-log"><thead><tr><th>DATE</th><th>OPPONENT</th><th>YARDS</th></tr></thead><tbody id="playerLogRows"></tbody></table></div></div>
+</div>
+<p class="player-lab-disclaimer">Source: ESPN's unofficial public roster and player game-log endpoints. Availability and browser access may vary. Only completed historical statistics are shown. No future-yardage forecasts or subscription payments are enabled.</p>
+</section>
+<div class="pro-roadmap-heading"><div class="pro-kicker">WHAT PRO WILL UNLOCK</div><h2>DEEPER FOOTBALL INTELLIGENCE</h2></div>
   <div class="pro-roadmap">
     <article><span>01 / MATCHUP SPLITS</span><h3>HOW DEFENSES PERFORM</h3><p>Opposing offensive production by position, recent games, and home/away splits.</p><b>PLANNED</b></article>
     <article><span>02 / PLAYER TRENDS</span><h3>WHO GETS THE OPPORTUNITIES</h3><p>Snap participation, target share, carries, red-zone involvement, and recent production.</p><b>PLANNED</b></article>
@@ -51,4 +73,4 @@
   <p class="pro-data-disclosure">Research preview only. Defensive allowance totals and rankings are not yet connected. Metrics will need validated data and commercial usage rights before launch.</p>
 </section>
 <section id="about" class="about"><h2>About Gridiron Intel</h2><p>Built for fans who want more than a scoreboard. This starter edition uses ESPN's unofficial public endpoints. Data fields, odds and injuries can be incomplete, delayed or unavailable. Historical head-to-head stats and advanced efficiency metrics are planned but not yet integrated.</p></section><footer>GRIDIRON INTEL • NOT AFFILIATED WITH ESPN OR THE NFL</footer></main></div>
-<div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><button id="close" aria-label="Close report">✕</button></div><div id="report"></div></div></div><script src="pro.js"></script><script src="script.js"></script><script src="install.js"></script></body></html>
+<div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialogHead"><div><div class="eyebrow">MATCHUP INTELLIGENCE</div><h2 id="dialogTitle">Game breakdown</h2></div><button id="close" aria-label="Close report">✕</button></div><div id="report"></div></div></div><script src="player-lab.js"></script><script src="pro.js"></script><script src="script.js"></script><script src="install.js"></script></body></html>
