@@ -9,24 +9,21 @@
  const normal=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const labelsFor=(cat,log)=>({names:cat.names?.length?cat.names:log.names||[],labels:cat.labels?.length?cat.labels:log.labels||[]});
  function fieldIndex(cat,log,kind){
-  const {names,labels}=labelsFor(cat,log);
-  const columns=Math.max(names.length,labels.length);
-  // NFL 'YDS' is category-specific: only accept it if the category identifies the stat.
-  const category=normal(cat.name||cat.displayName||cat.type||"");
-  for(let i=0;i<columns;i++){
-   const name=normal(names[i]),label=normal(labels[i]);
-   if([name,label].some(x=>keywords[kind].includes(x)&&x!=="yds"))return i;
-   if(kind==="passing"&&name==="yds"&&category.includes("pass"))return i;
-   if(kind==="rushing"&&name==="yds"&&category.includes("rush"))return i;
-   if(kind==="receiving"&&name==="yds"&&(category.includes("receiv")||category.includes("rec")))return i;
-   if(kind==="passing"&&label==="yds"&&category.includes("pass"))return i;
-   if(kind==="rushing"&&label==="yds"&&category.includes("rush"))return i;
-   if(kind==="receiving"&&label==="yds"&&(category.includes("receiv")||category.includes("rec")))return i;
-  }
-  // Some feeds use only top-level parallel columns without category names.
-  const labelsWide=log.labels||[],namesWide=log.names||[];
-  if(!category&&columns===Math.max(labelsWide.length,namesWide.length)){
-   for(let i=0;i<columns;i++)if([namesWide[i],labelsWide[i]].map(normal).includes(kind==="passing"?"passyds":kind==="rushing"?"rushyds":"recyds"))return i;
+  const text=normal(cat.name||cat.displayName||cat.type||cat.category||"");
+  const hint={passing:["pass","throw"],rushing:["rush","run"],receiving:["receiv","rec"]}[kind];
+  const correctGroup=hint.some(word=>text.includes(word));
+  const cols=[
+   {names:cat.names||[],labels:cat.labels||[]},
+   {names:log.names||[],labels:log.labels||[]}
+  ];
+  for(const columns of cols){
+   const count=Math.max(columns.names.length,columns.labels.length);
+   for(let i=0;i<count;i++){
+    const n=normal(columns.names[i]),l=normal(columns.labels[i]);
+    const exact={passing:["passingyards","passyards","passyds","passyd","pyds","ydspass"],rushing:["rushingyards","rushyards","rushyds","rushyd","ryds"],receiving:["receivingyards","receivingyds","recyds","recyd","recvyards"]}[kind];
+    if(exact.includes(n)||exact.includes(l))return i;
+    if(correctGroup&&(n==="yds"||l==="yds"||n==="yards"||l==="yards"))return i;
+   }
   }
   return -1;
  }
@@ -90,7 +87,7 @@
  const round=x=>Math.round(x*10)/10;
  function display(log,player,kind){
   const games=parseGames(log,kind),last=games.slice(0,5),panel=id("playerLabResults");
-  if(!games.length){hideResults();setStatus("No completed "+typeNames[kind].toLowerCase()+" logs were found for "+player.name+". The source may not publish this category or season.",true);return;}
+  if(!games.length){hideResults();setStatus("ESPN responded, but its "+typeNames[kind].toLowerCase()+" data could not be identified for "+player.name+". Try another player or stat category. This data source is unofficial.",true);return;}
   const average=items=>round(items.reduce((sum,x)=>sum+x.value,0)/items.length);
   id("playerName").textContent=player.name;
   const game=data.games.find(g=>g.id===data.gameId),other=game?(String(game.home.id)===data.teamId?game.away:game.home):null;
@@ -130,7 +127,7 @@
    if(!response.ok)throw Error("Game log HTTP "+response.status);
    const body=await response.json();if(ticket!==data.requests)return;
    display(body,player,kind);
-  }catch(error){if(ticket!==data.requests)return;setStatus("Could not load game logs. ESPN may block browser access or the feed may be unavailable: "+error.message,true);}
+  }catch(error){if(ticket!==data.requests)return;setStatus("Game-log request failed: "+error.message+". The ESPN feed may be blocking access from your browser or unavailable for this player.",true);}
  }
  function openForGame(game){if(!game)return;const dropdown=id("playerMatchup");if(dropdown&&data.games.some(g=>g.id===game.id)){dropdown.value=game.id;gameChanged();}window.GridironOpenView?.("pro");id("overlay")?.classList.add("hidden");document.body.style.overflow="";id("player-lab")?.scrollIntoView({behavior:"smooth",block:"start"});}
  function init(){id("playerMatchup")?.addEventListener("change",gameChanged);id("playerOffense")?.addEventListener("change",teamChanged);id("playerAthlete")?.addEventListener("change",playerChanged);id("playerStatType")?.addEventListener("change",playerChanged);}
