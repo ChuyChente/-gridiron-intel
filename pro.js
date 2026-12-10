@@ -175,7 +175,7 @@
   deep.append(explanation);
   if(selectedPosition==="WR"||selectedPosition==="TE"||selectedPosition==="RB"){
    const distinction=document.createElement("p");distinction.className="pro-stat-definition";
-   distinction.textContent="Important: "+selectedPosition+" receiving yards are only the yards caught by players listed at that position. This is not the defense's total passing yards allowed. Across QB/RB/WR/TE the dataset records "+info.allPositionReceivingYardsPg+" receiving yards per game; opposing QB passing total is "+info.allPositionPassingYardsPg+" per game. Different play accounting may produce small differences.";
+   distinction.textContent="Important: "+selectedPosition+" receiving yards are only the yards caught by players listed at that position. This is not the defense's total passing yards allowed. Across QB/RB/WR/TE the dataset records "+info.allPositionReceivingYardsPg+" receiving yards per game; opposing QB passing total is "+info.allPositionPassingYardsPg+" per game. The player-stat source has a passing-versus-receiving reconciliation difference of "+(info.passingReceivingReconciliationGapPg==null?"unknown":info.passingReceivingReconciliationGapPg+" yards per game")+". Some differences can arise from unusual position assignments or NFL accounting rules.";
    deep.append(distinction);
   }
   const table=document.createElement("div");table.className="pro-weekly-wrap";
