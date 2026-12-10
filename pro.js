@@ -3,11 +3,26 @@
 (() => {
  "use strict";
  const positions={
-  QB:[["Passing yards allowed / game","Opponent passing production"],["Passing touchdowns allowed","Scoring production through the air"],["Completion percentage allowed","Passing efficiency"],["Sack rate","Defensive pass-pressure results"]],
-  RB:[["RB rushing yards allowed / game","Production by opposing running backs"],["Yards per carry allowed","Rushing efficiency"],["RB targets / game","Receiving opportunities for running backs"],["RB rushing touchdowns allowed","Rushing scores conceded"]],
-  WR:[["WR receiving yards allowed / game","Combined wide-receiver production"],["WR receptions allowed / game","Completed passes to wide receivers"],["WR receiving touchdowns allowed","Scores conceded to receivers"],["Explosive WR receptions","Long gains conceded to wide receivers"]],
-  TE:[["TE receiving yards allowed / game","Tight-end receiving production"],["TE receptions allowed / game","Completed passes to tight ends"],["TE receiving touchdowns allowed","Scores conceded to tight ends"],["Yards per TE target","Receiving efficiency allowed"]]
+  QB:[["Passing yards allowed / game","passingYardsPg","Combined opponent QB yards"],["Passing touchdowns allowed / game","passingTdsPg","Combined opposing quarterback passing TDs"],["Completions allowed / game","completionsPg","Completed passes by opposing quarterbacks"],["Pass attempts faced / game","attemptsPg","Opposing quarterback attempts"]],
+  RB:[["RB rushing yards allowed / game","rushingYardsPg","Combined rushing yards by opposing running backs"],["RB yards per carry allowed","yardsPerCarry","Opponent running-back rushing yards divided by carries"],["RB receiving yards allowed / game","receivingYardsPg","Combined receiving yards by opposing running backs"],["RB receptions allowed / game","receptionsPg","Combined running-back catches"]],
+  WR:[["WR receiving yards allowed / game","receivingYardsPg","Combined receiver production"],["WR receptions allowed / game","receptionsPg","Completed catches by wide receivers"],["WR receiving TDs allowed / game","receivingTdsPg","Touchdown catches by receivers"],["WR targets faced / game","targetsPg","Targets thrown to wide receivers"]],
+  TE:[["TE receiving yards allowed / game","receivingYardsPg","Combined tight-end receiving production"],["TE receptions allowed / game","receptionsPg","Completed catches by tight ends"],["TE receiving TDs allowed / game","receivingTdsPg","Touchdown catches by tight ends"],["TE targets faced / game","targetsPg","Targets thrown to tight ends"]]
  };
+ const TEAM_CODES={LA:"LAR",WSH:"WAS",JAX:"JAC"};
+ let feed=null,feedError="",lastFetch=0;
+ async function loadDefenseFeed(season=2026){
+  const now=Date.now();
+  if(feed?.season===season&&now-lastFetch<300000)return;
+  lastFetch=now;feedError="";
+  try{
+   const response=await fetch("/data/defense-vs-position-"+season+".json?v="+Math.floor(now/300000),{cache:"no-store"});
+   if(!response.ok)throw Error("Dataset not published (HTTP "+response.status+")");
+   const body=await response.json();
+   if(body.season!==season||!body.teams||Object.keys(body.teams).length<25)throw Error("Statistics dataset is incomplete");
+   feed=body;
+  }catch(err){feed=null;feedError=String(err.message||err);}
+  render();
+ }
  let selectedPosition="QB",selectedTeam="",teams=[];
  const byId=id=>document.getElementById(id);
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -22,25 +37,34 @@
   for(const team of teams){const option=document.createElement("option");option.value=team.id;option.textContent=team.name;select.add(option);}
   if(!map.has(selectedTeam))selectedTeam="";
   select.value=selectedTeam;
+  loadDefenseFeed(window.GridironNFLSeason||2026);
   render();
  }
  function render(){
   const metrics=byId("proMetrics"),note=byId("proDataStatus");
   if(!metrics||!note)return;
   metrics.replaceChildren();
+  const current=teams.find(t=>t.id===selectedTeam);
   const heading=byId("proPositionTitle");
   if(heading)heading.textContent=({QB:"QUARTERBACK",RB:"RUNNING BACK",WR:"WIDE RECEIVER",TE:"TIGHT END"})[selectedPosition]+" ANALYSIS";
-  const current=teams.find(t=>t.id===selectedTeam);
-  note.textContent=current?current.name+" · "+selectedPosition+" · Full opponent-allowance dataset not yet connected.":"Choose a defense to explore available metric categories.";
-  for(const [name,description] of positions[selectedPosition]){
+  const code=current?(TEAM_CODES[current.abbr]||current.abbr):null;
+  const info=code&&feed?.teams?.[code];
+  const rows=info?.positions?.[selectedPosition];
+  const chip=document.querySelector(".pro-data-chip");
+  if(chip)chip.textContent=rows?"VERIFIED SEASON DATA":"DATA NOT YET LOADED";
+  if(current&&rows)note.textContent=current.name+" · "+selectedPosition+" · "+info.games+" regular-season games analyzed. Statistics through most recent published nflverse update ("+feed.updated.slice(0,10)+").";
+  else if(feedError)note.textContent="Historical data not available yet: "+feedError+". The daily dataset build must complete before statistics appear.";
+  else note.textContent=current?current.name+" · "+selectedPosition+" · Loading available defensive statistics…":"Select a defense to examine its real opponent position allowances.";
+  for(const [name,key,description] of positions[selectedPosition]){
    const card=document.createElement("article");card.className="pro-metric";
-   const nameElement=document.createElement("div");nameElement.className="pro-metric-label";nameElement.textContent=name;
-   const value=document.createElement("strong");value.textContent="—";
+   const label=document.createElement("div");label.className="pro-metric-label";label.textContent=name;
+   const value=document.createElement("strong");const actual=rows?.[key];const valid=actual!==undefined&&actual!==null&&Number.isFinite(Number(actual));
+   value.textContent=valid?String(actual):"—";
    const desc=document.createElement("small");desc.textContent=description;
-   const unavailable=document.createElement("span");unavailable.className="pro-metric-status";unavailable.textContent="DATA PENDING";
-   card.append(nameElement,value,desc,unavailable);metrics.append(card);
+   const status=document.createElement("span");status.className="pro-metric-status";status.textContent=valid?"NFLVERSE · "+info.games+" GAMES":"DATA UNAVAILABLE";
+   card.append(label,value,desc,status);metrics.append(card);
   }
-  document.querySelectorAll("[data-pro-pos]").forEach(b=>{let active=b.dataset.proPos===selectedPosition;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
+  document.querySelectorAll("[data-pro-pos]").forEach(button=>{const active=button.dataset.proPos===selectedPosition;button.classList.toggle("selected",active);button.setAttribute("aria-pressed",String(active));});
  }
  function selectTeam(id){selectedTeam=String(id||"");const dropdown=byId("proTeam");if(dropdown){if([...dropdown.options].some(o=>o.value===selectedTeam))dropdown.value=selectedTeam;else selectedTeam="";}render();}
  function showGamePro(game){
