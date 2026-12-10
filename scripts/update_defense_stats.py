@@ -64,7 +64,7 @@ def main():
         previous = {}
     if (previous.get("teams") != pressure["teams"] or
         previous.get("schemaVersion") != pressure["schemaVersion"]):
-        pressure_path.write_text(json.dumps(pressure,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+        pressure_path.write_text(json.dumps(pressure,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         print("Wrote",pressure_path,"for",len(pressure["teams"]),"teams")
     else:
         print("Sacks and interceptions unchanged")
