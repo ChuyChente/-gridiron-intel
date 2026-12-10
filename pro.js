@@ -3,10 +3,42 @@
 (() => {
  "use strict";
  const positions={
-  QB:[["Passing yards allowed / game","passingYardsPg","Combined opponent QB yards"],["Passing touchdowns allowed / game","passingTdsPg","Combined opposing quarterback passing TDs"],["Completions allowed / game","completionsPg","Completed passes by opposing quarterbacks"],["Pass attempts faced / game","attemptsPg","Opposing quarterback attempts"]],
-  RB:[["RB rushing yards allowed / game","rushingYardsPg","Combined rushing yards by opposing running backs"],["RB yards per carry allowed","yardsPerCarry","Opponent running-back rushing yards divided by carries"],["RB receiving yards allowed / game","receivingYardsPg","Combined receiving yards by opposing running backs"],["RB receptions allowed / game","receptionsPg","Combined running-back catches"]],
-  WR:[["WR receiving yards allowed / game","receivingYardsPg","Combined receiver production"],["WR receptions allowed / game","receptionsPg","Completed catches by wide receivers"],["WR receiving TDs allowed / game","receivingTdsPg","Touchdown catches by receivers"],["WR targets faced / game","targetsPg","Targets thrown to wide receivers"]],
-  TE:[["TE receiving yards allowed / game","receivingYardsPg","Combined tight-end receiving production"],["TE receptions allowed / game","receptionsPg","Completed catches by tight ends"],["TE receiving TDs allowed / game","receivingTdsPg","Touchdown catches by tight ends"],["TE targets faced / game","targetsPg","Targets thrown to tight ends"]]
+  QB:[
+   ["Opposing QB passing yards / game","passingYardsPg","Total QB passing yards against this defense, divided by games"],
+   ["Opposing QB passing TDs / game","passingTdsPg","Passing touchdowns by opposing quarterbacks"],
+   ["Opposing QB completions / game","completionsPg","Completed passes by all opposing quarterbacks"],
+   ["Opposing QB pass attempts / game","attemptsPg","All opposing quarterback pass attempts"],
+   ["Opposing QB completion rate","completionPctAllowed","Completed passes divided by attempts","%"],
+   ["Opposing QB yards / attempt","yardsPerAttempt","Passing yards divided by attempts"],
+   ["Opposing QB rushing yards / game","rushingYardsPg","Quarterback rushing only; not RB carries"],
+   ["Opposing QB interceptions / game","passingInterceptionsPg","Opposing quarterback interceptions, if published"]
+  ],
+  RB:[
+   ["RB rushing yards allowed / game","rushingYardsPg","Combined yards rushed by all opposing RBs"],
+   ["RB carries faced / game","carriesPg","Combined rushing attempts by opposing RBs"],
+   ["RB rushing yards / carry","yardsPerCarry","Combined RB rushing yards divided by RB carries"],
+   ["RB rushing TDs / game","rushingTdsPg","Combined rushing touchdowns by opposing RBs"],
+   ["RB receiving yards allowed / game","receivingYardsPg","Combined receiving yards by opposing RBs"],
+   ["RB receptions allowed / game","receptionsPg","Combined catches by opposing RBs"],
+   ["RB targets faced / game","targetsPg","Combined targets to opposing RBs"],
+   ["RB catch rate","catchPct","RB receptions divided by targets","%"]
+  ],
+  WR:[
+   ["WR receiving yards allowed / game","receivingYardsPg","Combined receiving yards by all opposing WRs—not total passing yards"],
+   ["WR catches allowed / game","receptionsPg","Combined receptions by all opposing WRs"],
+   ["WR targets faced / game","targetsPg","Combined targets to opposing WRs"],
+   ["WR yards / target","yardsPerTarget","Combined receiver yards divided by receiver targets"],
+   ["WR catch percentage","catchPct","WR receptions divided by receiver targets","%"],
+   ["WR receiving TDs allowed / game","receivingTdsPg","Combined touchdown catches by opposing WRs"]
+  ],
+  TE:[
+   ["TE receiving yards allowed / game","receivingYardsPg","Combined receiving yards by all opposing TEs"],
+   ["TE catches allowed / game","receptionsPg","Combined receptions by all opposing TEs"],
+   ["TE targets faced / game","targetsPg","Combined targets to opposing TEs"],
+   ["TE yards / target","yardsPerTarget","Combined TE receiving yards divided by TE targets"],
+   ["TE catch percentage","catchPct","TE receptions divided by TE targets","%"],
+   ["TE receiving TDs allowed / game","receivingTdsPg","Combined touchdown catches by opposing TEs"]
+  ]
  };
  const FULL_LEAGUE={
   ARI:"Arizona Cardinals",ATL:"Atlanta Falcons",BAL:"Baltimore Ravens",BUF:"Buffalo Bills",CAR:"Carolina Panthers",CHI:"Chicago Bears",CIN:"Cincinnati Bengals",CLE:"Cleveland Browns",
