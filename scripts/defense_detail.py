@@ -183,7 +183,7 @@ def build_defenses(rows, season):
             stats["vsLeagueAveragePct"]=round1((mine/avg-1)*100) if avg else None
     week_max=max(g["week"] for g in game_map.values())
     return {
-      "season":season,"source":"nflverse weekly player statistics",
+      "season":season,"schemaVersion":2,"source":"nflverse weekly player statistics",
       "scope":"Regular season, QB/RB/WR/TE position group totals",
       "throughWeek":week_max,"gameRecords":len(game_map),
       "duplicatePlayerRowsSkipped":observed_duplicates,
