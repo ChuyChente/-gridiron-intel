@@ -166,6 +166,7 @@ def build_defenses(rows, season):
           "games":n,"throughWeek":max(g["week"] for g in games),
           "allPositionReceivingYardsPg":round1(all_receiver_yards/n),
           "allPositionPassingYardsPg":round1(all_passing_yards/n),
+          "passingReceivingReconciliationGapPg":round1(abs(all_receiver_yards-all_passing_yards)/n),
           "positions":position_results
         }
     for pos in POSITIONS:
