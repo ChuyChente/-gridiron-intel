@@ -150,12 +150,13 @@ async function refreshCurrent(force=false){
  if(!root){loading=false;return;}
  const button=root.querySelector("#refreshInjuryNow");
  if(button){button.disabled=true;button.textContent="Checking…";}
+ const identity=game.id;
  let summary=activeSummary||{};
  let summaryError=null;
  try{
   const response=await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event="+encodeURIComponent(game.id),{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status);
-  summary=await response.json();activeSummary=summary;
+  summary=await response.json();if(activeGame?.id===identity)activeSummary=summary;
  }catch(err){summaryError=err;}
  const fallback=extractGroups({injuries:summary?.injuries||[]});
  let groups=fallback,origin="ESPN matchup summary",error=!!summaryError;
@@ -197,6 +198,11 @@ function renderForGame(game,summary){
  if(activeGame?.id===game.id){
   activeGame=game;
   activeSummary=summary||activeSummary;
+  if(game.status==="live"&&refreshTimer===null){
+   refreshTimer=setInterval(()=>void refreshCurrent(false),60000);
+  }else if(game.status!=="live"&&refreshTimer!==null){
+   clearInterval(refreshTimer);refreshTimer=null;
+  }
   void refreshCurrent(game.status==="live");
   return;
  }
