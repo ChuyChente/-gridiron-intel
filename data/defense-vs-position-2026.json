@@ -14,7 +14,7 @@
     "targets"
   ],
   "duplicatePlayerRowsSkipped": 0,
-  "gameRecords": 386,
+  "gameRecords": 388,
   "methodology": "Aggregate each offensive player-game row by opposing defense, opponent and week. Sum all players at each position before dividing by the defensive team's completed games. Every position-group yardage total is COMBINED across players, not an individual matchup. Rank 1 means MOST allowed.",
   "missingOptionalFields": [],
   "schemaVersion": 2,
@@ -433,7 +433,7 @@
             "yardsPerCarry": 4.4,
             "yardsPerTarget": 5.12
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 8,
           "lowestYards": 52.0,
           "medianYards": 92.0,
@@ -450,7 +450,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 409.0,
           "totalRushingYards": 1407.0,
-          "vsLeagueAveragePct": 15.8,
+          "vsLeagueAveragePct": 16.1,
           "weekly": [
             {
               "carries": 16.0,
@@ -961,7 +961,7 @@
             "yardsPerCarry": 1.0,
             "yardsPerTarget": 5.54
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 19,
           "lowestYards": 2.0,
           "medianYards": 47.0,
@@ -978,7 +978,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 643.0,
           "totalRushingYards": 4.0,
-          "vsLeagueAveragePct": -5.9,
+          "vsLeagueAveragePct": -6.1,
           "weekly": [
             {
               "carries": 0.0,
@@ -1465,7 +1465,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 8.86
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 18,
           "lowestYards": 105.0,
           "medianYards": 144.0,
@@ -1482,7 +1482,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1912.0,
           "totalRushingYards": 24.0,
-          "vsLeagueAveragePct": -0.8,
+          "vsLeagueAveragePct": -0.7,
           "weekly": [
             {
               "carries": 0.0,
@@ -2163,7 +2163,7 @@
             "yardsPerTarget": null
           },
           "leagueAverageYardsPg": 233.4,
-          "leagueRankMostAllowed": 8,
+          "leagueRankMostAllowed": 9,
           "lowestYards": 0.0,
           "medianYards": 278.5,
           "passingInterceptionsPg": 0.3,
@@ -2494,7 +2494,7 @@
             "yardsPerCarry": 4.89,
             "yardsPerTarget": 9.52
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 11,
           "lowestYards": 17.0,
           "medianYards": 96.5,
@@ -2511,7 +2511,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 461.0,
           "totalRushingYards": 1271.0,
-          "vsLeagueAveragePct": 13.4,
+          "vsLeagueAveragePct": 13.6,
           "weekly": [
             {
               "carries": 18.0,
@@ -3002,7 +3002,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.38
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 15,
           "lowestYards": 0.0,
           "medianYards": 55.0,
@@ -3019,7 +3019,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 631.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 0.0,
+          "vsLeagueAveragePct": -0.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -3454,7 +3454,7 @@
             "yardsPerCarry": 7.67,
             "yardsPerTarget": 9.32
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 10,
           "lowestYards": 0.0,
           "medianYards": 152.0,
@@ -3471,7 +3471,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1860.0,
           "totalRushingYards": 41.0,
-          "vsLeagueAveragePct": 4.5,
+          "vsLeagueAveragePct": 4.6,
           "weekly": [
             {
               "carries": 0.0,
@@ -4439,7 +4439,7 @@
             "yardsPerCarry": 3.56,
             "yardsPerTarget": 4.73
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 21,
           "lowestYards": 42.0,
           "medianYards": 88.0,
@@ -4456,7 +4456,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 225.0,
           "totalRushingYards": 1038.0,
-          "vsLeagueAveragePct": -7.4,
+          "vsLeagueAveragePct": -7.2,
           "weekly": [
             {
               "carries": 19.0,
@@ -4931,7 +4931,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 10.53
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 12,
           "lowestYards": 7.0,
           "medianYards": 55.0,
@@ -4948,7 +4948,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 652.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 3.2,
+          "vsLeagueAveragePct": 3.0,
           "weekly": [
             {
               "carries": 0.0,
@@ -5431,7 +5431,7 @@
             "yardsPerCarry": 2.0,
             "yardsPerTarget": 9.49
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 5,
           "lowestYards": 92.0,
           "medianYards": 157.5,
@@ -5448,7 +5448,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 2030.0,
           "totalRushingYards": 16.0,
-          "vsLeagueAveragePct": 14.1,
+          "vsLeagueAveragePct": 14.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -6432,7 +6432,7 @@
             "yardsPerCarry": 4.55,
             "yardsPerTarget": 6.09
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 25,
           "lowestYards": 51.0,
           "medianYards": 76.0,
@@ -6449,7 +6449,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 416.0,
           "totalRushingYards": 961.0,
-          "vsLeagueAveragePct": -14.2,
+          "vsLeagueAveragePct": -14.1,
           "weekly": [
             {
               "carries": 29.0,
@@ -6948,7 +6948,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.31
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 5,
           "lowestYards": 0.0,
           "medianYards": 58.0,
@@ -6965,7 +6965,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 750.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 18.8,
+          "vsLeagueAveragePct": 18.6,
           "weekly": [
             {
               "carries": 0.0,
@@ -7416,7 +7416,7 @@
             "yardsPerCarry": 5.5,
             "yardsPerTarget": 5.81
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 26,
           "lowestYards": 35.0,
           "medianYards": 157.5,
@@ -8433,7 +8433,7 @@
             "yardsPerCarry": 5.33,
             "yardsPerTarget": 5.26
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 5,
           "lowestYards": 24.0,
           "medianYards": 99.0,
@@ -8450,7 +8450,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 395.0,
           "totalRushingYards": 1326.0,
-          "vsLeagueAveragePct": 18.3,
+          "vsLeagueAveragePct": 18.6,
           "weekly": [
             {
               "carries": 28.0,
@@ -8909,7 +8909,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.21
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 18,
           "lowestYards": 0.0,
           "medianYards": 49.5,
@@ -8926,7 +8926,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 605.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": -4.2,
+          "vsLeagueAveragePct": -4.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -9353,7 +9353,7 @@
             "yardsPerCarry": 4.67,
             "yardsPerTarget": 8.39
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 9,
           "lowestYards": 50.0,
           "medianYards": 168.0,
@@ -9370,7 +9370,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1942.0,
           "totalRushingYards": 46.0,
-          "vsLeagueAveragePct": 9.1,
+          "vsLeagueAveragePct": 9.2,
           "weekly": [
             {
               "carries": 1.0,
@@ -10386,7 +10386,7 @@
             "yardsPerCarry": 5.27,
             "yardsPerTarget": 5.17
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 19,
           "lowestYards": 44.0,
           "medianYards": 75.0,
@@ -10403,7 +10403,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 428.0,
           "totalRushingYards": 1063.0,
-          "vsLeagueAveragePct": -5.1,
+          "vsLeagueAveragePct": -4.9,
           "weekly": [
             {
               "carries": 19.0,
@@ -10886,7 +10886,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 4.67
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 23,
           "lowestYards": 11.0,
           "medianYards": 40.5,
@@ -10903,7 +10903,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 550.0,
           "totalRushingYards": 2.0,
-          "vsLeagueAveragePct": -12.9,
+          "vsLeagueAveragePct": -13.1,
           "weekly": [
             {
               "carries": 0.0,
@@ -11346,7 +11346,7 @@
             "yardsPerCarry": 4.83,
             "yardsPerTarget": 7.47
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 12,
           "lowestYards": 76.0,
           "medianYards": 140.5,
@@ -11363,7 +11363,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1823.0,
           "totalRushingYards": 29.0,
-          "vsLeagueAveragePct": 2.4,
+          "vsLeagueAveragePct": 2.5,
           "weekly": [
             {
               "carries": 0.0,
@@ -12339,7 +12339,7 @@
             "yardsPerCarry": 4.49,
             "yardsPerTarget": 4.84
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 20,
           "lowestYards": 18.0,
           "medianYards": 95.0,
@@ -12356,7 +12356,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 388.0,
           "totalRushingYards": 1049.0,
-          "vsLeagueAveragePct": -6.4,
+          "vsLeagueAveragePct": -6.2,
           "weekly": [
             {
               "carries": 13.0,
@@ -12839,7 +12839,7 @@
             "yardsPerCarry": 0.0,
             "yardsPerTarget": 6.25
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 3,
           "lowestYards": 9.0,
           "medianYards": 59.5,
@@ -12856,7 +12856,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 821.0,
           "totalRushingYards": 1.0,
-          "vsLeagueAveragePct": 30.0,
+          "vsLeagueAveragePct": 29.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -13331,7 +13331,7 @@
             "yardsPerCarry": 6.0,
             "yardsPerTarget": 8.62
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 24,
           "lowestYards": 69.0,
           "medianYards": 138.5,
@@ -13348,7 +13348,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1661.0,
           "totalRushingYards": 71.0,
-          "vsLeagueAveragePct": -6.7,
+          "vsLeagueAveragePct": -6.6,
           "weekly": [
             {
               "carries": 2.0,
@@ -14332,7 +14332,7 @@
             "yardsPerCarry": 4.37,
             "yardsPerTarget": 7.6
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 13,
           "lowestYards": 58.0,
           "medianYards": 98.5,
@@ -14349,7 +14349,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 292.0,
           "totalRushingYards": 1226.0,
-          "vsLeagueAveragePct": 9.4,
+          "vsLeagueAveragePct": 9.7,
           "weekly": [
             {
               "carries": 25.0,
@@ -14824,7 +14824,7 @@
             "yardsPerCarry": 1.0,
             "yardsPerTarget": 12.91
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 14,
           "lowestYards": 11.0,
           "medianYards": 41.0,
@@ -14841,7 +14841,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 642.0,
           "totalRushingYards": 1.0,
-          "vsLeagueAveragePct": 1.7,
+          "vsLeagueAveragePct": 1.5,
           "weekly": [
             {
               "carries": 0.0,
@@ -15268,7 +15268,7 @@
             "yardsPerCarry": 0.0,
             "yardsPerTarget": 6.67
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 20,
           "lowestYards": 27.0,
           "medianYards": 142.0,
@@ -15285,7 +15285,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1746.0,
           "totalRushingYards": 15.0,
-          "vsLeagueAveragePct": -1.9,
+          "vsLeagueAveragePct": -1.8,
           "weekly": [
             {
               "carries": 1.0,
@@ -16297,7 +16297,7 @@
             "yardsPerCarry": 4.8,
             "yardsPerTarget": 12.0
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 3,
           "lowestYards": 36.0,
           "medianYards": 115.0,
@@ -16314,7 +16314,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 460.0,
           "totalRushingYards": 1500.0,
-          "vsLeagueAveragePct": 23.6,
+          "vsLeagueAveragePct": 23.8,
           "weekly": [
             {
               "carries": 26.0,
@@ -16833,7 +16833,7 @@
             "yardsPerCarry": 0.67,
             "yardsPerTarget": 7.5
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 24,
           "lowestYards": 9.0,
           "medianYards": 43.0,
@@ -16850,7 +16850,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 588.0,
           "totalRushingYards": 2.0,
-          "vsLeagueAveragePct": -14.1,
+          "vsLeagueAveragePct": -14.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -17297,7 +17297,7 @@
             "yardsPerCarry": 17.0,
             "yardsPerTarget": 9.97
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 6,
           "lowestYards": 66.0,
           "medianYards": 141.0,
@@ -17314,7 +17314,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 2190.0,
           "totalRushingYards": 152.0,
-          "vsLeagueAveragePct": 13.6,
+          "vsLeagueAveragePct": 13.7,
           "weekly": [
             {
               "carries": 0.0,
@@ -18350,7 +18350,7 @@
             "yardsPerCarry": 4.35,
             "yardsPerTarget": 8.16
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 14,
           "lowestYards": 53.0,
           "medianYards": 90.5,
@@ -18367,7 +18367,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 477.0,
           "totalRushingYards": 1175.0,
-          "vsLeagueAveragePct": 4.8,
+          "vsLeagueAveragePct": 5.0,
           "weekly": [
             {
               "carries": 31.0,
@@ -18866,7 +18866,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.19
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 9,
           "lowestYards": 1.0,
           "medianYards": 57.0,
@@ -18883,7 +18883,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 723.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 14.6,
+          "vsLeagueAveragePct": 14.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -19334,7 +19334,7 @@
             "yardsPerCarry": -2.33,
             "yardsPerTarget": 8.11
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 27,
           "lowestYards": 37.0,
           "medianYards": 129.5,
@@ -20335,7 +20335,7 @@
             "yardsPerCarry": 3.48,
             "yardsPerTarget": 9.02
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 28,
           "lowestYards": 18.0,
           "medianYards": 55.0,
@@ -20352,7 +20352,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 539.0,
           "totalRushingYards": 841.0,
-          "vsLeagueAveragePct": -24.9,
+          "vsLeagueAveragePct": -24.8,
           "weekly": [
             {
               "carries": 20.0,
@@ -20827,7 +20827,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 5.55
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 2,
           "lowestYards": 8.0,
           "medianYards": 61.5,
@@ -20844,7 +20844,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 856.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 35.6,
+          "vsLeagueAveragePct": 35.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -21335,7 +21335,7 @@
             "yardsPerCarry": 5.0,
             "yardsPerTarget": 6.07
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 15,
           "lowestYards": 79.0,
           "medianYards": 137.5,
@@ -22384,7 +22384,7 @@
             "yardsPerCarry": 5.0,
             "yardsPerTarget": 5.62
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 2,
           "lowestYards": 36.0,
           "medianYards": 95.0,
@@ -22401,7 +22401,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 377.0,
           "totalRushingYards": 1396.0,
-          "vsLeagueAveragePct": 24.5,
+          "vsLeagueAveragePct": 24.8,
           "weekly": [
             {
               "carries": 27.0,
@@ -22892,7 +22892,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 6.82
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 31,
           "lowestYards": 16.0,
           "medianYards": 32.0,
@@ -22909,7 +22909,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 462.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": -26.8,
+          "vsLeagueAveragePct": -26.9,
           "weekly": [
             {
               "carries": 0.0,
@@ -23336,7 +23336,7 @@
             "yardsPerCarry": 7.67,
             "yardsPerTarget": 7.29
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 22,
           "lowestYards": 73.0,
           "medianYards": 136.5,
@@ -23353,7 +23353,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1709.0,
           "totalRushingYards": 57.0,
-          "vsLeagueAveragePct": -4.0,
+          "vsLeagueAveragePct": -3.9,
           "weekly": [
             {
               "carries": 0.0,
@@ -24321,7 +24321,7 @@
             "yardsPerCarry": 3.68,
             "yardsPerTarget": 4.74
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 22,
           "lowestYards": 33.0,
           "medianYards": 78.0,
@@ -24338,7 +24338,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 312.0,
           "totalRushingYards": 1025.0,
-          "vsLeagueAveragePct": -8.6,
+          "vsLeagueAveragePct": -8.4,
           "weekly": [
             {
               "carries": 15.0,
@@ -24821,7 +24821,7 @@
             "yardsPerCarry": 3.0,
             "yardsPerTarget": 8.47
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 16,
           "lowestYards": 5.0,
           "medianYards": 50.0,
@@ -24838,7 +24838,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 627.0,
           "totalRushingYards": 5.0,
-          "vsLeagueAveragePct": -0.6,
+          "vsLeagueAveragePct": -0.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -25265,7 +25265,7 @@
             "yardsPerCarry": 1.4,
             "yardsPerTarget": 9.99
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 3,
           "lowestYards": 104.0,
           "medianYards": 163.5,
@@ -25282,7 +25282,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 2051.0,
           "totalRushingYards": 4.0,
-          "vsLeagueAveragePct": 15.2,
+          "vsLeagueAveragePct": 15.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -26290,7 +26290,7 @@
             "yardsPerCarry": 4.65,
             "yardsPerTarget": 6.61
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 7,
           "lowestYards": 48.0,
           "medianYards": 100.5,
@@ -26307,7 +26307,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 456.0,
           "totalRushingYards": 1301.0,
-          "vsLeagueAveragePct": 16.1,
+          "vsLeagueAveragePct": 16.3,
           "weekly": [
             {
               "carries": 30.0,
@@ -26806,8 +26806,8 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 10.05
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 25,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 26,
           "lowestYards": 0.0,
           "medianYards": 42.0,
           "passingInterceptionsPg": 0.0,
@@ -26823,7 +26823,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 538.0,
           "totalRushingYards": 1.0,
-          "vsLeagueAveragePct": -14.8,
+          "vsLeagueAveragePct": -15.0,
           "weekly": [
             {
               "carries": 0.0,
@@ -27250,7 +27250,7 @@
             "yardsPerCarry": 21.0,
             "yardsPerTarget": 10.65
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 11,
           "lowestYards": 52.0,
           "medianYards": 153.0,
@@ -28283,7 +28283,7 @@
             "yardsPerCarry": 4.14,
             "yardsPerTarget": 4.36
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 30,
           "lowestYards": 17.0,
           "medianYards": 69.5,
@@ -28300,7 +28300,7 @@
           "totalPassingYards": -3.0,
           "totalReceivingYards": 374.0,
           "totalRushingYards": 814.0,
-          "vsLeagueAveragePct": -27.4,
+          "vsLeagueAveragePct": -27.3,
           "weekly": [
             {
               "carries": 13.0,
@@ -28767,7 +28767,7 @@
             "yardsPerCarry": 0.0,
             "yardsPerTarget": 5.21
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 32,
           "lowestYards": 5.0,
           "medianYards": 32.0,
@@ -28784,7 +28784,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 377.0,
           "totalRushingYards": 11.0,
-          "vsLeagueAveragePct": -40.3,
+          "vsLeagueAveragePct": -40.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -29235,7 +29235,7 @@
             "yardsPerCarry": 4.8,
             "yardsPerTarget": 6.89
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 4,
           "lowestYards": 26.0,
           "medianYards": 183.5,
@@ -29252,7 +29252,7 @@
           "totalPassingYards": 16.0,
           "totalReceivingYards": 2045.0,
           "totalRushingYards": 63.0,
-          "vsLeagueAveragePct": 14.9,
+          "vsLeagueAveragePct": 15.0,
           "weekly": [
             {
               "carries": 3.0,
@@ -30212,7 +30212,7 @@
             "yardsPerCarry": 4.17,
             "yardsPerTarget": 4.09
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 24,
           "lowestYards": 43.0,
           "medianYards": 73.5,
@@ -30229,7 +30229,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 368.0,
           "totalRushingYards": 963.0,
-          "vsLeagueAveragePct": -14.0,
+          "vsLeagueAveragePct": -13.8,
           "weekly": [
             {
               "carries": 11.0,
@@ -30704,7 +30704,7 @@
             "yardsPerCarry": 4.0,
             "yardsPerTarget": 6.95
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 6,
           "lowestYards": 13.0,
           "medianYards": 56.5,
@@ -30721,7 +30721,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 737.0,
           "totalRushingYards": 11.0,
-          "vsLeagueAveragePct": 16.7,
+          "vsLeagueAveragePct": 16.5,
           "weekly": [
             {
               "carries": 0.0,
@@ -31172,7 +31172,7 @@
             "yardsPerCarry": 2.5,
             "yardsPerTarget": 5.44
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 31,
           "lowestYards": 44.0,
           "medianYards": 102.0,
@@ -32189,7 +32189,7 @@
             "yardsPerCarry": 3.75,
             "yardsPerTarget": 4.71
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 12,
           "lowestYards": 14.0,
           "medianYards": 100.5,
@@ -32206,7 +32206,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 303.0,
           "totalRushingYards": 1241.0,
-          "vsLeagueAveragePct": 10.7,
+          "vsLeagueAveragePct": 10.9,
           "weekly": [
             {
               "carries": 28.0,
@@ -32665,7 +32665,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 12.0
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 4,
           "lowestYards": 12.0,
           "medianYards": 55.0,
@@ -32682,7 +32682,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 763.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 20.9,
+          "vsLeagueAveragePct": 20.7,
           "weekly": [
             {
               "carries": 0.0,
@@ -33077,7 +33077,7 @@
             "yardsPerCarry": -2.33,
             "yardsPerTarget": 9.26
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 21,
           "lowestYards": 50.0,
           "medianYards": 130.0,
@@ -33094,7 +33094,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1716.0,
           "totalRushingYards": 38.0,
-          "vsLeagueAveragePct": -3.6,
+          "vsLeagueAveragePct": -3.5,
           "weekly": [
             {
               "carries": 0.0,
@@ -34086,7 +34086,7 @@
             "yardsPerCarry": 2.74,
             "yardsPerTarget": 6.74
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 31,
           "lowestYards": 27.0,
           "medianYards": 54.0,
@@ -34103,7 +34103,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 511.0,
           "totalRushingYards": 811.0,
-          "vsLeagueAveragePct": -27.6,
+          "vsLeagueAveragePct": -27.5,
           "weekly": [
             {
               "carries": 24.0,
@@ -34570,8 +34570,8 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 6.1
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 27,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 28,
           "lowestYards": 8.0,
           "medianYards": 34.0,
           "passingInterceptionsPg": 0.0,
@@ -34587,7 +34587,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 530.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": -16.0,
+          "vsLeagueAveragePct": -16.1,
           "weekly": [
             {
               "carries": 0.0,
@@ -35014,7 +35014,7 @@
             "yardsPerCarry": 7.0,
             "yardsPerTarget": 8.72
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 29,
           "lowestYards": 65.0,
           "medianYards": 121.0,
@@ -35700,7 +35700,7 @@
             "yardsPerTarget": null
           },
           "leagueAverageYardsPg": 233.4,
-          "leagueRankMostAllowed": 7,
+          "leagueRankMostAllowed": 8,
           "lowestYards": 192.0,
           "medianYards": 236.0,
           "passingInterceptionsPg": 0.7,
@@ -36031,7 +36031,7 @@
             "yardsPerCarry": 4.75,
             "yardsPerTarget": 5.28
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 1,
           "lowestYards": 35.0,
           "medianYards": 124.0,
@@ -36048,7 +36048,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 357.0,
           "totalRushingYards": 1482.0,
-          "vsLeagueAveragePct": 32.2,
+          "vsLeagueAveragePct": 32.5,
           "weekly": [
             {
               "carries": 12.0,
@@ -36507,7 +36507,7 @@
             "yardsPerCarry": -3.0,
             "yardsPerTarget": 6.7
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 11,
           "lowestYards": 18.0,
           "medianYards": 50.0,
@@ -36524,7 +36524,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 653.0,
           "totalRushingYards": -3.0,
-          "vsLeagueAveragePct": 3.4,
+          "vsLeagueAveragePct": 3.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -36999,7 +36999,7 @@
             "yardsPerCarry": 6.0,
             "yardsPerTarget": 10.75
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 8,
           "lowestYards": 83.0,
           "medianYards": 163.5,
@@ -37016,7 +37016,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1963.0,
           "totalRushingYards": 31.0,
-          "vsLeagueAveragePct": 10.3,
+          "vsLeagueAveragePct": 10.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -37992,7 +37992,7 @@
             "yardsPerCarry": 4.26,
             "yardsPerTarget": 5.62
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 9,
           "lowestYards": 63.0,
           "medianYards": 106.5,
@@ -38009,7 +38009,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 420.0,
           "totalRushingYards": 1291.0,
-          "vsLeagueAveragePct": 15.2,
+          "vsLeagueAveragePct": 15.5,
           "weekly": [
             {
               "carries": 30.0,
@@ -38492,7 +38492,7 @@
             "yardsPerCarry": 2.0,
             "yardsPerTarget": 6.56
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 13,
           "lowestYards": 6.0,
           "medianYards": 53.5,
@@ -38509,7 +38509,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 647.0,
           "totalRushingYards": 4.0,
-          "vsLeagueAveragePct": 2.5,
+          "vsLeagueAveragePct": 2.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -38960,7 +38960,7 @@
             "yardsPerCarry": 0.88,
             "yardsPerTarget": 9.77
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 25,
           "lowestYards": 80.0,
           "medianYards": 141.0,
@@ -39580,81 +39580,81 @@
       "throughWeek": 13
     },
     "MIN": {
-      "allPositionPassingYardsPg": 200.7,
-      "allPositionReceivingYardsPg": 199.6,
-      "games": 12,
-      "passingReceivingReconciliationGapPg": 1.1,
+      "allPositionPassingYardsPg": 197.8,
+      "allPositionReceivingYardsPg": 196.8,
+      "games": 13,
+      "passingReceivingReconciliationGapPg": 1.0,
       "positions": {
         "QB": {
-          "attemptsPg": 29.1,
+          "attemptsPg": 29.4,
           "carriesPg": 3.1,
           "catchPct": null,
-          "completionPctAllowed": 60.7,
-          "completionsPg": 17.7,
-          "games": 12,
+          "completionPctAllowed": 59.7,
+          "completionsPg": 17.5,
+          "games": 13,
           "highestYards": 387.0,
           "last3": {
-            "attemptsPg": 28.7,
+            "attemptsPg": 30.7,
             "carriesPg": 3.0,
             "catchPct": null,
-            "completionPctAllowed": 68.6,
-            "completionsPg": 19.7,
-            "passingInterceptionsPg": 1.0,
-            "passingTdsPg": 1.7,
-            "passingYardsPg": 230.0,
+            "completionPctAllowed": 57.6,
+            "completionsPg": 17.7,
+            "passingInterceptionsPg": 1.7,
+            "passingTdsPg": 0.7,
+            "passingYardsPg": 197.7,
             "receivingTdsPg": 0.0,
             "receivingYardsPg": 0.0,
             "receptionsPg": 0.0,
             "rushingTdsPg": 0.3,
-            "rushingYardsPg": 5.3,
+            "rushingYardsPg": 6.7,
             "targetsPg": 0.0,
-            "totalPassingYards": 690.0,
+            "totalPassingYards": 593.0,
             "totalReceivingYards": 0.0,
-            "totalRushingYards": 16.0,
-            "yardsPerAttempt": 8.02,
-            "yardsPerCarry": 1.78,
+            "totalRushingYards": 20.0,
+            "yardsPerAttempt": 6.45,
+            "yardsPerCarry": 2.22,
             "yardsPerTarget": null
           },
           "last5": {
-            "attemptsPg": 29.2,
-            "carriesPg": 3.8,
+            "attemptsPg": 29.6,
+            "carriesPg": 2.6,
             "catchPct": null,
-            "completionPctAllowed": 67.1,
-            "completionsPg": 19.6,
-            "passingInterceptionsPg": 1.0,
-            "passingTdsPg": 1.4,
-            "passingYardsPg": 229.4,
+            "completionPctAllowed": 62.8,
+            "completionsPg": 18.6,
+            "passingInterceptionsPg": 1.2,
+            "passingTdsPg": 1.2,
+            "passingYardsPg": 215.2,
             "receivingTdsPg": 0.0,
             "receivingYardsPg": 0.0,
             "receptionsPg": 0.0,
             "rushingTdsPg": 0.2,
-            "rushingYardsPg": 5.8,
+            "rushingYardsPg": 3.8,
             "targetsPg": 0.0,
-            "totalPassingYards": 1147.0,
+            "totalPassingYards": 1076.0,
             "totalReceivingYards": 0.0,
-            "totalRushingYards": 29.0,
-            "yardsPerAttempt": 7.86,
-            "yardsPerCarry": 1.53,
+            "totalRushingYards": 19.0,
+            "yardsPerAttempt": 7.27,
+            "yardsPerCarry": 1.46,
             "yardsPerTarget": null
           },
           "leagueAverageYardsPg": 233.4,
           "leagueRankMostAllowed": 31,
           "lowestYards": 85.0,
-          "medianYards": 204.5,
-          "passingInterceptionsPg": 1.1,
-          "passingTdsPg": 0.9,
-          "passingYardsPg": 200.7,
+          "medianYards": 192.0,
+          "passingInterceptionsPg": 1.2,
+          "passingTdsPg": 0.8,
+          "passingYardsPg": 197.8,
           "primaryKey": "passingYardsPg",
           "receivingTdsPg": 0.0,
           "receivingYardsPg": 0.0,
           "receptionsPg": 0.0,
           "rushingTdsPg": 0.1,
-          "rushingYardsPg": 9.2,
+          "rushingYardsPg": 8.7,
           "targetsPg": 0.0,
-          "totalPassingYards": 2408.0,
+          "totalPassingYards": 2571.0,
           "totalReceivingYards": 0.0,
-          "totalRushingYards": 110.0,
-          "vsLeagueAveragePct": -14.0,
+          "totalRushingYards": 113.0,
+          "vsLeagueAveragePct": -15.3,
           "weekly": [
             {
               "carries": 1.0,
@@ -39935,82 +39935,102 @@
               "tds": 2.0,
               "week": 13,
               "yards": 255.0
+            },
+            {
+              "carries": 3.0,
+              "opponent": "NE",
+              "passingAttempts": 33.0,
+              "players": [
+                {
+                  "carries": 3.0,
+                  "name": "Tommy DeVito",
+                  "passAttempts": 33.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 163.0
+                }
+              ],
+              "receptions": 0.0,
+              "targets": 0.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 163.0
             }
           ],
-          "yardsPerAttempt": 6.9,
-          "yardsPerCarry": 2.97,
+          "yardsPerAttempt": 6.73,
+          "yardsPerCarry": 2.83,
           "yardsPerTarget": null
         },
         "RB": {
           "attemptsPg": 0.0,
-          "carriesPg": 22.7,
-          "catchPct": 72.2,
+          "carriesPg": 22.5,
+          "catchPct": 72.9,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 218.0,
           "last3": {
             "attemptsPg": 0.0,
             "carriesPg": 21.3,
-            "catchPct": 78.6,
+            "catchPct": 80.0,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.0,
-            "receivingYardsPg": 32.3,
-            "receptionsPg": 3.7,
-            "rushingTdsPg": 0.7,
-            "rushingYardsPg": 96.0,
-            "targetsPg": 4.7,
+            "receivingYardsPg": 26.0,
+            "receptionsPg": 4.0,
+            "rushingTdsPg": 0.3,
+            "rushingYardsPg": 91.7,
+            "targetsPg": 5.0,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 97.0,
-            "totalRushingYards": 288.0,
+            "totalReceivingYards": 78.0,
+            "totalRushingYards": 275.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 4.5,
-            "yardsPerTarget": 6.93
+            "yardsPerCarry": 4.3,
+            "yardsPerTarget": 5.2
           },
           "last5": {
             "attemptsPg": 0.0,
-            "carriesPg": 22.8,
-            "catchPct": 77.3,
+            "carriesPg": 20.0,
+            "catchPct": 82.6,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.0,
-            "receivingYardsPg": 32.2,
-            "receptionsPg": 3.4,
-            "rushingTdsPg": 0.6,
-            "rushingYardsPg": 90.8,
-            "targetsPg": 4.4,
+            "receivingYardsPg": 25.2,
+            "receptionsPg": 3.8,
+            "rushingTdsPg": 0.4,
+            "rushingYardsPg": 79.0,
+            "targetsPg": 4.6,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 161.0,
-            "totalRushingYards": 454.0,
+            "totalReceivingYards": 126.0,
+            "totalRushingYards": 395.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 3.98,
-            "yardsPerTarget": 7.32
+            "yardsPerCarry": 3.95,
+            "yardsPerTarget": 5.48
           },
-          "leagueAverageYardsPg": 93.4,
-          "leagueRankMostAllowed": 14,
+          "leagueAverageYardsPg": 93.2,
+          "leagueRankMostAllowed": 15,
           "lowestYards": 42.0,
-          "medianYards": 79.0,
+          "medianYards": 66.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "rushingYardsPg",
           "receivingTdsPg": 0.0,
-          "receivingYardsPg": 24.2,
+          "receivingYardsPg": 22.4,
           "receptionsPg": 3.3,
-          "rushingTdsPg": 0.6,
-          "rushingYardsPg": 97.9,
+          "rushingTdsPg": 0.5,
+          "rushingYardsPg": 94.3,
           "targetsPg": 4.5,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 290.0,
-          "totalRushingYards": 1175.0,
-          "vsLeagueAveragePct": 4.8,
+          "totalReceivingYards": 291.0,
+          "totalRushingYards": 1226.0,
+          "vsLeagueAveragePct": 1.2,
           "weekly": [
             {
               "carries": 20.0,
@@ -40411,82 +40431,126 @@
               "tds": 0.0,
               "week": 13,
               "yards": 55.0
+            },
+            {
+              "carries": 20.0,
+              "opponent": "NE",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 13.0,
+                  "name": "Rhamondre Stevenson",
+                  "passAttempts": 0.0,
+                  "receptions": 4.0,
+                  "targets": 5.0,
+                  "yards": 34.0
+                },
+                {
+                  "carries": 5.0,
+                  "name": "Corey Kiner",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 11.0
+                },
+                {
+                  "carries": 2.0,
+                  "name": "Lan Larison",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 6.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Reggie Gilliam",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 0.0
+                }
+              ],
+              "receptions": 4.0,
+              "targets": 5.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 51.0
             }
           ],
           "yardsPerAttempt": null,
-          "yardsPerCarry": 4.32,
-          "yardsPerTarget": 5.37
+          "yardsPerCarry": 4.2,
+          "yardsPerTarget": 4.93
         },
         "TE": {
           "attemptsPg": 0.0,
           "carriesPg": 0.2,
-          "catchPct": 63.8,
+          "catchPct": 62.8,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 115.0,
           "last3": {
             "attemptsPg": 0.0,
             "carriesPg": 0.3,
-            "catchPct": 85.7,
+            "catchPct": 73.9,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
-            "receivingTdsPg": 1.0,
-            "receivingYardsPg": 56.0,
-            "receptionsPg": 6.0,
+            "receivingTdsPg": 0.3,
+            "receivingYardsPg": 56.7,
+            "receptionsPg": 5.7,
             "rushingTdsPg": 0.0,
             "rushingYardsPg": 3.7,
-            "targetsPg": 7.0,
+            "targetsPg": 7.7,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 168.0,
+            "totalReceivingYards": 170.0,
             "totalRushingYards": 11.0,
             "yardsPerAttempt": null,
             "yardsPerCarry": 11.0,
-            "yardsPerTarget": 8.0
+            "yardsPerTarget": 7.39
           },
           "last5": {
             "attemptsPg": 0.0,
             "carriesPg": 0.2,
-            "catchPct": 80.6,
+            "catchPct": 71.9,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
-            "receivingTdsPg": 0.8,
-            "receivingYardsPg": 58.0,
-            "receptionsPg": 5.8,
+            "receivingTdsPg": 0.6,
+            "receivingYardsPg": 47.0,
+            "receptionsPg": 4.6,
             "rushingTdsPg": 0.0,
             "rushingYardsPg": 2.2,
-            "targetsPg": 7.2,
+            "targetsPg": 6.4,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 290.0,
+            "totalReceivingYards": 235.0,
             "totalRushingYards": 11.0,
             "yardsPerAttempt": null,
             "yardsPerCarry": 11.0,
-            "yardsPerTarget": 8.06
+            "yardsPerTarget": 7.34
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 21,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 22,
           "lowestYards": 12.0,
-          "medianYards": 34.5,
+          "medianYards": 40.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "receivingYardsPg",
           "receivingTdsPg": 0.3,
-          "receivingYardsPg": 46.9,
-          "receptionsPg": 4.3,
+          "receivingYardsPg": 46.6,
+          "receptionsPg": 4.2,
           "rushingTdsPg": 0.0,
-          "rushingYardsPg": 1.1,
-          "targetsPg": 6.7,
+          "rushingYardsPg": 1.0,
+          "targetsPg": 6.6,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 563.0,
+          "totalReceivingYards": 606.0,
           "totalRushingYards": 13.0,
-          "vsLeagueAveragePct": -10.8,
+          "vsLeagueAveragePct": -11.6,
           "weekly": [
             {
               "carries": 0.0,
@@ -40887,82 +40951,110 @@
               "tds": 1.0,
               "week": 13,
               "yards": 98.0
+            },
+            {
+              "carries": 0.0,
+              "opponent": "NE",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 0.0,
+                  "name": "Hunter Henry",
+                  "passAttempts": 0.0,
+                  "receptions": 3.0,
+                  "targets": 6.0,
+                  "yards": 43.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Cameron Latu",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 0.0
+                }
+              ],
+              "receptions": 3.0,
+              "targets": 6.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 43.0
             }
           ],
           "yardsPerAttempt": null,
           "yardsPerCarry": 6.5,
-          "yardsPerTarget": 7.04
+          "yardsPerTarget": 7.05
         },
         "WR": {
           "attemptsPg": 0.0,
           "carriesPg": 0.5,
-          "catchPct": 60.9,
+          "catchPct": 59.2,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 272.0,
           "last3": {
             "attemptsPg": 0.0,
-            "carriesPg": 0.7,
-            "catchPct": 60.9,
+            "carriesPg": 0.0,
+            "catchPct": 47.1,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
-            "receivingTdsPg": 0.7,
-            "receivingYardsPg": 137.3,
-            "receptionsPg": 9.3,
+            "receivingTdsPg": 0.3,
+            "receivingYardsPg": 115.0,
+            "receptionsPg": 8.0,
             "rushingTdsPg": 0.0,
-            "rushingYardsPg": 9.0,
-            "targetsPg": 15.3,
+            "rushingYardsPg": 0.0,
+            "targetsPg": 17.0,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 412.0,
-            "totalRushingYards": 27.0,
+            "totalReceivingYards": 345.0,
+            "totalRushingYards": 0.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 13.5,
-            "yardsPerTarget": 8.96
+            "yardsPerCarry": null,
+            "yardsPerTarget": 6.76
           },
           "last5": {
             "attemptsPg": 0.0,
-            "carriesPg": 0.6,
-            "catchPct": 61.7,
+            "carriesPg": 0.4,
+            "catchPct": 56.3,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.6,
-            "receivingYardsPg": 136.6,
-            "receptionsPg": 10.0,
+            "receivingYardsPg": 140.4,
+            "receptionsPg": 9.8,
             "rushingTdsPg": 0.0,
-            "rushingYardsPg": 7.6,
-            "targetsPg": 16.2,
+            "rushingYardsPg": 5.4,
+            "targetsPg": 17.4,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 683.0,
-            "totalRushingYards": 38.0,
+            "totalReceivingYards": 702.0,
+            "totalRushingYards": 27.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 12.67,
-            "yardsPerTarget": 8.43
+            "yardsPerCarry": 13.5,
+            "yardsPerTarget": 8.07
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 28,
           "lowestYards": 70.0,
-          "medianYards": 114.5,
+          "medianYards": 115.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "receivingYardsPg",
-          "receivingTdsPg": 0.6,
-          "receivingYardsPg": 128.5,
-          "receptionsPg": 10.0,
+          "receivingTdsPg": 0.5,
+          "receivingYardsPg": 127.8,
+          "receptionsPg": 9.9,
           "rushingTdsPg": 0.0,
-          "rushingYardsPg": 4.3,
-          "targetsPg": 16.4,
+          "rushingYardsPg": 3.9,
+          "targetsPg": 16.8,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 1542.0,
+          "totalReceivingYards": 1661.0,
           "totalRushingYards": 51.0,
-          "vsLeagueAveragePct": -13.4,
+          "vsLeagueAveragePct": -13.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -41547,91 +41639,135 @@
               "tds": 1.0,
               "week": 13,
               "yards": 112.0
+            },
+            {
+              "carries": 0.0,
+              "opponent": "NE",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 0.0,
+                  "name": "Romeo Doubs",
+                  "passAttempts": 0.0,
+                  "receptions": 4.0,
+                  "targets": 7.0,
+                  "yards": 54.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "DeMario Douglas",
+                  "passAttempts": 0.0,
+                  "receptions": 3.0,
+                  "targets": 4.0,
+                  "yards": 51.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Mack Hollins",
+                  "passAttempts": 0.0,
+                  "receptions": 2.0,
+                  "targets": 9.0,
+                  "yards": 14.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Efton Chism III",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 1.0,
+                  "yards": 0.0
+                }
+              ],
+              "receptions": 9.0,
+              "targets": 21.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 119.0
             }
           ],
           "yardsPerAttempt": null,
           "yardsPerCarry": 8.5,
-          "yardsPerTarget": 7.83
+          "yardsPerTarget": 7.62
         }
       },
-      "throughWeek": 13
+      "throughWeek": 14
     },
     "NE": {
-      "allPositionPassingYardsPg": 246.9,
-      "allPositionReceivingYardsPg": 246.9,
-      "games": 12,
+      "allPositionPassingYardsPg": 248.4,
+      "allPositionReceivingYardsPg": 248.4,
+      "games": 13,
       "passingReceivingReconciliationGapPg": 0.0,
       "positions": {
         "QB": {
-          "attemptsPg": 31.9,
-          "carriesPg": 3.3,
+          "attemptsPg": 32.4,
+          "carriesPg": 3.2,
           "catchPct": null,
-          "completionPctAllowed": 64.5,
-          "completionsPg": 20.6,
-          "games": 12,
+          "completionPctAllowed": 64.4,
+          "completionsPg": 20.8,
+          "games": 13,
           "highestYards": 372.0,
           "last3": {
-            "attemptsPg": 32.3,
-            "carriesPg": 5.7,
+            "attemptsPg": 34.3,
+            "carriesPg": 5.0,
             "catchPct": null,
-            "completionPctAllowed": 55.7,
-            "completionsPg": 18.0,
+            "completionPctAllowed": 55.3,
+            "completionsPg": 19.0,
             "passingInterceptionsPg": 1.3,
-            "passingTdsPg": 1.7,
-            "passingYardsPg": 235.7,
+            "passingTdsPg": 0.7,
+            "passingYardsPg": 221.0,
             "receivingTdsPg": 0.0,
             "receivingYardsPg": 0.0,
             "receptionsPg": 0.0,
             "rushingTdsPg": 0.0,
-            "rushingYardsPg": 32.0,
+            "rushingYardsPg": 31.3,
             "targetsPg": 0.0,
-            "totalPassingYards": 707.0,
+            "totalPassingYards": 663.0,
             "totalReceivingYards": 0.0,
-            "totalRushingYards": 96.0,
-            "yardsPerAttempt": 7.29,
-            "yardsPerCarry": 5.65,
+            "totalRushingYards": 94.0,
+            "yardsPerAttempt": 6.44,
+            "yardsPerCarry": 6.27,
             "yardsPerTarget": null
           },
           "last5": {
-            "attemptsPg": 31.6,
-            "carriesPg": 3.8,
+            "attemptsPg": 32.8,
+            "carriesPg": 4.0,
             "catchPct": null,
-            "completionPctAllowed": 62.0,
-            "completionsPg": 19.6,
-            "passingInterceptionsPg": 1.0,
-            "passingTdsPg": 2.0,
-            "passingYardsPg": 258.0,
+            "completionPctAllowed": 61.6,
+            "completionsPg": 20.2,
+            "passingInterceptionsPg": 1.2,
+            "passingTdsPg": 1.6,
+            "passingYardsPg": 269.0,
             "receivingTdsPg": 0.0,
             "receivingYardsPg": 0.0,
             "receptionsPg": 0.0,
             "rushingTdsPg": 0.2,
-            "rushingYardsPg": 22.2,
+            "rushingYardsPg": 21.6,
             "targetsPg": 0.0,
-            "totalPassingYards": 1290.0,
+            "totalPassingYards": 1345.0,
             "totalReceivingYards": 0.0,
-            "totalRushingYards": 111.0,
-            "yardsPerAttempt": 8.16,
-            "yardsPerCarry": 5.84,
+            "totalRushingYards": 108.0,
+            "yardsPerAttempt": 8.2,
+            "yardsPerCarry": 5.4,
             "yardsPerTarget": null
           },
           "leagueAverageYardsPg": 233.4,
-          "leagueRankMostAllowed": 8,
+          "leagueRankMostAllowed": 7,
           "lowestYards": 180.0,
-          "medianYards": 234.5,
+          "medianYards": 252.0,
           "passingInterceptionsPg": 0.8,
-          "passingTdsPg": 1.6,
-          "passingYardsPg": 246.9,
+          "passingTdsPg": 1.5,
+          "passingYardsPg": 248.4,
           "primaryKey": "passingYardsPg",
           "receivingTdsPg": 0.0,
           "receivingYardsPg": 0.0,
           "receptionsPg": 0.0,
           "rushingTdsPg": 0.2,
-          "rushingYardsPg": 15.1,
+          "rushingYardsPg": 13.8,
           "targetsPg": 0.0,
-          "totalPassingYards": 2963.0,
+          "totalPassingYards": 3229.0,
           "totalReceivingYards": 0.0,
-          "totalRushingYards": 181.0,
-          "vsLeagueAveragePct": 5.8,
+          "totalRushingYards": 180.0,
+          "vsLeagueAveragePct": 6.4,
           "weekly": [
             {
               "carries": 2.0,
@@ -41904,82 +42040,102 @@
               "tds": 2.0,
               "week": 13,
               "yards": 217.0
+            },
+            {
+              "carries": 2.0,
+              "opponent": "MIN",
+              "passingAttempts": 38.0,
+              "players": [
+                {
+                  "carries": 2.0,
+                  "name": "Kirk Cousins",
+                  "passAttempts": 38.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 266.0
+                }
+              ],
+              "receptions": 0.0,
+              "targets": 0.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 266.0
             }
           ],
-          "yardsPerAttempt": 7.74,
-          "yardsPerCarry": 4.53,
+          "yardsPerAttempt": 7.67,
+          "yardsPerCarry": 4.29,
           "yardsPerTarget": null
         },
         "RB": {
           "attemptsPg": 0.0,
           "carriesPg": 22.0,
-          "catchPct": 80.3,
+          "catchPct": 80.6,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 190.0,
           "last3": {
             "attemptsPg": 0.0,
-            "carriesPg": 24.7,
-            "catchPct": 84.2,
+            "carriesPg": 22.0,
+            "catchPct": 81.3,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.0,
-            "receivingYardsPg": 58.7,
-            "receptionsPg": 5.3,
-            "rushingTdsPg": 1.3,
-            "rushingYardsPg": 122.7,
-            "targetsPg": 6.3,
+            "receivingYardsPg": 35.7,
+            "receptionsPg": 4.3,
+            "rushingTdsPg": 1.0,
+            "rushingYardsPg": 83.3,
+            "targetsPg": 5.3,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 176.0,
-            "totalRushingYards": 368.0,
+            "totalReceivingYards": 107.0,
+            "totalRushingYards": 250.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 4.97,
-            "yardsPerTarget": 9.26
+            "yardsPerCarry": 3.79,
+            "yardsPerTarget": 6.69
           },
           "last5": {
             "attemptsPg": 0.0,
-            "carriesPg": 24.2,
-            "catchPct": 78.3,
+            "carriesPg": 24.4,
+            "catchPct": 85.2,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.0,
-            "receivingYardsPg": 37.4,
-            "receptionsPg": 3.6,
-            "rushingTdsPg": 1.0,
-            "rushingYardsPg": 107.4,
-            "targetsPg": 4.6,
+            "receivingYardsPg": 46.8,
+            "receptionsPg": 4.6,
+            "rushingTdsPg": 1.2,
+            "rushingYardsPg": 107.0,
+            "targetsPg": 5.4,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 187.0,
-            "totalRushingYards": 537.0,
+            "totalReceivingYards": 234.0,
+            "totalRushingYards": 535.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 4.44,
-            "yardsPerTarget": 8.13
+            "yardsPerCarry": 4.39,
+            "yardsPerTarget": 8.67
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 18,
           "lowestYards": 41.0,
-          "medianYards": 87.5,
+          "medianYards": 84.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "rushingYardsPg",
           "receivingTdsPg": 0.0,
-          "receivingYardsPg": 36.3,
-          "receptionsPg": 4.1,
+          "receivingYardsPg": 37.1,
+          "receptionsPg": 4.2,
           "rushingTdsPg": 0.8,
-          "rushingYardsPg": 93.4,
-          "targetsPg": 5.1,
+          "rushingYardsPg": 91.8,
+          "targetsPg": 5.2,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 435.0,
-          "totalRushingYards": 1121.0,
-          "vsLeagueAveragePct": 0.0,
+          "totalReceivingYards": 482.0,
+          "totalRushingYards": 1193.0,
+          "vsLeagueAveragePct": -1.5,
           "weekly": [
             {
               "carries": 20.0,
@@ -42428,82 +42584,118 @@
               "tds": 1.0,
               "week": 13,
               "yards": 59.0
+            },
+            {
+              "carries": 22.0,
+              "opponent": "MIN",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 12.0,
+                  "name": "Jordan Mason",
+                  "passAttempts": 0.0,
+                  "receptions": 1.0,
+                  "targets": 1.0,
+                  "yards": 38.0
+                },
+                {
+                  "carries": 10.0,
+                  "name": "Aaron Jones",
+                  "passAttempts": 0.0,
+                  "receptions": 3.0,
+                  "targets": 4.0,
+                  "yards": 34.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "DeeJay Dallas",
+                  "passAttempts": 0.0,
+                  "receptions": 1.0,
+                  "targets": 1.0,
+                  "yards": 0.0
+                }
+              ],
+              "receptions": 5.0,
+              "targets": 6.0,
+              "tds": 1.0,
+              "week": 14,
+              "yards": 72.0
             }
           ],
           "yardsPerAttempt": null,
-          "yardsPerCarry": 4.25,
-          "yardsPerTarget": 7.13
+          "yardsPerCarry": 4.17,
+          "yardsPerTarget": 7.19
         },
         "TE": {
           "attemptsPg": 0.0,
-          "carriesPg": 0.3,
-          "catchPct": 59.8,
+          "carriesPg": 0.2,
+          "catchPct": 61.2,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 121.0,
           "last3": {
             "attemptsPg": 0.0,
             "carriesPg": 0.0,
-            "catchPct": 38.1,
+            "catchPct": 50.0,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.3,
-            "receivingYardsPg": 29.3,
-            "receptionsPg": 2.7,
+            "receivingYardsPg": 45.7,
+            "receptionsPg": 4.3,
             "rushingTdsPg": 0.0,
             "rushingYardsPg": 0.0,
-            "targetsPg": 7.0,
+            "targetsPg": 8.7,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 88.0,
+            "totalReceivingYards": 137.0,
             "totalRushingYards": 0.0,
             "yardsPerAttempt": null,
             "yardsPerCarry": null,
-            "yardsPerTarget": 4.19
+            "yardsPerTarget": 5.27
           },
           "last5": {
             "attemptsPg": 0.0,
             "carriesPg": 0.4,
-            "catchPct": 41.9,
+            "catchPct": 48.6,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
             "receivingTdsPg": 0.2,
-            "receivingYardsPg": 26.4,
-            "receptionsPg": 2.6,
+            "receivingYardsPg": 33.0,
+            "receptionsPg": 3.4,
             "rushingTdsPg": 0.0,
             "rushingYardsPg": 1.6,
-            "targetsPg": 6.2,
+            "targetsPg": 7.0,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 132.0,
+            "totalReceivingYards": 165.0,
             "totalRushingYards": 8.0,
             "yardsPerAttempt": null,
             "yardsPerCarry": 4.0,
-            "yardsPerTarget": 4.26
+            "yardsPerTarget": 4.71
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 30,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 25,
           "lowestYards": 0.0,
-          "medianYards": 35.5,
+          "medianYards": 39.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "receivingYardsPg",
-          "receivingTdsPg": 0.3,
-          "receivingYardsPg": 42.3,
-          "receptionsPg": 4.3,
+          "receivingTdsPg": 0.2,
+          "receivingYardsPg": 44.9,
+          "receptionsPg": 4.6,
           "rushingTdsPg": 0.0,
           "rushingYardsPg": 0.8,
-          "targetsPg": 7.3,
+          "targetsPg": 7.5,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 508.0,
+          "totalReceivingYards": 584.0,
           "totalRushingYards": 10.0,
-          "vsLeagueAveragePct": -19.6,
+          "vsLeagueAveragePct": -14.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -42888,82 +43080,110 @@
               "tds": 1.0,
               "week": 13,
               "yards": 61.0
+            },
+            {
+              "carries": 0.0,
+              "opponent": "MIN",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 0.0,
+                  "name": "T.J. Hockenson",
+                  "passAttempts": 0.0,
+                  "receptions": 5.0,
+                  "targets": 8.0,
+                  "yards": 48.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Ben Yurosek",
+                  "passAttempts": 0.0,
+                  "receptions": 3.0,
+                  "targets": 3.0,
+                  "yards": 28.0
+                }
+              ],
+              "receptions": 8.0,
+              "targets": 11.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 76.0
             }
           ],
           "yardsPerAttempt": null,
           "yardsPerCarry": 3.33,
-          "yardsPerTarget": 5.84
+          "yardsPerTarget": 5.96
         },
         "WR": {
           "attemptsPg": 0.0,
           "carriesPg": 0.9,
-          "catchPct": 67.9,
+          "catchPct": 66.8,
           "completionPctAllowed": null,
           "completionsPg": 0.0,
-          "games": 12,
+          "games": 13,
           "highestYards": 360.0,
           "last3": {
             "attemptsPg": 0.0,
-            "carriesPg": 0.7,
-            "catchPct": 56.6,
+            "carriesPg": 1.0,
+            "catchPct": 55.4,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
-            "receivingTdsPg": 1.3,
-            "receivingYardsPg": 147.7,
-            "receptionsPg": 10.0,
+            "receivingTdsPg": 0.3,
+            "receivingYardsPg": 139.7,
+            "receptionsPg": 10.3,
             "rushingTdsPg": 0.0,
             "rushingYardsPg": 1.3,
-            "targetsPg": 17.7,
+            "targetsPg": 18.7,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 443.0,
+            "totalReceivingYards": 419.0,
             "totalRushingYards": 4.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 2.0,
-            "yardsPerTarget": 8.36
+            "yardsPerCarry": 1.33,
+            "yardsPerTarget": 7.48
           },
           "last5": {
             "attemptsPg": 0.0,
             "carriesPg": 1.2,
-            "catchPct": 69.8,
+            "catchPct": 64.2,
             "completionPctAllowed": null,
             "completionsPg": 0.0,
             "passingInterceptionsPg": 0.0,
             "passingTdsPg": 0.0,
             "passingYardsPg": 0.0,
-            "receivingTdsPg": 1.8,
-            "receivingYardsPg": 194.2,
-            "receptionsPg": 13.4,
+            "receivingTdsPg": 1.4,
+            "receivingYardsPg": 189.2,
+            "receptionsPg": 12.2,
             "rushingTdsPg": 0.0,
-            "rushingYardsPg": 3.0,
-            "targetsPg": 19.2,
+            "rushingYardsPg": 3.4,
+            "targetsPg": 19.0,
             "totalPassingYards": 0.0,
-            "totalReceivingYards": 971.0,
-            "totalRushingYards": 15.0,
+            "totalReceivingYards": 946.0,
+            "totalRushingYards": 17.0,
             "yardsPerAttempt": null,
-            "yardsPerCarry": 2.5,
-            "yardsPerTarget": 10.11
+            "yardsPerCarry": 2.83,
+            "yardsPerTarget": 9.96
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 7,
           "lowestYards": 92.0,
-          "medianYards": 161.5,
+          "medianYards": 161.0,
           "passingInterceptionsPg": 0.0,
           "passingTdsPg": 0.0,
           "passingYardsPg": 0.0,
           "primaryKey": "receivingYardsPg",
-          "receivingTdsPg": 1.3,
-          "receivingYardsPg": 168.3,
-          "receptionsPg": 12.2,
+          "receivingTdsPg": 1.2,
+          "receivingYardsPg": 166.4,
+          "receptionsPg": 12.1,
           "rushingTdsPg": 0.0,
-          "rushingYardsPg": 2.2,
-          "targetsPg": 17.9,
+          "rushingYardsPg": 2.0,
+          "targetsPg": 18.1,
           "totalPassingYards": 0.0,
-          "totalReceivingYards": 2020.0,
+          "totalReceivingYards": 2163.0,
           "totalRushingYards": 26.0,
-          "vsLeagueAveragePct": 13.5,
+          "vsLeagueAveragePct": 12.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -43564,14 +43784,58 @@
               "tds": 1.0,
               "week": 13,
               "yards": 135.0
+            },
+            {
+              "carries": 1.0,
+              "opponent": "MIN",
+              "passingAttempts": 0.0,
+              "players": [
+                {
+                  "carries": 0.0,
+                  "name": "Justin Jefferson",
+                  "passAttempts": 0.0,
+                  "receptions": 7.0,
+                  "targets": 14.0,
+                  "yards": 83.0
+                },
+                {
+                  "carries": 1.0,
+                  "name": "Jordan Addison",
+                  "passAttempts": 0.0,
+                  "receptions": 4.0,
+                  "targets": 5.0,
+                  "yards": 60.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Cody White",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 1.0,
+                  "yards": 0.0
+                },
+                {
+                  "carries": 0.0,
+                  "name": "Tai Felton",
+                  "passAttempts": 0.0,
+                  "receptions": 0.0,
+                  "targets": 0.0,
+                  "yards": 0.0
+                }
+              ],
+              "receptions": 11.0,
+              "targets": 20.0,
+              "tds": 0.0,
+              "week": 14,
+              "yards": 143.0
             }
           ],
           "yardsPerAttempt": null,
-          "yardsPerCarry": 2.36,
-          "yardsPerTarget": 9.4
+          "yardsPerCarry": 2.17,
+          "yardsPerTarget": 9.2
         }
       },
-      "throughWeek": 13
+      "throughWeek": 14
     },
     "NO": {
       "allPositionPassingYardsPg": 242.6,
@@ -43955,7 +44219,7 @@
             "yardsPerCarry": 3.34,
             "yardsPerTarget": 6.64
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 10,
           "lowestYards": 34.0,
           "medianYards": 97.5,
@@ -43972,7 +44236,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 430.0,
           "totalRushingYards": 1281.0,
-          "vsLeagueAveragePct": 14.3,
+          "vsLeagueAveragePct": 14.6,
           "weekly": [
             {
               "carries": 31.0,
@@ -44455,7 +44719,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 9.48
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 10,
           "lowestYards": 17.0,
           "medianYards": 51.5,
@@ -44472,7 +44736,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 716.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": 13.5,
+          "vsLeagueAveragePct": 13.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -44907,7 +45171,7 @@
             "yardsPerCarry": 8.2,
             "yardsPerTarget": 10.0
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 18,
           "lowestYards": 39.0,
           "medianYards": 140.0,
@@ -44924,7 +45188,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1765.0,
           "totalRushingYards": 50.0,
-          "vsLeagueAveragePct": -0.8,
+          "vsLeagueAveragePct": -0.7,
           "weekly": [
             {
               "carries": 0.0,
@@ -45908,8 +46172,8 @@
             "yardsPerCarry": 4.43,
             "yardsPerTarget": 6.17
           },
-          "leagueAverageYardsPg": 93.4,
-          "leagueRankMostAllowed": 16,
+          "leagueAverageYardsPg": 93.2,
+          "leagueRankMostAllowed": 15,
           "lowestYards": 28.0,
           "medianYards": 89.0,
           "passingInterceptionsPg": 0.0,
@@ -45925,7 +46189,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 329.0,
           "totalRushingYards": 1132.0,
-          "vsLeagueAveragePct": 1.0,
+          "vsLeagueAveragePct": 1.2,
           "weekly": [
             {
               "carries": 15.0,
@@ -46392,7 +46656,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 6.78
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 20,
           "lowestYards": 10.0,
           "medianYards": 55.0,
@@ -46409,7 +46673,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 584.0,
           "totalRushingYards": 0.0,
-          "vsLeagueAveragePct": -7.4,
+          "vsLeagueAveragePct": -7.6,
           "weekly": [
             {
               "carries": 0.0,
@@ -46876,7 +47140,7 @@
             "yardsPerCarry": 9.0,
             "yardsPerTarget": 7.98
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 23,
           "lowestYards": 90.0,
           "medianYards": 116.5,
@@ -46893,7 +47157,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1662.0,
           "totalRushingYards": 23.0,
-          "vsLeagueAveragePct": -6.6,
+          "vsLeagueAveragePct": -6.5,
           "weekly": [
             {
               "carries": 1.0,
@@ -47885,7 +48149,7 @@
             "yardsPerCarry": 5.28,
             "yardsPerTarget": 8.5
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 4,
           "lowestYards": 47.0,
           "medianYards": 117.5,
@@ -47902,7 +48166,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 355.0,
           "totalRushingYards": 1348.0,
-          "vsLeagueAveragePct": 20.2,
+          "vsLeagueAveragePct": 20.5,
           "weekly": [
             {
               "carries": 10.0,
@@ -48385,7 +48649,7 @@
             "yardsPerCarry": 1.0,
             "yardsPerTarget": 8.67
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 8,
           "lowestYards": 4.0,
           "medianYards": 62.0,
@@ -48402,7 +48666,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 726.0,
           "totalRushingYards": 1.0,
-          "vsLeagueAveragePct": 15.0,
+          "vsLeagueAveragePct": 14.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -48837,7 +49101,7 @@
             "yardsPerCarry": 5.0,
             "yardsPerTarget": 6.57
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 30,
           "lowestYards": 38.0,
           "medianYards": 118.5,
@@ -48854,7 +49118,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1373.0,
           "totalRushingYards": 54.0,
-          "vsLeagueAveragePct": -22.9,
+          "vsLeagueAveragePct": -22.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -49830,7 +50094,7 @@
             "yardsPerCarry": 3.73,
             "yardsPerTarget": 3.27
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 6,
           "lowestYards": 43.0,
           "medianYards": 113.5,
@@ -49847,7 +50111,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 209.0,
           "totalRushingYards": 1309.0,
-          "vsLeagueAveragePct": 16.8,
+          "vsLeagueAveragePct": 17.1,
           "weekly": [
             {
               "carries": 27.0,
@@ -50330,8 +50594,8 @@
             "yardsPerCarry": 1.0,
             "yardsPerTarget": 9.79
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 26,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 27,
           "lowestYards": 11.0,
           "medianYards": 46.5,
           "passingInterceptionsPg": 0.0,
@@ -50347,7 +50611,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 536.0,
           "totalRushingYards": 2.0,
-          "vsLeagueAveragePct": -15.0,
+          "vsLeagueAveragePct": -15.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -50782,7 +51046,7 @@
             "yardsPerCarry": 3.0,
             "yardsPerTarget": 9.14
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 2,
           "lowestYards": 137.0,
           "medianYards": 186.0,
@@ -50799,7 +51063,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 2229.0,
           "totalRushingYards": 15.0,
-          "vsLeagueAveragePct": 25.3,
+          "vsLeagueAveragePct": 25.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -51791,7 +52055,7 @@
             "yardsPerCarry": 3.32,
             "yardsPerTarget": 5.83
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 29,
           "lowestYards": 11.0,
           "medianYards": 67.0,
@@ -51808,7 +52072,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 528.0,
           "totalRushingYards": 833.0,
-          "vsLeagueAveragePct": -25.7,
+          "vsLeagueAveragePct": -25.5,
           "weekly": [
             {
               "carries": 30.0,
@@ -52259,8 +52523,8 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 8.68
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 22,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 21,
           "lowestYards": 0.0,
           "medianYards": 27.5,
           "passingInterceptionsPg": 0.0,
@@ -52276,7 +52540,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 562.0,
           "totalRushingYards": 1.0,
-          "vsLeagueAveragePct": -11.0,
+          "vsLeagueAveragePct": -11.2,
           "weekly": [
             {
               "carries": 0.0,
@@ -52735,7 +52999,7 @@
             "yardsPerCarry": -2.0,
             "yardsPerTarget": 7.11
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 13,
           "lowestYards": 53.0,
           "medianYards": 131.5,
@@ -52752,7 +53016,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1806.0,
           "totalRushingYards": 4.0,
-          "vsLeagueAveragePct": 1.5,
+          "vsLeagueAveragePct": 1.6,
           "weekly": [
             {
               "carries": 1.0,
@@ -53752,7 +54016,7 @@
             "yardsPerCarry": 2.77,
             "yardsPerTarget": 5.05
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 32,
           "lowestYards": 36.0,
           "medianYards": 62.5,
@@ -53769,7 +54033,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 334.0,
           "totalRushingYards": 785.0,
-          "vsLeagueAveragePct": -30.0,
+          "vsLeagueAveragePct": -29.8,
           "weekly": [
             {
               "carries": 24.0,
@@ -54236,8 +54500,8 @@
             "yardsPerCarry": 1.5,
             "yardsPerTarget": 7.22
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 27,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 28,
           "lowestYards": 11.0,
           "medianYards": 42.5,
           "passingInterceptionsPg": 0.0,
@@ -54253,7 +54517,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 530.0,
           "totalRushingYards": 5.0,
-          "vsLeagueAveragePct": -16.0,
+          "vsLeagueAveragePct": -16.1,
           "weekly": [
             {
               "carries": 0.0,
@@ -54680,7 +54944,7 @@
             "yardsPerCarry": 10.17,
             "yardsPerTarget": 6.68
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 32,
           "lowestYards": 29.0,
           "medianYards": 103.5,
@@ -54697,7 +54961,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 1230.0,
           "totalRushingYards": 61.0,
-          "vsLeagueAveragePct": -30.9,
+          "vsLeagueAveragePct": -30.8,
           "weekly": [
             {
               "carries": 0.0,
@@ -55713,7 +55977,7 @@
             "yardsPerCarry": 3.38,
             "yardsPerTarget": 3.19
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 27,
           "lowestYards": 22.0,
           "medianYards": 72.0,
@@ -55730,7 +55994,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 421.0,
           "totalRushingYards": 851.0,
-          "vsLeagueAveragePct": -24.1,
+          "vsLeagueAveragePct": -23.9,
           "weekly": [
             {
               "carries": 26.0,
@@ -56221,7 +56485,7 @@
             "yardsPerCarry": 2.0,
             "yardsPerTarget": 7.42
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 17,
           "lowestYards": 6.0,
           "medianYards": 46.0,
@@ -56238,7 +56502,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 624.0,
           "totalRushingYards": 5.0,
-          "vsLeagueAveragePct": -1.1,
+          "vsLeagueAveragePct": -1.3,
           "weekly": [
             {
               "carries": 0.0,
@@ -56689,7 +56953,7 @@
             "yardsPerCarry": 5.67,
             "yardsPerTarget": 7.55
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 14,
           "lowestYards": 73.0,
           "medianYards": 145.5,
@@ -57674,7 +57938,7 @@
             "yardsPerCarry": 4.44,
             "yardsPerTarget": 3.17
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 26,
           "lowestYards": 28.0,
           "medianYards": 70.0,
@@ -57691,7 +57955,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 316.0,
           "totalRushingYards": 942.0,
-          "vsLeagueAveragePct": -16.0,
+          "vsLeagueAveragePct": -15.8,
           "weekly": [
             {
               "carries": 21.0,
@@ -58182,7 +58446,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.22
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 7,
           "lowestYards": 11.0,
           "medianYards": 57.5,
@@ -58199,7 +58463,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 730.0,
           "totalRushingYards": 3.0,
-          "vsLeagueAveragePct": 15.6,
+          "vsLeagueAveragePct": 15.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -58674,7 +58938,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 10.04
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 17,
           "lowestYards": 66.0,
           "medianYards": 131.5,
@@ -59675,7 +59939,7 @@
             "yardsPerCarry": 3.67,
             "yardsPerTarget": 6.37
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 17,
           "lowestYards": 50.0,
           "medianYards": 87.5,
@@ -59692,7 +59956,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 397.0,
           "totalRushingYards": 1123.0,
-          "vsLeagueAveragePct": 0.2,
+          "vsLeagueAveragePct": 0.4,
           "weekly": [
             {
               "carries": 32.0,
@@ -60151,8 +60415,8 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 8.09
           },
-          "leagueAverageYardsPg": 52.6,
-          "leagueRankMostAllowed": 29,
+          "leagueAverageYardsPg": 52.7,
+          "leagueRankMostAllowed": 30,
           "lowestYards": 12.0,
           "medianYards": 39.5,
           "passingInterceptionsPg": 0.0,
@@ -60168,7 +60432,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 525.0,
           "totalRushingYards": 3.0,
-          "vsLeagueAveragePct": -16.7,
+          "vsLeagueAveragePct": -16.9,
           "weekly": [
             {
               "carries": 1.0,
@@ -60651,7 +60915,7 @@
             "yardsPerCarry": 11.75,
             "yardsPerTarget": 10.75
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 1,
           "lowestYards": 65.0,
           "medianYards": 190.0,
@@ -60668,7 +60932,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 2390.0,
           "totalRushingYards": 101.0,
-          "vsLeagueAveragePct": 34.3,
+          "vsLeagueAveragePct": 34.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -61668,7 +61932,7 @@
             "yardsPerCarry": 3.69,
             "yardsPerTarget": 7.04
           },
-          "leagueAverageYardsPg": 93.4,
+          "leagueAverageYardsPg": 93.2,
           "leagueRankMostAllowed": 23,
           "lowestYards": 32.0,
           "medianYards": 85.5,
@@ -61685,7 +61949,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 419.0,
           "totalRushingYards": 995.0,
-          "vsLeagueAveragePct": -11.2,
+          "vsLeagueAveragePct": -11.1,
           "weekly": [
             {
               "carries": 18.0,
@@ -62176,7 +62440,7 @@
             "yardsPerCarry": null,
             "yardsPerTarget": 7.12
           },
-          "leagueAverageYardsPg": 52.6,
+          "leagueAverageYardsPg": 52.7,
           "leagueRankMostAllowed": 1,
           "lowestYards": 23.0,
           "medianYards": 73.0,
@@ -62193,7 +62457,7 @@
           "totalPassingYards": 0.0,
           "totalReceivingYards": 894.0,
           "totalRushingYards": 2.0,
-          "vsLeagueAveragePct": 41.6,
+          "vsLeagueAveragePct": 41.4,
           "weekly": [
             {
               "carries": 0.0,
@@ -62604,7 +62868,7 @@
             "yardsPerCarry": 10.0,
             "yardsPerTarget": 8.04
           },
-          "leagueAverageYardsPg": 148.3,
+          "leagueAverageYardsPg": 148.2,
           "leagueRankMostAllowed": 16,
           "lowestYards": 80.0,
           "medianYards": 125.0,
@@ -62621,7 +62885,7 @@
           "totalPassingYards": 14.0,
           "totalReceivingYards": 1767.0,
           "totalRushingYards": 21.0,
-          "vsLeagueAveragePct": -0.7,
+          "vsLeagueAveragePct": -0.6,
           "weekly": [
             {
               "carries": 0.0,
@@ -63184,6 +63448,6 @@
       "throughWeek": 13
     }
   },
-  "throughWeek": 13,
-  "updated": "2026-12-10T09:41:28+00:00"
+  "throughWeek": 14,
+  "updated": "2026-12-11T10:58:54+00:00"
 }
