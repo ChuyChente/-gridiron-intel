@@ -31,7 +31,7 @@ function scoutingNoteFallback(game){
 }
 
 function showModal(){el("overlay").classList.remove("hidden");document.body.style.overflow="hidden";}
-function hideModal(){el("overlay").classList.add("hidden");document.body.style.overflow="";}
+function hideModal(){window.GridironInjuries?.stop?.();el("overlay").classList.add("hidden");document.body.style.overflow="";}
 function renderMatchupLeaders(summary,game){
  return '<section class="team-leader-section" aria-label="Season player leaders for both teams"><div class="team-leader-intro"><h3>2026 TEAM SEASON LEADERS</h3><p>Top players on each team ranked by their <strong>2026 regular-season total yards</strong> in passing, rushing and receiving. These are not stats from this matchup.</p></div><div id="seasonTeamLeaders" class="team-leader-grid"><p class="team-leader-loading">Loading season-to-date team leaders…</p></div></section>';
 }
