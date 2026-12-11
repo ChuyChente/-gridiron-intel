@@ -539,3 +539,18 @@ body.pro-mode .pro-section{padding-top:20px}
  .free-meeting{flex-wrap:wrap}
 }
 @media(max-width:375px){.free-history-grid{grid-template-columns:1fr}}
+
+/* Matchup Injury Intelligence: frequently refreshed published statuses */
+.injury-live-bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:11px 12px;margin-bottom:12px;border:1px solid #446078;background:#1b3241;border-radius:9px}
+.injury-live-bar strong{font-size:10px;color:#d7e9f2;letter-spacing:.5px}
+.injury-live-bar>span:not(.injury-live-dot){font-size:10px;color:#aac0cf}
+.injury-live-dot{width:9px;height:9px;border-radius:50%;background:#8ca0b4;flex-shrink:0}
+.injury-live-dot.is-live{background:#b5f089;box-shadow:0 0 0 4px #b5f08926}
+#refreshInjuryNow{min-height:38px;border:1px solid #70947c;border-radius:7px;background:#263e38;color:#cdf3d5;font-weight:800;font-size:10px;padding:8px 12px;margin-left:auto}
+#refreshInjuryNow:disabled{opacity:.65}
+.injury-change-group{margin:12px 0;padding:12px;border:1px solid #7d734d;border-radius:9px;background:#38332370}
+.injury-change-group h4{font-size:11px;letter-spacing:.5px;color:#f4dea1;margin:0 0 8px}
+.injury-change{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;border-top:1px solid #7d734d55;padding:9px 0;color:#e6edf0;font-size:11px}
+.injury-change span{color:#f3d9ab}
+.injury-change-group .injury-help{font-size:10px;margin:6px 0 0}
+@media(max-width:700px){.injury-live-bar{gap:8px}.injury-live-bar strong{font-size:10px}#refreshInjuryNow{width:100%;margin:5px 0 0}}
