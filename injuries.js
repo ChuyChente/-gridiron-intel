@@ -6,7 +6,7 @@
 "use strict";
 const API="https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cached=null,cachedAt=0,requestToken=0;
+let cached=null,cachedAt=0,requestToken=0,refreshTimer=null,activeGame=null,activeSummary=null,lastChecked=null,previousStatuses=new Map(),lastChanges=[],loading=false;
 const norm=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function statusText(p){
  const raw=p.status?.description||p.status?.name||p.status?.displayName||p.status||
@@ -24,7 +24,7 @@ function normalizePlayer(raw,team){
  const detail=injury.type?.description||raw.type?.description||injury.details?.type||injury.description||raw.description||"";
  const note=injury.shortComment||injury.longComment||raw.shortComment||raw.longComment||"";
  const id=String(athlete.id||raw.id||"");
- return {name,position:String(position),status:String(status),detail:String(detail),note:String(note),id,team};
+ return {name,position:String(position),status:String(status),detail:String(detail),note:String(note),id,team,reportedAt:String(injury.date||raw.date||injury.updated||raw.updated||"")};
 }
 function teamIdentity(group){
  const t=group?.team||group?.teamInfo||{};
@@ -78,7 +78,7 @@ function row(p){
  const injury=[p.detail,p.note].filter(Boolean).join(" · ");
  return '<div class="injury-player"><div class="injury-player-top"><strong>'+esc(p.name)+'</strong><small>'+esc(p.position||"Position unavailable")+'</small><span class="injury-status '+badgeClass(p.status)+'">'+esc(p.status)+'</span></div>'+(injury?'<p>'+esc(injury)+'</p>':"")+'</div>';
 }
-function render(root,game,groups,origin,error){
+function render(root,game,groups,origin,error,checked){
  if(!root)return;
  const sides=[game.away,game.home].map(t=>{
   const found=groupFor(groups,t);
@@ -89,6 +89,22 @@ function render(root,game,groups,origin,error){
  // Watchlist uses listed availability + position. It does not rank real-world impact.
  const highlighted=combined.filter(p=>statusRank(p.status)>=2)
   .sort((a,b)=>priority(b)-priority(a)).slice(0,6);
+ const teamStatus=new Map();
+ for(const p of combined){
+  const key=String(p.teamName)+"|"+(p.id||norm(p.name));
+  teamStatus.set(key,{name:p.name,teamName:p.teamName,status:p.status,detail:p.detail,reportedAt:p.reportedAt});
+ }
+ if(previousStatuses.size){
+  lastChanges=[...teamStatus.entries()].flatMap(([key,p])=>{
+   const prev=previousStatuses.get(key);
+   if(!prev||norm(prev.status)===norm(p.status))return [];
+   return [{...p,previous:prev.status}];
+  }).slice(0,8);
+ }
+ previousStatuses=teamStatus;
+ const changesHTML=lastChanges.length?'<div class="injury-change-group"><h4>STATUS CHANGES DETECTED</h4>'+
+  lastChanges.map(c=>'<div class="injury-change"><strong>'+esc(c.name)+'</strong><span>'+esc(c.teamName)+' · '+esc(c.previous)+' → '+esc(c.status)+'</span></div>').join("")+
+  '<p class="injury-help">Changes compared with the previous successful check in this open matchup. These are source updates, not confirmed in-game incidents.</p></div>':'';
  const featured=highlighted.map(p=>
   '<div class="injury-highlight"><div class="injury-highlight-top"><strong>'+esc(p.name)+'</strong><span class="injury-status '+badgeClass(p.status)+'">'+esc(p.status)+'</span></div><small>'+esc(p.teamName)+' · '+esc(p.position||"Position not listed")+'</small>'+(p.detail?'<p>'+esc(p.detail)+'</p>':"")+'</div>'
  ).join("");
@@ -100,7 +116,14 @@ function render(root,game,groups,origin,error){
   return '<div class="injury-team-block"><button type="button" class="injury-list-button" data-injury-toggle="'+i+'" aria-controls="'+listId+'" aria-expanded="false"><span class="injury-list-button-name">'+label+'</span><span class="injury-list-button-count">'+count+'</span><span class="injury-list-button-action">View Full Injury List <span aria-hidden="true">⌄</span></span></button><div id="'+listId+'" class="injury-team-list" hidden>'+(entries.length?entries.map(row).join(""):'<p class="injury-empty">No injuries were supplied for '+label+' by the connected data feed. This does not confirm a healthy roster. Check the official team report.</p>')+'</div></div>';
  }).join("");
  const top=highlighted.length?'<div class="injury-highlight-grid">'+featured+'</div>':'<p class="injury-empty">No confirmed Out, Doubtful, or Questionable statuses were supplied for this matchup. Players with other listed statuses may still appear in the full lists.</p>';
- root.innerHTML='<div class="injury-headline"><strong>Key injury watch</strong><span>'+total+' reported entries</span></div><p class="injury-help">Key watch: reported Out, Doubtful, or Questionable statuses, prioritized by position. This is not a verified player-impact ranking.</p>'+top+'<div class="injury-full-title"><strong>Full injury reports by team</strong><span>Tap each team to expand</span></div>'+lists+'<p class="injury-footnote">Showing all injuries returned by '+esc(origin)+', not necessarily the full official game injury report. Statuses and practice participation may be absent or delayed. Check official NFL/team reports.'+(error?' The broader league injury feed was unavailable.':'')+'</p>';
+ const freshness=checked?checked.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"}):"Not yet checked";
+ const gameLive=game.status==="live";
+ const liveHeading=gameLive?"AUTO-CHECKING EVERY 60 SECONDS":"CURRENT REPORTED STATUSES";
+ const sourceLabel='<div class="injury-live-bar"><span class="injury-live-dot'+(gameLive?' is-live':'')+'"></span><strong>'+liveHeading+
+  '</strong><span>Last checked '+esc(freshness)+'</span><button type="button" id="refreshInjuryNow">↻ Refresh now</button></div>'+
+  '<p class="injury-help">Checks published ESPN injury reports while this matchup is open. Source data may lag and may not include injuries that occur during play. Do not interpret a missing player as cleared or healthy.</p>';
+ root.innerHTML=sourceLabel+changesHTML+'<div class="injury-headline"><strong>Key injury watch</strong><span>'+total+' reported entries</span></div><p class="injury-help">Key watch: reported Out, Doubtful, or Questionable statuses, prioritized by position. This is not a verified player-impact ranking.</p>'+top+'<div class="injury-full-title"><strong>Full injury reports by team</strong><span>Tap each team to expand</span></div>'+lists+'<p class="injury-footnote">Showing all injuries returned by '+esc(origin)+', not necessarily the full official game injury report. Statuses and practice participation may be absent or delayed. Check official NFL/team reports.'+(error?' The broader league injury feed was unavailable.':'')+'</p>';
+ root.querySelector("#refreshInjuryNow")?.addEventListener("click",()=>void refreshCurrent(true));
  root.querySelectorAll("[data-injury-toggle]").forEach(button=>button.addEventListener("click",()=>{
   const panel=document.getElementById(button.getAttribute("aria-controls"));
   if(!panel)return;
@@ -111,8 +134,45 @@ function render(root,game,groups,origin,error){
   if(action)action.innerHTML=(open?"View Full Injury List":"Hide Full Injury List")+' <span aria-hidden="true">'+(open?"⌄":"⌃")+'</span>';
  }));
 }
-async function loadLeague(){
- if(cached&&Date.now()-cachedAt<120000)return cached;
+function stop(){
+ if(refreshTimer!==null){clearInterval(refreshTimer);refreshTimer=null;}
+ activeGame=null;activeSummary=null;
+ ++requestToken;loading=false;
+}
+async function refreshCurrent(force=false){
+ const game=activeGame;
+ if(!game||loading)return;
+ const overlay=document.getElementById("overlay");
+ if(!force&&(document.hidden||overlay?.classList.contains("hidden")))return;
+ loading=true;
+ const token=++requestToken;
+ const root=document.getElementById("injuryReport");
+ if(!root){loading=false;return;}
+ const button=root.querySelector("#refreshInjuryNow");
+ if(button){button.disabled=true;button.textContent="Checking…";}
+ let summary=activeSummary||{};
+ let summaryError=null;
+ try{
+  const response=await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event="+encodeURIComponent(game.id),{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  summary=await response.json();activeSummary=summary;
+ }catch(err){summaryError=err;}
+ const fallback=extractGroups({injuries:summary?.injuries||[]});
+ let groups=fallback,origin="ESPN matchup summary",error=!!summaryError;
+ try{
+  // During live games the league injury feed must not be served from the old 2-minute cache.
+  const league=await loadLeague(force||game.status==="live");
+  if([game.home,game.away].some(team=>groupFor(league,team)?.players?.length)){
+   groups=league;origin="ESPN league injury feed";error=false;
+  }
+ }catch(err){error=true;}
+ loading=false;
+ if(token!==requestToken||activeGame?.id!==game.id||document.getElementById("injuryReport")!==root)return;
+ lastChecked=new Date();
+ render(root,game,groups,origin,error,lastChecked);
+}
+async function loadLeague(force=false){
+ if(!force&&cached&&Date.now()-cachedAt<120000)return cached;
  const r=await fetch(API,{cache:"no-store"});
  if(!r.ok)throw Error("HTTP "+r.status);
  const json=await r.json();
@@ -120,22 +180,27 @@ async function loadLeague(){
  if(!groups.length)throw Error("No team injury groups in the league feed");
  cached=groups;cachedAt=Date.now();return groups;
 }
-async function renderForGame(game,summary){
- const token=++requestToken;
+function start(game,summary){
+ stop();
+ activeGame=game;
+ activeSummary=summary||{};
+ previousStatuses=new Map();lastChanges=[];lastChecked=null;
  const root=document.getElementById("injuryReport");
  if(!root)return;
- root.innerHTML='<p class="injury-loading">Loading current injury reports…</p>';
- const fallback=extractGroups({injuries:summary?.injuries||[]});
- try{
-  const league=await loadLeague();
-  if(token!==requestToken||document.getElementById("injuryReport")!==root)return;
-  const hasMatch=[game.home,game.away].some(team=>groupFor(league,team)?.players?.length);
-  if(hasMatch)render(root,game,league,"ESPN league injury feed",false);
-  else render(root,game,fallback,"ESPN matchup summary",false);
- }catch(err){
-  if(token!==requestToken||document.getElementById("injuryReport")!==root)return;
-  render(root,game,fallback,"ESPN matchup summary",true);
+ root.innerHTML='<p class="injury-loading">Checking reported statuses and recent updates…</p>';
+ void refreshCurrent(true);
+ if(game.status==="live"){
+  refreshTimer=setInterval(()=>void refreshCurrent(false),60000);
  }
 }
-window.GridironInjuries={renderForGame};
+function renderForGame(game,summary){
+ if(activeGame?.id===game.id){
+  activeGame=game;
+  activeSummary=summary||activeSummary;
+  void refreshCurrent(game.status==="live");
+  return;
+ }
+ start(game,summary);
+}
+window.GridironInjuries={renderForGame,stop,refresh:()=>refreshCurrent(true)};
 })();
