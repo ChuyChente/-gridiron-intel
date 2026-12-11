@@ -6,7 +6,7 @@
 "use strict";
 const API="https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cached=null,cachedAt=0,requestToken=0,refreshTimer=null,activeGame=null,activeSummary=null,lastChecked=null,previousStatuses=new Map(),lastChanges=[],loading=false;
+let cached=null,cachedAt=0,requestToken=0,refreshTimer=null,activeGame=null,activeSummary=null,lastChecked=null,previousStatuses=new Map(),previousOrigin="",lastChanges=[],loading=false;
 const norm=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function statusText(p){
  const raw=p.status?.description||p.status?.name||p.status?.displayName||p.status||
@@ -94,14 +94,14 @@ function render(root,game,groups,origin,error,checked){
   const key=String(p.teamName)+"|"+(p.id||norm(p.name));
   teamStatus.set(key,{name:p.name,teamName:p.teamName,status:p.status,detail:p.detail,reportedAt:p.reportedAt});
  }
- if(previousStatuses.size){
+ if(previousStatuses.size&&previousOrigin===origin&&!error){
   lastChanges=[...teamStatus.entries()].flatMap(([key,p])=>{
    const prev=previousStatuses.get(key);
    if(!prev||norm(prev.status)===norm(p.status))return [];
    return [{...p,previous:prev.status}];
   }).slice(0,8);
  }
- previousStatuses=teamStatus;
+ if(!error){previousStatuses=teamStatus;previousOrigin=origin;}
  const changesHTML=lastChanges.length?'<div class="injury-change-group"><h4>STATUS CHANGES DETECTED</h4>'+
   lastChanges.map(c=>'<div class="injury-change"><strong>'+esc(c.name)+'</strong><span>'+esc(c.teamName)+' · '+esc(c.previous)+' → '+esc(c.status)+'</span></div>').join("")+
   '<p class="injury-help">Changes compared with the previous successful check in this open matchup. These are source updates, not confirmed in-game incidents.</p></div>':'';
@@ -170,6 +170,11 @@ async function refreshCurrent(force=false){
  loading=false;
  if(token!==requestToken||activeGame?.id!==game.id||document.getElementById("injuryReport")!==root)return;
  lastChecked=new Date();
+ if(error&&!groups.length){
+  root.innerHTML='<div class="injury-live-bar"><strong>STATUS FEED TEMPORARILY UNAVAILABLE</strong><span>Last attempt '+lastChecked.toLocaleTimeString()+'</span><button type="button" id="refreshInjuryNow">↻ Try again</button></div><p class="injury-help">No current injury status could be verified from the connected ESPN feeds. Check official team announcements for in-game updates.</p>';
+  root.querySelector("#refreshInjuryNow")?.addEventListener("click",()=>void refreshCurrent(true));
+  return;
+ }
  render(root,game,groups,origin,error,lastChecked);
 }
 async function loadLeague(force=false){
@@ -185,7 +190,7 @@ function start(game,summary){
  stop();
  activeGame=game;
  activeSummary=summary||{};
- previousStatuses=new Map();lastChanges=[];lastChecked=null;
+ previousStatuses=new Map();previousOrigin="";lastChanges=[];lastChecked=null;
  const root=document.getElementById("injuryReport");
  if(!root)return;
  root.innerHTML='<p class="injury-loading">Checking reported statuses and recent updates…</p>';
