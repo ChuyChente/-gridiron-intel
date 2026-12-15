@@ -592,7 +592,7 @@
       "passing": [
         {
           "name": "Trevor Lawrence",
-          "yards": 2992.0
+          "yards": 3167.0
         },
         {
           "name": "Quinn Ewers",
@@ -606,7 +606,7 @@
         },
         {
           "name": "Jakobi Meyers",
-          "yards": 636.0
+          "yards": 724.0
         },
         {
           "name": "Brenton Strange",
@@ -616,7 +616,7 @@
       "rushing": [
         {
           "name": "Bhayshul Tuten",
-          "yards": 642.0
+          "yards": 721.0
         },
         {
           "name": "Chris Rodriguez Jr.",
@@ -1096,31 +1096,31 @@
         },
         {
           "name": "Mason Rudolph",
-          "yards": 430.0
+          "yards": 661.0
         }
       ],
       "receiving": [
         {
           "name": "DK Metcalf",
-          "yards": 529.0
+          "yards": 620.0
         },
         {
           "name": "Germie Bernard",
-          "yards": 389.0
+          "yards": 415.0
         },
         {
-          "name": "Jaylen Warren",
-          "yards": 345.0
+          "name": "Pat Freiermuth",
+          "yards": 390.0
         }
       ],
       "rushing": [
         {
           "name": "Jaylen Warren",
-          "yards": 856.0
+          "yards": 898.0
         },
         {
           "name": "Rico Dowdle",
-          "yards": 286.0
+          "yards": 294.0
         },
         {
           "name": "Lew Nichols III",
@@ -1334,7 +1334,7 @@
     }
   },
   "throughWeek": 14,
-  "updated": "2026-12-14T11:19:31+00:00",
+  "updated": "2026-12-15T11:00:09+00:00",
   "weeks": {
     "1": {
       "ARI": {
@@ -8617,7 +8617,7 @@
         "passing": [
           {
             "name": "Trevor Lawrence",
-            "yards": 2992.0
+            "yards": 3167.0
           },
           {
             "name": "Quinn Ewers",
@@ -8631,7 +8631,7 @@
           },
           {
             "name": "Jakobi Meyers",
-            "yards": 636.0
+            "yards": 724.0
           },
           {
             "name": "Brenton Strange",
@@ -8641,7 +8641,7 @@
         "rushing": [
           {
             "name": "Bhayshul Tuten",
-            "yards": 642.0
+            "yards": 721.0
           },
           {
             "name": "Chris Rodriguez Jr.",
@@ -9121,31 +9121,31 @@
           },
           {
             "name": "Mason Rudolph",
-            "yards": 430.0
+            "yards": 661.0
           }
         ],
         "receiving": [
           {
             "name": "DK Metcalf",
-            "yards": 529.0
+            "yards": 620.0
           },
           {
             "name": "Germie Bernard",
-            "yards": 389.0
+            "yards": 415.0
           },
           {
-            "name": "Jaylen Warren",
-            "yards": 345.0
+            "name": "Pat Freiermuth",
+            "yards": 390.0
           }
         ],
         "rushing": [
           {
             "name": "Jaylen Warren",
-            "yards": 856.0
+            "yards": 898.0
           },
           {
             "name": "Rico Dowdle",
-            "yards": 286.0
+            "yards": 294.0
           },
           {
             "name": "Lew Nichols III",
