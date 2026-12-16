@@ -554,3 +554,23 @@ body.pro-mode .pro-section{padding-top:20px}
 .injury-change span{color:#f3d9ab}
 .injury-change-group .injury-help{font-size:10px;margin:6px 0 0}
 @media(max-width:700px){.injury-live-bar{gap:8px}.injury-live-bar strong{font-size:10px}#refreshInjuryNow{width:100%;margin:5px 0 0}}
+
+
+/* Visitor-selectable themes: keep Original as the site default. */
+:root[data-theme="ocean"]{--bg:#071424;--card:#10263c;--line:#294762;--muted:#a6bfd2;--text:#f0f7fd;--lime:#54c9ff}
+:root[data-theme="crimson"]{--bg:#180e19;--card:#291925;--line:#533144;--muted:#c5a9b7;--text:#fff1f6;--lime:#ff7e9e}
+:root[data-theme="purple"]{--bg:#110e23;--card:#201a37;--line:#483961;--muted:#b9add0;--text:#f7f2ff;--lime:#c5a1ff}
+.theme-control{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px}
+.theme-control select{appearance:auto;min-width:102px;max-width:130px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 5px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0}
+.theme-control select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+:root[data-theme]:not([data-theme="original"]) .side{background:var(--card)}
+:root[data-theme]:not([data-theme="original"]) .nav.active{color:var(--lime);background:var(--bg)}
+:root[data-theme]:not([data-theme="original"]) .stat{background:linear-gradient(130deg,var(--card),var(--bg))}
+:root[data-theme]:not([data-theme="original"]) .filters button.on{color:var(--lime);background:var(--card);border-color:var(--lime)}
+:root[data-theme]:not([data-theme="original"]) .dialog{background:var(--bg);border-color:var(--line)}
+:root[data-theme]:not([data-theme="original"]) .versus{background:var(--card)}
+:root[data-theme]:not([data-theme="original"]) .pro-section{--pro-gold:var(--lime);--pro-gold-soft:var(--lime);--pro-edge:var(--line);--pro-panel:var(--card)}
+:root[data-theme]:not([data-theme="original"]) body.pro-mode .side{background:var(--card);border-color:var(--line)}
+:root[data-theme]:not([data-theme="original"]) body.pro-mode .nav[data-view="pro"].active{color:var(--lime);border-left-color:var(--lime)}
+@media(max-width:700px){.theme-control{gap:0}.theme-control span{display:none}.theme-control select{min-width:82px;max-width:95px;padding:8px 3px;font-size:10px}}
+@media(max-width:380px){.theme-control select{max-width:78px;min-width:70px;font-size:9px}}
