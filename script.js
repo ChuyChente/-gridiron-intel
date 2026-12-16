@@ -78,7 +78,12 @@ async function updateScheduleContext(preferHash=true){
  const requestedWeek=Number(hash.get("week"));
  const validTypes=[1,2,3];
  const requestedEntry=preferHash&&(!hash.has("season")||requestedSeason===state.season)&&validTypes.includes(requestedType)&&state.calendar.find(e=>e.type===requestedType&&e.week===requestedWeek);
- const selected=requestedEntry||chooseCurrentEntry(state.calendar);
+ // Use the current active week advertised by ESPN when possible rather than relying
+ // solely on calendar date windows that can lag between weekly slates.
+ const feedWeek=Number(data.week?.number);
+ const feedType=Number(data.season?.type ?? data.leagues?.[0]?.season?.type);
+ const feedEntry=state.calendar.find(e=>e.type===feedType&&e.week===feedWeek);
+ const selected=requestedEntry||feedEntry||chooseCurrentEntry(state.calendar);
  if(preferHash&&requestedEntry&&hash.has("season"))state.season=requestedSeason;
  if(selected){state.seasonType=selected.type;state.week=selected.week;}
  else{state.seasonType=2;state.week=1;state.calendar=Array.from({length:18},(_,i)=>({type:2,week:i+1,label:"Week "+(i+1)}));}
