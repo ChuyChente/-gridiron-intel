@@ -83,7 +83,19 @@ async function updateScheduleContext(preferHash=true){
  const feedWeek=Number(data.week?.number);
  const feedType=Number(data.season?.type ?? data.leagues?.[0]?.season?.type);
  const feedEntry=state.calendar.find(e=>e.type===feedType&&e.week===feedWeek);
- const selected=requestedEntry||feedEntry||chooseCurrentEntry(state.calendar);
+ // ESPN can keep the completed week active until the calendar turns over.
+ // Once every listed game is final, display the next available slate by default.
+ const feedGames=Array.isArray(data.events)?data.events:[];
+ const completedSlate=feedGames.length>=10&&feedGames.every(event=>
+  event.status?.type?.completed===true||
+  event.status?.type?.state==="post"
+ );
+ const currentEntry=feedEntry||chooseCurrentEntry(state.calendar);
+ const nextEntry=completedSlate&&currentEntry
+  ?state.calendar.filter(e=>Number.isFinite(e.start)&&e.start>currentEntry.start)
+    .sort((a,b)=>a.start-b.start)[0]
+  :null;
+ const selected=requestedEntry||nextEntry||currentEntry;
  if(preferHash&&requestedEntry&&hash.has("season"))state.season=requestedSeason;
  if(selected){state.seasonType=selected.type;state.week=selected.week;}
  else{state.seasonType=2;state.week=1;state.calendar=Array.from({length:18},(_,i)=>({type:2,week:i+1,label:"Week "+(i+1)}));}
