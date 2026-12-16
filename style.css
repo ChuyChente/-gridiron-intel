@@ -586,3 +586,21 @@ body.pro-mode .nav[data-view="pro"].active{background:#2B3043;color:#FF8756;bord
 .mobile-pro-eyebrow,.mobile-pro-text strong{color:#FFD3BE}
 .mobile-pro-cta{background:#C83803;color:white}
 .shareToast{background:#132743;border-color:#F15A24}
+
+/* Final Bears palette guard: featured matchup, matchup comparisons and spotlights. */
+.free-feature-game{background:radial-gradient(circle at 96% 4%,rgba(200,56,3,.22),transparent 55%),linear-gradient(135deg,#172E4C 0%,#0B162A 100%);border-color:#3F5B79}
+.free-feature-game:before{border-color:#C8380350;box-shadow:0 0 0 35px #C8380315,0 0 0 70px #C838030A}
+.free-feature-game .free-kicker,.free-kicker,.free-report-box>h4{color:#FFB58E}
+.free-feature-cta,.mobile-pro-cta{background:#C83803;color:#FFFFFF}
+.free-feature-cta:hover,.mobile-pro-cta:hover{background:#F15A24}
+.free-watch{background:#142741;border-color:#3F5B79}
+.free-watch-badge{background:#382D2D;color:#FFB58E;border-color:#A84D22}
+.free-card-edge strong,.free-comparison-row>strong.free-metric-lead,.free-metric-lead{color:#FF9A68}
+.free-watch .free-player-icon{color:#FF8756}
+.free-report-box{background:#132743;border-color:#3F5B79}
+.free-team-records span{background:#203D5D;border-color:#45607C}
+.game .action,.free-pro-bridge a{color:#FF8756}
+.game .free-card-edge strong,.game .free-metric-lead{color:#FF9A68}
+.free-feature-game h2 em{color:#F15A24}
+.mobile-bottom-nav a.active{background:#2D3349;color:#FFB58E;border-color:#A84D22}
+@media(max-width:700px){.game .action{background:#C83803;color:#FFFFFF}}
