@@ -4,6 +4,7 @@
  */
 (() => {
   "use strict";
+  const PUBLIC_SITE_URL = "https://gridiron-intel.vtgrdinich.workers.dev/";
   const appButton = document.getElementById("shareApp");
   const gameButton = document.getElementById("shareGame");
   if (!appButton || !gameButton) return;
@@ -24,7 +25,7 @@
   }
 
   function shareInfo(forGame) {
-    const base = new URL(location.pathname || "/", location.origin);
+    const base = new URL(PUBLIC_SITE_URL);
     base.search = "";
     base.hash = "";
     if (forGame) {
@@ -39,12 +40,11 @@
         };
       }
     }
-    // For site-level shares, include Pro when that's the current screen,
-    // but don't accidentally share a previous game-report hash.
-    if (document.body.classList.contains("pro-mode")) base.hash = "pro";
+    // Always share the public homepage for a general site share.
+    // Recipients open Gridiron Intel directly, not a search-results page.
     return {
       title: "Gridiron Intel — NFL Matchup Analytics",
-      text: "Check out Gridiron Intel for NFL matchups and football analytics.",
+      text: "Check out Gridiron Intel for weekly NFL matchups, scores, injury reports, and football analytics. You can also find us on Google by searching Gridiron Intel.",
       url: base.href
     };
   }
