@@ -103,7 +103,7 @@
         "games": 13,
         "interceptionsThrown": 14.0,
         "interceptionsThrownPg": 1.08,
-        "interceptionsThrownPgRankMost": 4,
+        "interceptionsThrownPgRankMost": 3,
         "last5": {
           "interceptionsThrown": 1.4,
           "sacksAllowed": 3.2
@@ -306,7 +306,7 @@
         },
         "sacksMade": 25.0,
         "sacksMadePg": 1.92,
-        "sacksMadePgRankMost": 24,
+        "sacksMadePgRankMost": 25,
         "weekly": [
           {
             "interceptionsForced": 0.0,
@@ -2624,7 +2624,7 @@
         },
         "sacksAllowed": 19.0,
         "sacksAllowedPg": 1.46,
-        "sacksAllowedPgRankMost": 30,
+        "sacksAllowedPgRankMost": 31,
         "weekly": [
           {
             "interceptionsThrown": 1.0,
@@ -3442,7 +3442,7 @@
         "games": 13,
         "interceptionsThrown": 6.0,
         "interceptionsThrownPg": 0.46,
-        "interceptionsThrownPgRankMost": 26,
+        "interceptionsThrownPgRankMost": 27,
         "last5": {
           "interceptionsThrown": 0.8,
           "sacksAllowed": 2.4
@@ -3635,7 +3635,7 @@
         },
         "sacksMade": 31.0,
         "sacksMadePg": 2.38,
-        "sacksMadePgRankMost": 15,
+        "sacksMadePgRankMost": 16,
         "weekly": [
           {
             "interceptionsForced": 0.0,
@@ -3721,7 +3721,7 @@
         "games": 13,
         "interceptionsThrown": 14.0,
         "interceptionsThrownPg": 1.08,
-        "interceptionsThrownPgRankMost": 4,
+        "interceptionsThrownPgRankMost": 3,
         "last5": {
           "interceptionsThrown": 1.0,
           "sacksAllowed": 1.4
@@ -3912,14 +3912,14 @@
         "games": 13,
         "interceptionsForced": 13.0,
         "interceptionsForcedPg": 1.0,
-        "interceptionsForcedPgRankMost": 5,
+        "interceptionsForcedPgRankMost": 4,
         "last5": {
           "interceptionsForced": 0.4,
           "sacksMade": 1.8
         },
         "sacksMade": 25.0,
         "sacksMadePg": 1.92,
-        "sacksMadePgRankMost": 24,
+        "sacksMadePgRankMost": 25,
         "weekly": [
           {
             "interceptionsForced": 1.0,
@@ -4461,16 +4461,16 @@
     },
     "LAC": {
       "defense": {
-        "games": 13,
-        "interceptionsForced": 10.0,
-        "interceptionsForcedPg": 0.77,
+        "games": 14,
+        "interceptionsForced": 11.0,
+        "interceptionsForcedPg": 0.79,
         "interceptionsForcedPgRankMost": 14,
         "last5": {
           "interceptionsForced": 0.6,
           "sacksMade": 2.4
         },
-        "sacksMade": 25.0,
-        "sacksMadePg": 1.92,
+        "sacksMade": 27.0,
+        "sacksMadePg": 1.93,
         "sacksMadePgRankMost": 24,
         "weekly": [
           {
@@ -4550,20 +4550,26 @@
             "opponent": "LV",
             "sacksMade": 7.0,
             "week": 14
+          },
+          {
+            "interceptionsForced": 1.0,
+            "opponent": "SF",
+            "sacksMade": 2.0,
+            "week": 15
           }
         ]
       },
       "offense": {
-        "games": 13,
+        "games": 14,
         "interceptionsThrown": 15.0,
-        "interceptionsThrownPg": 1.15,
-        "interceptionsThrownPgRankMost": 2,
+        "interceptionsThrownPg": 1.07,
+        "interceptionsThrownPgRankMost": 5,
         "last5": {
           "interceptionsThrown": 0.8,
-          "sacksAllowed": 3.0
+          "sacksAllowed": 3.4
         },
-        "sacksAllowed": 46.0,
-        "sacksAllowedPg": 3.54,
+        "sacksAllowed": 50.0,
+        "sacksAllowedPg": 3.57,
         "sacksAllowedPgRankMost": 2,
         "weekly": [
           {
@@ -4734,6 +4740,19 @@
             ],
             "sacksAllowed": 3.0,
             "week": 14
+          },
+          {
+            "interceptionsThrown": 0.0,
+            "opponent": "SF",
+            "players": [
+              {
+                "interceptionsThrown": 0.0,
+                "name": "Justin Herbert",
+                "sacksAllowed": 4.0
+              }
+            ],
+            "sacksAllowed": 4.0,
+            "week": 15
           }
         ]
       }
@@ -4743,7 +4762,7 @@
         "games": 13,
         "interceptionsForced": 13.0,
         "interceptionsForcedPg": 1.0,
-        "interceptionsForcedPgRankMost": 5,
+        "interceptionsForcedPgRankMost": 4,
         "last5": {
           "interceptionsForced": 1.2,
           "sacksMade": 2.2
@@ -5306,7 +5325,7 @@
         "games": 13,
         "interceptionsForced": 10.0,
         "interceptionsForcedPg": 0.77,
-        "interceptionsForcedPgRankMost": 14,
+        "interceptionsForcedPgRankMost": 15,
         "last5": {
           "interceptionsForced": 1.0,
           "sacksMade": 1.6
@@ -5881,7 +5900,7 @@
         },
         "sacksMade": 31.0,
         "sacksMadePg": 2.38,
-        "sacksMadePgRankMost": 15,
+        "sacksMadePgRankMost": 16,
         "weekly": [
           {
             "interceptionsForced": 0.0,
@@ -6432,7 +6451,7 @@
         },
         "sacksMade": 25.0,
         "sacksMadePg": 1.92,
-        "sacksMadePgRankMost": 24,
+        "sacksMadePgRankMost": 25,
         "weekly": [
           {
             "interceptionsForced": 1.0,
@@ -7570,7 +7589,7 @@
         "games": 13,
         "interceptionsForced": 13.0,
         "interceptionsForcedPg": 1.0,
-        "interceptionsForcedPgRankMost": 5,
+        "interceptionsForcedPgRankMost": 4,
         "last5": {
           "interceptionsForced": 1.0,
           "sacksMade": 3.6
@@ -7845,16 +7864,16 @@
     },
     "SF": {
       "defense": {
-        "games": 13,
+        "games": 14,
         "interceptionsForced": 14.0,
-        "interceptionsForcedPg": 1.08,
+        "interceptionsForcedPg": 1.0,
         "interceptionsForcedPgRankMost": 4,
         "last5": {
-          "interceptionsForced": 1.6,
-          "sacksMade": 3.2
+          "interceptionsForced": 1.4,
+          "sacksMade": 3.8
         },
-        "sacksMade": 31.0,
-        "sacksMadePg": 2.38,
+        "sacksMade": 35.0,
+        "sacksMadePg": 2.5,
         "sacksMadePgRankMost": 15,
         "weekly": [
           {
@@ -7934,20 +7953,26 @@
             "opponent": "LAR",
             "sacksMade": 4.0,
             "week": 14
+          },
+          {
+            "interceptionsForced": 0.0,
+            "opponent": "LAC",
+            "sacksMade": 4.0,
+            "week": 15
           }
         ]
       },
       "offense": {
-        "games": 13,
-        "interceptionsThrown": 6.0,
-        "interceptionsThrownPg": 0.46,
+        "games": 14,
+        "interceptionsThrown": 7.0,
+        "interceptionsThrownPg": 0.5,
         "interceptionsThrownPgRankMost": 26,
         "last5": {
-          "interceptionsThrown": 0.2,
-          "sacksAllowed": 2.2
+          "interceptionsThrown": 0.4,
+          "sacksAllowed": 1.6
         },
-        "sacksAllowed": 19.0,
-        "sacksAllowedPg": 1.46,
+        "sacksAllowed": 21.0,
+        "sacksAllowedPg": 1.5,
         "sacksAllowedPgRankMost": 30,
         "weekly": [
           {
@@ -8100,6 +8125,19 @@
             ],
             "sacksAllowed": 1.0,
             "week": 14
+          },
+          {
+            "interceptionsThrown": 1.0,
+            "opponent": "LAC",
+            "players": [
+              {
+                "interceptionsThrown": 1.0,
+                "name": "Brock Purdy",
+                "sacksAllowed": 2.0
+              }
+            ],
+            "sacksAllowed": 2.0,
+            "week": 15
           }
         ]
       }
@@ -8480,7 +8518,7 @@
         "games": 13,
         "interceptionsThrown": 6.0,
         "interceptionsThrownPg": 0.46,
-        "interceptionsThrownPgRankMost": 26,
+        "interceptionsThrownPgRankMost": 27,
         "last5": {
           "interceptionsThrown": 0.2,
           "sacksAllowed": 2.8
@@ -8950,6 +8988,6 @@
       }
     }
   },
-  "throughWeek": 14,
-  "updated": "2026-12-15T11:00:09+00:00"
+  "throughWeek": 15,
+  "updated": "2026-12-18T10:03:19+00:00"
 }
