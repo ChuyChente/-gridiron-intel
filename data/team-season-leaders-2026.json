@@ -140,7 +140,7 @@
       "passing": [
         {
           "name": "Josh Allen",
-          "yards": 3081.0
+          "yards": 3377.0
         },
         {
           "name": "Tommy Doman Jr.",
@@ -150,29 +150,29 @@
       "receiving": [
         {
           "name": "Khalil Shakir",
-          "yards": 730.0
+          "yards": 860.0
         },
         {
           "name": "DJ Moore",
-          "yards": 614.0
+          "yards": 727.0
         },
         {
           "name": "Dalton Kincaid",
-          "yards": 579.0
+          "yards": 585.0
         }
       ],
       "rushing": [
         {
           "name": "James Cook",
-          "yards": 1326.0
+          "yards": 1441.0
         },
         {
           "name": "Josh Allen",
-          "yards": 452.0
+          "yards": 499.0
         },
         {
           "name": "Ray Davis",
-          "yards": 67.0
+          "yards": 64.0
         }
       ]
     },
@@ -220,7 +220,7 @@
       "passing": [
         {
           "name": "Caleb Williams",
-          "yards": 2528.0
+          "yards": 2919.0
         },
         {
           "name": "Tyson Bagent",
@@ -234,29 +234,29 @@
       "receiving": [
         {
           "name": "Rome Odunze",
-          "yards": 852.0
+          "yards": 954.0
         },
         {
           "name": "Luther Burden III",
-          "yards": 794.0
+          "yards": 886.0
         },
         {
-          "name": "Colston Loveland",
-          "yards": 397.0
+          "name": "Kalif Raymond",
+          "yards": 433.0
         }
       ],
       "rushing": [
         {
           "name": "D'Andre Swift",
-          "yards": 727.0
+          "yards": 752.0
         },
         {
           "name": "Kyle Monangai",
-          "yards": 494.0
+          "yards": 536.0
         },
         {
           "name": "Caleb Williams",
-          "yards": 189.0
+          "yards": 237.0
         }
       ]
     },
@@ -1047,26 +1047,26 @@
     "PHI": {
       "passing": [
         {
+          "name": "Joe Milton III",
+          "yards": 1100.0
+        },
+        {
           "name": "Jalen Hurts",
           "yards": 933.0
         },
         {
-          "name": "Joe Milton III",
-          "yards": 865.0
-        },
-        {
           "name": "Tanner McKee",
-          "yards": 685.0
+          "yards": 704.0
         }
       ],
       "receiving": [
         {
           "name": "DeVonta Smith",
-          "yards": 611.0
+          "yards": 710.0
         },
         {
           "name": "Makai Lemon",
-          "yards": 434.0
+          "yards": 498.0
         },
         {
           "name": "Dallas Goedert",
@@ -1076,15 +1076,15 @@
       "rushing": [
         {
           "name": "Saquon Barkley",
-          "yards": 521.0
+          "yards": 558.0
         },
         {
           "name": "Will Shipley",
-          "yards": 143.0
+          "yards": 160.0
         },
         {
-          "name": "Jalen Hurts",
-          "yards": 107.0
+          "name": "Joe Milton III",
+          "yards": 128.0
         }
       ]
     },
@@ -1132,7 +1132,7 @@
       "passing": [
         {
           "name": "Sam Darnold",
-          "yards": 2060.0
+          "yards": 2281.0
         },
         {
           "name": "Drew Lock",
@@ -1146,25 +1146,25 @@
       "receiving": [
         {
           "name": "Jaxon Smith-Njigba",
-          "yards": 1548.0
+          "yards": 1613.0
         },
         {
           "name": "Cooper Kupp",
-          "yards": 324.0
+          "yards": 370.0
         },
         {
           "name": "AJ Barner",
-          "yards": 289.0
+          "yards": 337.0
         }
       ],
       "rushing": [
         {
           "name": "Emanuel Wilson",
-          "yards": 562.0
+          "yards": 611.0
         },
         {
           "name": "Zach Charbonnet",
-          "yards": 428.0
+          "yards": 488.0
         },
         {
           "name": "Jadarian Price",
@@ -1334,7 +1334,7 @@
     }
   },
   "throughWeek": 15,
-  "updated": "2026-12-18T10:03:19+00:00",
+  "updated": "2026-12-20T09:52:49+00:00",
   "weeks": {
     "1": {
       "ARI": {
@@ -9495,7 +9495,7 @@
         "passing": [
           {
             "name": "Josh Allen",
-            "yards": 3081.0
+            "yards": 3377.0
           },
           {
             "name": "Tommy Doman Jr.",
@@ -9505,29 +9505,29 @@
         "receiving": [
           {
             "name": "Khalil Shakir",
-            "yards": 730.0
+            "yards": 860.0
           },
           {
             "name": "DJ Moore",
-            "yards": 614.0
+            "yards": 727.0
           },
           {
             "name": "Dalton Kincaid",
-            "yards": 579.0
+            "yards": 585.0
           }
         ],
         "rushing": [
           {
             "name": "James Cook",
-            "yards": 1326.0
+            "yards": 1441.0
           },
           {
             "name": "Josh Allen",
-            "yards": 452.0
+            "yards": 499.0
           },
           {
             "name": "Ray Davis",
-            "yards": 67.0
+            "yards": 64.0
           }
         ]
       },
@@ -9575,7 +9575,7 @@
         "passing": [
           {
             "name": "Caleb Williams",
-            "yards": 2528.0
+            "yards": 2919.0
           },
           {
             "name": "Tyson Bagent",
@@ -9589,29 +9589,29 @@
         "receiving": [
           {
             "name": "Rome Odunze",
-            "yards": 852.0
+            "yards": 954.0
           },
           {
             "name": "Luther Burden III",
-            "yards": 794.0
+            "yards": 886.0
           },
           {
-            "name": "Colston Loveland",
-            "yards": 397.0
+            "name": "Kalif Raymond",
+            "yards": 433.0
           }
         ],
         "rushing": [
           {
             "name": "D'Andre Swift",
-            "yards": 727.0
+            "yards": 752.0
           },
           {
             "name": "Kyle Monangai",
-            "yards": 494.0
+            "yards": 536.0
           },
           {
             "name": "Caleb Williams",
-            "yards": 189.0
+            "yards": 237.0
           }
         ]
       },
@@ -10402,26 +10402,26 @@
       "PHI": {
         "passing": [
           {
+            "name": "Joe Milton III",
+            "yards": 1100.0
+          },
+          {
             "name": "Jalen Hurts",
             "yards": 933.0
           },
           {
-            "name": "Joe Milton III",
-            "yards": 865.0
-          },
-          {
             "name": "Tanner McKee",
-            "yards": 685.0
+            "yards": 704.0
           }
         ],
         "receiving": [
           {
             "name": "DeVonta Smith",
-            "yards": 611.0
+            "yards": 710.0
           },
           {
             "name": "Makai Lemon",
-            "yards": 434.0
+            "yards": 498.0
           },
           {
             "name": "Dallas Goedert",
@@ -10431,15 +10431,15 @@
         "rushing": [
           {
             "name": "Saquon Barkley",
-            "yards": 521.0
+            "yards": 558.0
           },
           {
             "name": "Will Shipley",
-            "yards": 143.0
+            "yards": 160.0
           },
           {
-            "name": "Jalen Hurts",
-            "yards": 107.0
+            "name": "Joe Milton III",
+            "yards": 128.0
           }
         ]
       },
@@ -10487,7 +10487,7 @@
         "passing": [
           {
             "name": "Sam Darnold",
-            "yards": 2060.0
+            "yards": 2281.0
           },
           {
             "name": "Drew Lock",
@@ -10501,25 +10501,25 @@
         "receiving": [
           {
             "name": "Jaxon Smith-Njigba",
-            "yards": 1548.0
+            "yards": 1613.0
           },
           {
             "name": "Cooper Kupp",
-            "yards": 324.0
+            "yards": 370.0
           },
           {
             "name": "AJ Barner",
-            "yards": 289.0
+            "yards": 337.0
           }
         ],
         "rushing": [
           {
             "name": "Emanuel Wilson",
-            "yards": 562.0
+            "yards": 611.0
           },
           {
             "name": "Zach Charbonnet",
-            "yards": 428.0
+            "yards": 488.0
           },
           {
             "name": "Jadarian Price",
