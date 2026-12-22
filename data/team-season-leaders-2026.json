@@ -632,17 +632,17 @@
       "passing": [
         {
           "name": "Patrick Mahomes",
-          "yards": 3441.0
+          "yards": 3550.0
         }
       ],
       "receiving": [
         {
           "name": "Travis Kelce",
-          "yards": 771.0
+          "yards": 833.0
         },
         {
           "name": "Rashee Rice",
-          "yards": 523.0
+          "yards": 530.0
         },
         {
           "name": "Emmett Johnson",
@@ -652,15 +652,15 @@
       "rushing": [
         {
           "name": "Kenneth Walker III",
-          "yards": 991.0
+          "yards": 1104.0
         },
         {
           "name": "Emmett Johnson",
-          "yards": 391.0
+          "yards": 410.0
         },
         {
           "name": "Patrick Mahomes",
-          "yards": 150.0
+          "yards": 171.0
         }
       ]
     },
@@ -884,7 +884,7 @@
         },
         {
           "name": "Tommy DeVito",
-          "yards": 748.0
+          "yards": 1003.0
         },
         {
           "name": "Efton Chism III",
@@ -894,25 +894,25 @@
       "receiving": [
         {
           "name": "DeMario Douglas",
-          "yards": 583.0
+          "yards": 608.0
         },
         {
           "name": "Hunter Henry",
-          "yards": 497.0
+          "yards": 537.0
         },
         {
-          "name": "Mack Hollins",
-          "yards": 381.0
+          "name": "Eli Raridon",
+          "yards": 436.0
         }
       ],
       "rushing": [
         {
           "name": "Rhamondre Stevenson",
-          "yards": 638.0
+          "yards": 719.0
         },
         {
           "name": "Corey Kiner",
-          "yards": 324.0
+          "yards": 346.0
         },
         {
           "name": "Drake Maye",
@@ -1334,7 +1334,7 @@
     }
   },
   "throughWeek": 15,
-  "updated": "2026-12-21T10:17:37+00:00",
+  "updated": "2026-12-22T10:06:25+00:00",
   "weeks": {
     "1": {
       "ARI": {
@@ -9987,17 +9987,17 @@
         "passing": [
           {
             "name": "Patrick Mahomes",
-            "yards": 3441.0
+            "yards": 3550.0
           }
         ],
         "receiving": [
           {
             "name": "Travis Kelce",
-            "yards": 771.0
+            "yards": 833.0
           },
           {
             "name": "Rashee Rice",
-            "yards": 523.0
+            "yards": 530.0
           },
           {
             "name": "Emmett Johnson",
@@ -10007,15 +10007,15 @@
         "rushing": [
           {
             "name": "Kenneth Walker III",
-            "yards": 991.0
+            "yards": 1104.0
           },
           {
             "name": "Emmett Johnson",
-            "yards": 391.0
+            "yards": 410.0
           },
           {
             "name": "Patrick Mahomes",
-            "yards": 150.0
+            "yards": 171.0
           }
         ]
       },
@@ -10239,7 +10239,7 @@
           },
           {
             "name": "Tommy DeVito",
-            "yards": 748.0
+            "yards": 1003.0
           },
           {
             "name": "Efton Chism III",
@@ -10249,25 +10249,25 @@
         "receiving": [
           {
             "name": "DeMario Douglas",
-            "yards": 583.0
+            "yards": 608.0
           },
           {
             "name": "Hunter Henry",
-            "yards": 497.0
+            "yards": 537.0
           },
           {
-            "name": "Mack Hollins",
-            "yards": 381.0
+            "name": "Eli Raridon",
+            "yards": 436.0
           }
         ],
         "rushing": [
           {
             "name": "Rhamondre Stevenson",
-            "yards": 638.0
+            "yards": 719.0
           },
           {
             "name": "Corey Kiner",
-            "yards": 324.0
+            "yards": 346.0
           },
           {
             "name": "Drake Maye",
