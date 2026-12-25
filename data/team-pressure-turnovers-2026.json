@@ -1930,7 +1930,7 @@
         },
         "sacksAllowed": 29.0,
         "sacksAllowedPg": 2.07,
-        "sacksAllowedPgRankMost": 23,
+        "sacksAllowedPgRankMost": 22,
         "weekly": [
           {
             "interceptionsThrown": 1.0,
@@ -3579,16 +3579,16 @@
     },
     "HOU": {
       "defense": {
-        "games": 14,
+        "games": 15,
         "interceptionsForced": 8.0,
-        "interceptionsForcedPg": 0.57,
-        "interceptionsForcedPgRankMost": 21,
+        "interceptionsForcedPg": 0.53,
+        "interceptionsForcedPgRankMost": 26,
         "last5": {
-          "interceptionsForced": 0.6,
-          "sacksMade": 1.2
+          "interceptionsForced": 0.4,
+          "sacksMade": 1.4
         },
-        "sacksMade": 39.0,
-        "sacksMadePg": 2.79,
+        "sacksMade": 42.0,
+        "sacksMadePg": 2.8,
         "sacksMadePgRankMost": 7,
         "weekly": [
           {
@@ -3674,21 +3674,27 @@
             "opponent": "JAC",
             "sacksMade": 1.0,
             "week": 15
+          },
+          {
+            "interceptionsForced": 0.0,
+            "opponent": "PHI",
+            "sacksMade": 3.0,
+            "week": 16
           }
         ]
       },
       "offense": {
-        "games": 14,
+        "games": 15,
         "interceptionsThrown": 8.0,
-        "interceptionsThrownPg": 0.57,
-        "interceptionsThrownPgRankMost": 22,
+        "interceptionsThrownPg": 0.53,
+        "interceptionsThrownPgRankMost": 25,
         "last5": {
-          "interceptionsThrown": 1.0,
-          "sacksAllowed": 2.6
+          "interceptionsThrown": 0.8,
+          "sacksAllowed": 2.4
         },
         "sacksAllowed": 30.0,
-        "sacksAllowedPg": 2.14,
-        "sacksAllowedPgRankMost": 21,
+        "sacksAllowedPg": 2.0,
+        "sacksAllowedPgRankMost": 23,
         "weekly": [
           {
             "interceptionsThrown": 0.0,
@@ -3871,6 +3877,13 @@
             ],
             "sacksAllowed": 2.0,
             "week": 15
+          },
+          {
+            "interceptionsThrown": 0.0,
+            "opponent": "PHI",
+            "players": [],
+            "sacksAllowed": 0.0,
+            "week": 16
           }
         ]
       }
@@ -4482,7 +4495,7 @@
         },
         "sacksMade": 31.0,
         "sacksMadePg": 2.21,
-        "sacksMadePgRankMost": 20,
+        "sacksMadePgRankMost": 19,
         "weekly": [
           {
             "interceptionsForced": 1.0,
@@ -7186,7 +7199,7 @@
         },
         "sacksMade": 39.0,
         "sacksMadePg": 2.79,
-        "sacksMadePgRankMost": 7,
+        "sacksMadePgRankMost": 8,
         "weekly": [
           {
             "interceptionsForced": 0.0,
@@ -7473,17 +7486,17 @@
     },
     "PHI": {
       "defense": {
-        "games": 14,
+        "games": 15,
         "interceptionsForced": 5.0,
-        "interceptionsForcedPg": 0.36,
-        "interceptionsForcedPgRankMost": 29,
+        "interceptionsForcedPg": 0.33,
+        "interceptionsForcedPgRankMost": 32,
         "last5": {
           "interceptionsForced": 0.4,
-          "sacksMade": 3.2
+          "sacksMade": 2.2
         },
         "sacksMade": 32.0,
-        "sacksMadePg": 2.29,
-        "sacksMadePgRankMost": 19,
+        "sacksMadePg": 2.13,
+        "sacksMadePgRankMost": 20,
         "weekly": [
           {
             "interceptionsForced": 0.0,
@@ -7568,20 +7581,26 @@
             "opponent": "SEA",
             "sacksMade": 2.0,
             "week": 15
+          },
+          {
+            "interceptionsForced": 0.0,
+            "opponent": "HOU",
+            "sacksMade": 0.0,
+            "week": 16
           }
         ]
       },
       "offense": {
-        "games": 14,
+        "games": 15,
         "interceptionsThrown": 11.0,
-        "interceptionsThrownPg": 0.79,
-        "interceptionsThrownPgRankMost": 13,
+        "interceptionsThrownPg": 0.73,
+        "interceptionsThrownPgRankMost": 15,
         "last5": {
           "interceptionsThrown": 1.0,
           "sacksAllowed": 3.4
         },
-        "sacksAllowed": 47.0,
-        "sacksAllowedPg": 3.36,
+        "sacksAllowed": 50.0,
+        "sacksAllowedPg": 3.33,
         "sacksAllowedPgRankMost": 3,
         "weekly": [
           {
@@ -7780,6 +7799,19 @@
             ],
             "sacksAllowed": 4.0,
             "week": 15
+          },
+          {
+            "interceptionsThrown": 0.0,
+            "opponent": "HOU",
+            "players": [
+              {
+                "interceptionsThrown": 0.0,
+                "name": "Tanner McKee",
+                "sacksAllowed": 3.0
+              }
+            ],
+            "sacksAllowed": 3.0,
+            "week": 16
           }
         ]
       }
@@ -9562,6 +9594,6 @@
       }
     }
   },
-  "throughWeek": 15,
-  "updated": "2026-12-22T10:06:25+00:00"
+  "throughWeek": 16,
+  "updated": "2026-12-25T10:04:03+00:00"
 }
