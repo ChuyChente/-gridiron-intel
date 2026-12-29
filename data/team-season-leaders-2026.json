@@ -424,7 +424,7 @@
       "passing": [
         {
           "name": "Jared Goff",
-          "yards": 3740.0
+          "yards": 4015.0
         },
         {
           "name": "Jack Fox",
@@ -438,25 +438,25 @@
       "receiving": [
         {
           "name": "Amon-Ra St. Brown",
-          "yards": 1125.0
+          "yards": 1229.0
         },
         {
           "name": "Jameson Williams",
-          "yards": 917.0
+          "yards": 1011.0
         },
         {
           "name": "Sam LaPorta",
-          "yards": 585.0
+          "yards": 610.0
         }
       ],
       "rushing": [
         {
           "name": "Jahmyr Gibbs",
-          "yards": 1470.0
+          "yards": 1564.0
         },
         {
           "name": "Sione Vaki",
-          "yards": 267.0
+          "yards": 277.0
         },
         {
           "name": "Jared Goff",
@@ -972,11 +972,11 @@
       "passing": [
         {
           "name": "J.J. McCarthy",
-          "yards": 1893.0
+          "yards": 2075.0
         },
         {
           "name": "Jameis Winston",
-          "yards": 1028.0
+          "yards": 1054.0
         },
         {
           "name": "Jaxson Dart",
@@ -986,29 +986,29 @@
       "receiving": [
         {
           "name": "Malik Nabers",
-          "yards": 1011.0
+          "yards": 1045.0
         },
         {
           "name": "Isaiah Likely",
-          "yards": 783.0
+          "yards": 879.0
         },
         {
           "name": "Malachi Fields",
-          "yards": 544.0
+          "yards": 553.0
         }
       ],
       "rushing": [
         {
           "name": "Cam Skattebo",
-          "yards": 745.0
+          "yards": 761.0
         },
         {
           "name": "Devin Singletary",
-          "yards": 182.0
+          "yards": 192.0
         },
         {
           "name": "J.J. McCarthy",
-          "yards": 149.0
+          "yards": 154.0
         }
       ]
     },
@@ -1346,7 +1346,7 @@
     }
   },
   "throughWeek": 16,
-  "updated": "2026-12-28T10:20:18+00:00",
+  "updated": "2026-12-29T10:10:08+00:00",
   "weeks": {
     "1": {
       "ARI": {
@@ -11121,7 +11121,7 @@
         "passing": [
           {
             "name": "Jared Goff",
-            "yards": 3740.0
+            "yards": 4015.0
           },
           {
             "name": "Jack Fox",
@@ -11135,25 +11135,25 @@
         "receiving": [
           {
             "name": "Amon-Ra St. Brown",
-            "yards": 1125.0
+            "yards": 1229.0
           },
           {
             "name": "Jameson Williams",
-            "yards": 917.0
+            "yards": 1011.0
           },
           {
             "name": "Sam LaPorta",
-            "yards": 585.0
+            "yards": 610.0
           }
         ],
         "rushing": [
           {
             "name": "Jahmyr Gibbs",
-            "yards": 1470.0
+            "yards": 1564.0
           },
           {
             "name": "Sione Vaki",
-            "yards": 267.0
+            "yards": 277.0
           },
           {
             "name": "Jared Goff",
@@ -11669,11 +11669,11 @@
         "passing": [
           {
             "name": "J.J. McCarthy",
-            "yards": 1893.0
+            "yards": 2075.0
           },
           {
             "name": "Jameis Winston",
-            "yards": 1028.0
+            "yards": 1054.0
           },
           {
             "name": "Jaxson Dart",
@@ -11683,29 +11683,29 @@
         "receiving": [
           {
             "name": "Malik Nabers",
-            "yards": 1011.0
+            "yards": 1045.0
           },
           {
             "name": "Isaiah Likely",
-            "yards": 783.0
+            "yards": 879.0
           },
           {
             "name": "Malachi Fields",
-            "yards": 544.0
+            "yards": 553.0
           }
         ],
         "rushing": [
           {
             "name": "Cam Skattebo",
-            "yards": 745.0
+            "yards": 761.0
           },
           {
             "name": "Devin Singletary",
-            "yards": 182.0
+            "yards": 192.0
           },
           {
             "name": "J.J. McCarthy",
-            "yards": 149.0
+            "yards": 154.0
           }
         ]
       },
