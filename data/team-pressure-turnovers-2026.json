@@ -665,16 +665,16 @@
     },
     "BAL": {
       "defense": {
-        "games": 15,
+        "games": 16,
         "interceptionsForced": 5.0,
-        "interceptionsForcedPg": 0.33,
-        "interceptionsForcedPgRankMost": 30,
+        "interceptionsForcedPg": 0.31,
+        "interceptionsForcedPgRankMost": 32,
         "last5": {
-          "interceptionsForced": 0.2,
-          "sacksMade": 5.0
+          "interceptionsForced": 0.0,
+          "sacksMade": 4.8
         },
-        "sacksMade": 44.0,
-        "sacksMadePg": 2.93,
+        "sacksMade": 46.0,
+        "sacksMadePg": 2.88,
         "sacksMadePgRankMost": 5,
         "weekly": [
           {
@@ -766,20 +766,26 @@
             "opponent": "CLE",
             "sacksMade": 7.0,
             "week": 16
+          },
+          {
+            "interceptionsForced": 0.0,
+            "opponent": "CIN",
+            "sacksMade": 2.0,
+            "week": 17
           }
         ]
       },
       "offense": {
-        "games": 15,
+        "games": 16,
         "interceptionsThrown": 10.0,
-        "interceptionsThrownPg": 0.67,
-        "interceptionsThrownPgRankMost": 20,
+        "interceptionsThrownPg": 0.62,
+        "interceptionsThrownPgRankMost": 22,
         "last5": {
-          "interceptionsThrown": 0.8,
-          "sacksAllowed": 2.6
+          "interceptionsThrown": 0.6,
+          "sacksAllowed": 3.0
         },
-        "sacksAllowed": 38.0,
-        "sacksAllowedPg": 2.53,
+        "sacksAllowed": 42.0,
+        "sacksAllowedPg": 2.62,
         "sacksAllowedPgRankMost": 14,
         "weekly": [
           {
@@ -974,6 +980,19 @@
             ],
             "sacksAllowed": 7.0,
             "week": 16
+          },
+          {
+            "interceptionsThrown": 0.0,
+            "opponent": "CIN",
+            "players": [
+              {
+                "interceptionsThrown": 0.0,
+                "name": "Jacoby Brissett",
+                "sacksAllowed": 4.0
+              }
+            ],
+            "sacksAllowed": 4.0,
+            "week": 17
           }
         ]
       }
@@ -1935,16 +1954,16 @@
     },
     "CIN": {
       "defense": {
-        "games": 15,
+        "games": 16,
         "interceptionsForced": 12.0,
-        "interceptionsForcedPg": 0.8,
-        "interceptionsForcedPgRankMost": 13,
+        "interceptionsForcedPg": 0.75,
+        "interceptionsForcedPgRankMost": 15,
         "last5": {
-          "interceptionsForced": 1.4,
-          "sacksMade": 1.6
+          "interceptionsForced": 1.2,
+          "sacksMade": 2.0
         },
-        "sacksMade": 37.0,
-        "sacksMadePg": 2.47,
+        "sacksMade": 41.0,
+        "sacksMadePg": 2.56,
         "sacksMadePgRankMost": 13,
         "weekly": [
           {
@@ -2036,19 +2055,25 @@
             "opponent": "IND",
             "sacksMade": 1.0,
             "week": 16
+          },
+          {
+            "interceptionsForced": 0.0,
+            "opponent": "BAL",
+            "sacksMade": 4.0,
+            "week": 17
           }
         ]
       },
       "offense": {
-        "games": 15,
+        "games": 16,
         "interceptionsThrown": 8.0,
-        "interceptionsThrownPg": 0.53,
-        "interceptionsThrownPgRankMost": 25,
+        "interceptionsThrownPg": 0.5,
+        "interceptionsThrownPgRankMost": 26,
         "last5": {
           "interceptionsThrown": 0.4,
           "sacksAllowed": 2.2
         },
-        "sacksAllowed": 30.0,
+        "sacksAllowed": 32.0,
         "sacksAllowedPg": 2.0,
         "sacksAllowedPgRankMost": 22,
         "weekly": [
@@ -2240,6 +2265,19 @@
             ],
             "sacksAllowed": 1.0,
             "week": 16
+          },
+          {
+            "interceptionsThrown": 0.0,
+            "opponent": "BAL",
+            "players": [
+              {
+                "interceptionsThrown": 0.0,
+                "name": "Joe Burrow",
+                "sacksAllowed": 2.0
+              }
+            ],
+            "sacksAllowed": 2.0,
+            "week": 17
           }
         ]
       }
@@ -10163,6 +10201,6 @@
       }
     }
   },
-  "throughWeek": 16,
-  "updated": "2026-12-29T10:10:08+00:00"
+  "throughWeek": 17,
+  "updated": "2027-01-01T10:06:39+00:00"
 }
